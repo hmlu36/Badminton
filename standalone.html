@@ -3,730 +3,1590 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏸 羽球排點系統</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#667eea">
+    <title>羽球排點系統</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <style>
+        :root {
+            --bg-page: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-app: #f8f9fc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f3f9;
+            --primary: #667eea;
+            --primary-light: #764ba2;
+            --primary-dark: #4c51bf;
+            --primary-soft: #eef0ff;
+            --play-green: #4CAF50;
+            --play-green-dark: #2e7d32;
+            --play-green-soft: #e8f5e9;
+            --amber: #f59e0b;
+            --amber-soft: #fff8e1;
+            --amber-border: #fcd34d;
+            --text-main: #1f2937;
+            --text-secondary: #555e6d;
+            --text-muted: #718096;
+            --border: #e2e6f0;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 2px 6px rgba(102, 126, 234, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-dock: 0 -4px 20px rgba(76, 81, 191, 0.1);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        body {
-            font-family: 'Microsoft JhengHei', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        html, body {
+            min-height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Mobile-first app shell: centered phone-width column on desktop */
+        .app-shell {
+            max-width: 480px;
             min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1200px;
+            min-height: 100dvh;
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: var(--bg-app);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
         }
 
-        h1 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-            font-size: 2.5em;
+        /* Sticky Header */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            padding-top: max(12px, env(safe-area-inset-top));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-        .setup-section {
-            background: #f8f9fa;
-            padding: 25px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
             border-radius: 10px;
-            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.35);
+        }
+
+        .brand-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .header-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            padding: 5px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .header-icon-btn {
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .header-icon-btn:active {
+            transform: scale(0.96);
+            background: var(--bg-subtle);
+        }
+
+        /* Main scrollable content */
+        .app-main {
+            flex: 1;
+            padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .badge-primary {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+
+        /* Quick Start Guide */
+        .guide-bar {
+            background: var(--primary-soft);
+            border: 1px solid #dbe2ff;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .guide-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .guide-arrow {
+            opacity: 0.45;
+            font-size: 11px;
+        }
+
+        .helper-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Collapsible Paste Announcement Card */
+        .paste-card {
+            padding: 0;
+            overflow: hidden;
+            border-color: #fde68a;
+            background: #fffbeb;
+        }
+
+        .paste-toggle {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 13px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: #92400e;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .paste-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chevron {
+            font-size: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .paste-body {
+            padding: 0 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .paste-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid var(--amber-border);
+            border-radius: var(--radius-md);
+            background: #ffffff;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.5;
+            resize: vertical;
+            min-height: 120px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .paste-textarea:focus {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+        }
+
+        .paste-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Player List Rows */
+        .player-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-subtle);
+            border: 1.5px solid transparent;
+            border-radius: var(--radius-md);
+            padding: 4px 10px 4px 6px;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .player-row:focus-within {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.18);
+        }
+
+        .player-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            background: #ffffff;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+            border: 1px solid var(--border);
+        }
+
+        .player-row.filled .player-num {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
         }
 
         .player-input {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            padding: 10px 4px;
             font-size: 16px;
-            transition: border-color 0.3s;
-        }
-
-        .player-input:focus {
-            border-color: #667eea;
+            font-weight: 500;
+            color: var(--text-main);
             outline: none;
         }
 
-        .game-section {
-            margin: 20px 0;
+        .player-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
         }
 
-        .round-display {
-            text-align: center;
-            background: #4CAF50;
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .schedule-section {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 30px 0;
-            border: 2px solid #667eea;
-        }
-
-        .schedule-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .schedule-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid #ddd;
-            transition: all 0.3s;
-        }
-
-        .schedule-card.current {
-            border-color: #4CAF50;
-            background: #f0fff0;
-            transform: scale(1.02);
-        }
-
-        .auto-fill-btn {
-            background: #6f42c1;
-            color: white;
-            margin-left: 10px;
-        }
-
-        .court-area {
-            background: #e8f5e8;
-            border: 3px solid #4CAF50;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 20px 0;
-        }
-
-        .rest-area {
-            background: #f5f5f5;
-            border: 3px solid #999;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 20px 0;
-        }
-
-        .players-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .player-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid;
-            transition: transform 0.2s;
-        }
-
-        .player-card:hover {
-            transform: translateY(-2px);
-        }
-
-        .playing-card {
-            border-color: #4CAF50;
-            background: #f0fff0;
-        }
-
-        .resting-card {
-            border-color: #999;
-            background: #f9f9f9;
-        }
-
-        .next-card {
-            border-color: #ff9800;
-            background: #fff3e0;
-        }
-
-        .control-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: 30px 0;
-        }
-
-        .btn {
-            padding: 12px 24px;
+        .clear-input-btn {
             border: none;
+            background: #cbd5e1;
+            color: #ffffff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 11px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .setup-hint {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Rounds Stepper */
+        .rounds-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 3px;
+            gap: 4px;
+        }
+
+        .stepper-btn {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.1s, background 0.15s;
+        }
+
+        .stepper-btn:active {
+            transform: scale(0.94);
+            background: var(--primary-soft);
+        }
+
+        .stepper-input {
+            width: 48px;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+            outline: none;
+            -moz-appearance: textfield;
+        }
+
+        .stepper-input::-webkit-outer-spin-button,
+        .stepper-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .preset-chips {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .chip-btn {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 6px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip-btn.active {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        /* Schedule Result Summary */
+        .result-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            box-shadow: 0 6px 18px rgba(102, 126, 234, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .result-banner-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .result-banner-sub {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .result-banner-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Schedule List (compact for 7 rounds on one phone screen) */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .schedule-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schedule-round-num {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            background: var(--primary-soft);
+            padding: 5px 8px;
             border-radius: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .schedule-item-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .schedule-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 13.5px;
+            line-height: 1.35;
+        }
+
+        .schedule-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .schedule-tag.play {
+            background: var(--play-green-soft);
+            color: var(--play-green-dark);
+        }
+
+        .schedule-tag.rest {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .schedule-names {
+            color: var(--text-main);
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .schedule-names.rest-names {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 12.5px;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.1s, opacity 0.15s, background 0.15s;
+            min-height: 46px;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #ffffff;
+        }
+
+        .btn-soft {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-soft-primary {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #c7d2fe;
+        }
+
+        .btn-sm {
+            min-height: 38px;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+
+        /* Image Preview Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 60;
+            padding: 16px;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 440px;
+            max-height: 90dvh;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
             font-size: 16px;
             cursor: pointer;
-            transition: all 0.3s;
-            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        .modal-body {
+            padding: 14px;
+            overflow-y: auto;
+            background: var(--bg-page);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
         }
 
-        .btn-primary { background: #007bff; color: white; }
-        .btn-success { background: #28a745; color: white; }
-        .btn-warning { background: #ffc107; color: #212529; }
-        .btn-danger { background: #dc3545; color: white; }
-
-        .stats-section {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 10px;
-            margin-top: 30px;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-            text-align: center;
-        }
-
-        .progress-bar {
+        .preview-img {
             width: 100%;
-            height: 6px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            margin: 10px 0;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+            display: block;
+            -webkit-touch-callout: default;
+            user-select: auto;
+        }
+
+        .preview-tip {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            background: var(--bg-card);
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+        }
+
+        .modal-foot {
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            background: var(--bg-card);
+        }
+
+        /* Sticky Bottom Action Dock */
+        .bottom-dock {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border);
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 30;
+            box-shadow: var(--shadow-dock);
+        }
+
+        .dock-grow {
+            flex: 1;
+        }
+
+        .dock-icon {
+            min-width: 48px;
+            padding: 10px 12px;
+            flex-shrink: 0;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: max(68px, calc(env(safe-area-inset-top) + 60px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.92);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 100;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+            white-space: nowrap;
+            max-width: calc(100vw - 32px);
             overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
         }
 
-        .progress-fill {
-            height: 100%;
-            background: #4CAF50;
-            transition: width 0.3s;
+        .fade-enter-active,
+        .fade-leave-active {
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            
-            .control-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
-        }
-
-        .disabled {
-            opacity: 0.6;
-            cursor: not-allowed !important;
-        }
-
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.5; }
-            100% { opacity: 1; }
+        .fade-enter-from,
+        .fade-leave-to {
+            opacity: 0;
+            transform: translate(-50%, -8px);
         }
     </style>
 </head>
+
 <body>
     <div id="app">
-        <div class="container">
-            <h1>🏸 羽球排點系統</h1>
-            
-            <!-- 球員設定區域 -->
-            <div class="setup-section" v-if="!gameStarted">
-                <h2 style="text-align: center; margin-bottom: 20px;">🧑‍🤝‍🧑 球員設定</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
-                    <input 
-                        v-for="(player, index) in players" 
-                        :key="index"
-                        v-model="players[index]" 
-                        :placeholder="`球員 ${index + 1} 姓名`"
-                        class="player-input"
-                    />
-                </div>
-                <div style="margin: 15px 0; text-align: center;">
-                    <label style="font-weight:bold; color:#007bff;">自訂場數：</label>
-                    <input type="number" v-model.number="customRounds" min="1" max="50" style="width:80px; margin-right:10px;" />
-                    <span style="color: #888;">（建議7~14場，預設14場）</span>
-                </div>
-                <div style="margin: 15px 0; text-align: center;">
-                    <span style="color: #6f42c1; font-weight: bold;">如有 players.json 或 player.txt 檔案，會自動載入球員名單</span>
-                </div>
-                <div style="margin: 15px 0; text-align: center;">
-                    <textarea v-model="playerTextInput" rows="7" placeholder="可直接貼上player.txt內容（每行一人，可有標號）" style="width:90%;max-width:500px;"></textarea>
-                    <br>
-                    <button @click="parsePlayerText" class="btn btn-primary" style="margin-top:8px;">解析球員名單</button>
-                </div>
-                <div class="control-buttons">
-                    <button @click="startGame" class="btn btn-success" :disabled="!canStartGame">
-                        🚀 開始排點
-                    </button>
-                    <button @click="autoFillPlayers" class="btn auto-fill-btn">
-                        ⚡ 自動填入球員
-                    </button>
-                    <button @click="resetPlayers" class="btn btn-warning">
-                        🔄 重設球員
-                    </button>
-                </div>
-            </div>
-
-            <!-- 遊戲進行區域 -->
-            <div v-if="gameStarted">
-                <!-- 輪次顯示 -->
-                <div class="round-display">
-                    <div style="font-size: 32px;">第 {{ currentRound }} 場</div>
-                    <div style="font-size: 18px; margin-top: 10px;">
-                        (共 {{ totalRounds }} 場)
+        <div class="app-shell">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="brand">
+                    <div class="brand-icon">🏸</div>
+                    <div>
+                        <div class="brand-title">羽球排點系統</div>
+                        <div class="brand-sub" v-if="!gameStarted">手機快速排點工具</div>
+                        <div class="brand-sub" v-else>排程結果（共 {{ activePlayerNames.length }} 人）</div>
                     </div>
                 </div>
+                <span class="header-pill" v-if="!gameStarted">已填 {{ filledPlayersCount }}/7</span>
+                <button v-else @click="backToSetup" class="header-icon-btn">
+                    ← 修改
+                </button>
+            </header>
 
-                <!-- 完整排程表 -->
-                <div class="schedule-section">
-                    <h3 style="text-align: center; margin-bottom: 15px;">📋 完整排程表 ({{ totalRounds }} 場)</h3>
-                    <div class="schedule-grid">
-                        <div 
-                            v-for="(round, index) in gameSchedule" 
+            <!-- Setup View -->
+            <main class="app-main" v-if="!gameStarted">
+                <!-- Quick 3-step Guide -->
+                <div class="guide-bar" aria-label="使用步驟">
+                    <span class="guide-step">① 貼上或輸入名單</span>
+                    <span class="guide-arrow">›</span>
+                    <span class="guide-step">② 選擇場數</span>
+                    <span class="guide-arrow">›</span>
+                    <span class="guide-step">③ 產生排點</span>
+                </div>
+
+                <!-- Quick Paste Announcement -->
+                <section class="card paste-card">
+                    <button type="button" class="paste-toggle" @click="showPasteBox = !showPasteBox">
+                        <span class="paste-toggle-left">
+                            <span>📋</span>
+                            <span>快速貼上 LINE 活動公告</span>
+                        </span>
+                        <span class="chevron" :class="{ open: showPasteBox }">▼</span>
+                    </button>
+                    <div class="paste-body" v-if="showPasteBox">
+                        <textarea
+                            v-model="playerTextInput"
+                            rows="6"
+                            class="paste-textarea"
+                            :placeholder="pastePlaceholder"
+                            @paste="handleTextPaste"
+                        ></textarea>
+                        <div class="helper-note" style="color: #92400e;">
+                            💡 貼上後會自動抓取「分隔線／以下報名成員」下方的名字，也可手動按下方按鈕解析。
+                        </div>
+                        <div class="paste-actions">
+                            <button @click="parsePlayerText" class="btn btn-amber btn-sm" style="flex: 2;">
+                                📝 解析球員名單
+                            </button>
+                            <button @click="autoFillPlayers" class="btn btn-soft btn-sm" style="flex: 1;">
+                                ⚡ 試用範例
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Player Inputs -->
+                <section class="card">
+                    <div class="card-header" style="margin-bottom: 6px;">
+                        <h2 class="card-title">👥 球員名單</h2>
+                        <span class="badge badge-primary">至少 4 人</span>
+                    </div>
+                    <p class="helper-note" style="margin-bottom: 10px;">
+                        可手動輸入或修正姓名，系統會平均分配上場與休息。
+                    </p>
+                    <div class="player-list">
+                        <div
+                            v-for="(player, index) in players"
                             :key="index"
-                            class="schedule-card"
-                            :class="{ current: index === currentRound - 1 }"
+                            class="player-row"
+                            :class="{ filled: player && player.trim() !== '' }"
                         >
-                            <h4 style="margin-bottom: 10px; color: #333;">第 {{ index + 1 }} 場</h4>
-                            <div style="margin: 5px 0; font-weight: bold; color: #4CAF50;">
-                                🏸 上場: {{ round.playing.join(', ') }}
-                            </div>
-                            <div style="margin: 5px 0; color: #666;">
-                                🪑 休息: {{ round.resting.join(', ') }}
-                            </div>
+                            <span class="player-num">{{ index + 1 }}</span>
+                            <input
+                                v-model="players[index]"
+                                :placeholder="`輸入第 ${index + 1} 位球員姓名`"
+                                class="player-input"
+                                autocomplete="off"
+                            />
+                            <button
+                                v-if="player && player.trim() !== ''"
+                                type="button"
+                                class="clear-input-btn"
+                                @click="players[index] = ''"
+                                :aria-label="`清除球員 ${index + 1}`"
+                            >✕</button>
                         </div>
                     </div>
-                </div>
+                    <p class="setup-hint">💡 若資料夾內有 players.json 或 player.txt 會自動載入</p>
+                </section>
 
-                <!-- 球場區域 -->
-                <div class="court-area">
-                    <h3 style="text-align: center; margin-bottom: 15px;">🏸 球場區域 (4人上場)</h3>
-                    <div class="players-grid">
-                        <div 
-                            v-for="player in currentPlayers" 
-                            :key="player.name"
-                            class="player-card playing-card"
-                        >
-                            <h4 style="margin-bottom: 10px; color: #2e7d32;">{{ player.name }}</h4>
-                            <div>🏆 上場次數: {{ player.gamesPlayed }}</div>
+                <!-- Rounds Config -->
+                <section class="card">
+                    <div class="rounds-row">
+                        <div>
+                            <div class="card-title">🎯 排點場數</div>
+                            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">預設 7 場，剛好一頁好截圖</div>
+                        </div>
+                        <div class="stepper">
+                            <button type="button" class="stepper-btn" @click="adjustRounds(-1)" aria-label="減少場數">−</button>
+                            <input
+                                type="number"
+                                v-model.number="customRounds"
+                                min="1"
+                                max="50"
+                                class="stepper-input"
+                            />
+                            <button type="button" class="stepper-btn" @click="adjustRounds(1)" aria-label="增加場數">＋</button>
                         </div>
                     </div>
-                </div>
-
-                <!-- 休息區域 -->
-                <div class="rest-area">
-                    <h3 style="text-align: center; margin-bottom: 15px;">🪑 休息區域 (3人等待)</h3>
-                    <div class="players-grid">
-                        <div 
-                            v-for="player in restingPlayers" 
-                            :key="player.name"
-                            class="player-card resting-card"
+                    <div class="preset-chips">
+                        <button
+                            v-for="preset in [7, 10, 12, 14]"
+                            :key="preset"
+                            type="button"
+                            class="chip-btn"
+                            :class="{ active: customRounds === preset }"
+                            @click="customRounds = preset"
                         >
-                            <h4 style="margin-bottom: 10px; color: #666;">{{ player.name }}</h4>
-                            <div>🏆 上場次數: {{ player.gamesPlayed }}</div>
-                        </div>
+                            {{ preset }} 場
+                        </button>
                     </div>
-                </div>
+                </section>
+            </main>
 
-                <!-- 下場預告 -->
-                <div v-if="nextRoundPlayers.length > 0" style="background: #fff3e0; border: 2px solid #ff9800; border-radius: 10px; padding: 20px; margin: 20px 0;">
-                    <h3 style="text-align: center; margin-bottom: 15px; color: #f57c00;">🔄 下場上場預告</h3>
-                    <div class="players-grid">
-                        <div 
-                            v-for="player in nextRoundPlayers" 
-                            :key="player.name"
-                            class="player-card next-card"
-                        >
-                            <h4 style="margin-bottom: 10px; color: #f57c00;">{{ player.name }}</h4>
-                            <div>🎯 下場即將上場</div>
-                        </div>
+            <!-- Schedule Result View -->
+            <main class="app-main" v-else>
+                <section class="result-banner">
+                    <div>
+                        <div class="result-banner-title">📋 排點完成</div>
+                        <div class="result-banner-sub">{{ activePlayerNames.join('、') }}</div>
                     </div>
-                </div>
+                    <span class="result-banner-badge">共 {{ totalRounds }} 場</span>
+                </section>
 
-                <!-- 控制按鈕 -->
-                <div class="control-buttons">
-                    <button 
-                        v-if="currentRound < totalRounds" 
-                        @click="nextRound" 
-                        class="btn btn-primary"
+                <section class="schedule-list">
+                    <div
+                        v-for="(round, index) in gameSchedule"
+                        :key="index"
+                        class="schedule-item"
                     >
-                        ⏭️ 下一場 (第{{ currentRound + 1 }}場)
-                    </button>
-                    <button @click="resetGame" class="btn btn-danger">
-                        🔄 重新開始
-                    </button>
-                    <button @click="exportSchedule" class="btn btn-warning">
-                        📤 匯出排程
-                    </button>
-                </div>
-
-                <!-- 統計區域 -->
-                <div class="stats-section">
-                    <h3 style="text-align: center; margin-bottom: 15px;">📊 統計資訊</h3>
-                    <div class="stats-grid">
-                        <div class="stat-card" v-for="player in allPlayers" :key="player.name">
-                            <h4 style="margin-bottom: 10px;">{{ player.name }}</h4>
-                            <div style="margin: 5px 0;">🏆 {{ player.gamesPlayed }} 次上場</div>
-                            <div style="margin: 5px 0;">📈 上場率: {{ Math.round((player.gamesPlayed / totalRounds) * 100) }}%</div>
-                            <div class="progress-bar">
-                                <div class="progress-fill" :style="{ width: Math.round((player.gamesPlayed / totalRounds) * 100) + '%' }"></div>
+                        <span class="schedule-round-num">第 {{ index + 1 }} 場</span>
+                        <div class="schedule-item-body">
+                            <div class="schedule-line">
+                                <span class="schedule-tag play">🏸 上場</span>
+                                <span class="schedule-names" style="color: var(--play-green-dark);">{{ round.playing.join('、') }}</span>
+                            </div>
+                            <div class="schedule-line" v-if="round.resting.length > 0">
+                                <span class="schedule-tag rest">☕ 休息</span>
+                                <span class="schedule-names rest-names">{{ round.resting.join('、') }}</span>
                             </div>
                         </div>
                     </div>
-                </div>
+                </section>
+            </main>
 
-                <!-- 遊戲結束提示 -->
-                <div v-if="currentRound > totalRounds" style="background: #d4edda; border: 2px solid #c3e6cb; border-radius: 10px; padding: 30px; text-align: center; margin: 30px 0;">
-                    <h2 style="color: #155724; margin-bottom: 15px;">🎉 所有場次完成！</h2>
-                    <p style="font-size: 18px; color: #155724;">{{ totalRounds }} 場比賽已全部完成，每位球友都獲得了公平的上場機會！</p>
+            <!-- Sticky Bottom Dock: Setup Mode -->
+            <footer class="bottom-dock" v-if="!gameStarted">
+                <button @click="autoFillPlayers" class="btn btn-soft btn-sm" style="min-height: 46px; padding: 0 12px;" title="填入範例名單">
+                    ⚡ 範例
+                </button>
+                <button @click="resetPlayers" class="btn btn-soft btn-sm" style="min-height: 46px; padding: 0 12px;" title="清空名單">
+                    🗑️ 清空
+                </button>
+                <button
+                    @click="generateSchedule"
+                    class="btn btn-primary dock-grow"
+                    :disabled="!canStartGame"
+                >
+                    🚀 開始排點
+                </button>
+            </footer>
+
+            <!-- Sticky Bottom Dock: Schedule Result Mode -->
+            <footer class="bottom-dock" v-else>
+                <button @click="backToSetup" class="btn btn-soft dock-icon" title="返回修改名單" aria-label="返回修改名單">
+                    ↩️
+                </button>
+                <button @click="generateScheduleImage" class="btn btn-primary dock-grow">
+                    📷 產生圖片
+                </button>
+                <button @click="copyAllSchedule" class="btn btn-soft-primary" style="min-width: 82px; padding: 12px 12px;">
+                    📋 複製
+                </button>
+            </footer>
+
+            <!-- Image Preview Modal -->
+            <div class="modal-overlay" v-if="showImageModal" @click.self="closeImageModal">
+                <div class="modal-sheet">
+                    <div class="modal-head">
+                        <div class="modal-title">📷 排程圖片</div>
+                        <button type="button" class="modal-close" @click="closeImageModal" aria-label="關閉">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <img :src="scheduleImageUrl" alt="羽球排點結果" class="preview-img" />
+                        <div class="preview-tip">💡 長按圖片即可儲存到相簿或傳到 LINE</div>
+                    </div>
+                    <div class="modal-foot">
+                        <button v-if="canShareImage" @click="shareScheduleImage" class="btn btn-primary dock-grow">
+                            📤 分享
+                        </button>
+                        <button @click="downloadScheduleImage" class="btn" :class="canShareImage ? 'btn-soft-primary dock-grow' : 'btn-primary dock-grow'">
+                            💾 下載圖片
+                        </button>
+                    </div>
                 </div>
             </div>
+
+            <!-- Toast Notification -->
+            <transition name="fade">
+                <div class="toast" v-if="toastMessage">{{ toastMessage }}</div>
+            </transition>
         </div>
     </div>
 
     <script>
-        const { createApp, ref, reactive, computed, onMounted, onUnmounted } = Vue;
+        const { createApp, ref, computed, onMounted } = Vue;
 
         createApp({
             setup() {
-                // 基本設定
-                const players = ref(['', '', '', '', '', '', '']); // 7個球員
+                const players = ref(Array(7).fill(''));
                 const gameStarted = ref(false);
-                const currentRound = ref(1);
-                const customRounds = ref(14); // 場數自訂
+                const customRounds = ref(7);
+                const playerTextInput = ref('');
+                const pastePlaceholder = `貼上 LINE 報名公告（會自動辨識名單），範例：\n\n12/20（日）關聖里羽球場\n——————「以下報名成員」\n1. 育哥\n2. 書書\n3. 楊愷`;
+                const showPasteBox = ref(true);
+                const toastMessage = ref('');
+                const gameSchedule = ref([]);
+                const activePlayerNames = ref([]);
+                const showImageModal = ref(false);
+                const scheduleImageUrl = ref('');
+                const canShareImage = ref(false);
+                let scheduleImageBlob = null;
+                let toastTimer = null;
 
-                // 球員狀態管理
-                const allPlayers = reactive([]);
-                const gameSchedule = ref([]); // 儲存完整的10場排程
-                
-                // 計算屬性
-                const canStartGame = computed(() => {
-                    return players.value.every(name => name.trim() !== '');
-                });
-
-                const totalRounds = computed(() => customRounds.value);
-
-                const currentPlayers = computed(() => {
-                    return allPlayers.filter(player => player.isPlaying);
-                });
-
-                const restingPlayers = computed(() => {
-                    return allPlayers.filter(player => !player.isPlaying);
-                });
-
-                const nextRoundPlayers = computed(() => {
-                    if (currentRound.value >= totalRounds.value) return [];
-                    
-                    // 根據下場的排程來顯示
-                    const nextRoundSchedule = gameSchedule.value[currentRound.value];
-                    if (!nextRoundSchedule) return [];
-                    
-                    const currentPlayingNames = currentPlayers.value.map(p => p.name);
-                    const nextPlayingNames = nextRoundSchedule.playing;
-                    
-                    // 找出下場會上場但現在沒上場的球員
-                    const newPlayers = nextPlayingNames.filter(name => !currentPlayingNames.includes(name));
-                    return allPlayers.filter(player => newPlayers.includes(player.name));
-                });
-
-                // 自動填入球員名單的方法
-                const autoFillPlayers = () => {
-                    const defaultPlayers = [];
-                    defaultPlayers.forEach((name, index) => {
-                        if (index < players.value.length) {
-                            players.value[index] = name;
-                        }
-                    });
+                const showToast = (msg) => {
+                    toastMessage.value = msg;
+                    if (toastTimer) clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => {
+                        toastMessage.value = '';
+                    }, 2200);
                 };
 
-                // 生成完整的10場排程
-                const generateGameSchedule = () => {
-                    const playerNames = players.value.filter(name => name.trim() !== '');
-                    const schedule = [];
-                    
-                    // 用來追蹤每位球員的上場次數
-                    const playerStats = {};
-                    playerNames.forEach(name => {
-                        playerStats[name] = { gamesPlayed: 0, lastPlayed: -2 }; // lastPlayed 用來避免連續上場
+                const filledPlayersCount = computed(() => {
+                    return players.value.filter(name => name && name.trim() !== '').length;
+                });
+
+                const canStartGame = computed(() => {
+                    return filledPlayersCount.value >= 4;
+                });
+
+                const totalRounds = computed(() => {
+                    const val = parseInt(customRounds.value, 10);
+                    return Number.isFinite(val) && val > 0 ? Math.min(val, 50) : 7;
+                });
+
+                const adjustRounds = (delta) => {
+                    const next = Math.max(1, Math.min(50, (Number(customRounds.value) || 7) + delta));
+                    customRounds.value = next;
+                };
+
+                const sanitizeLineToName = (line) => {
+                    if (!line) return '';
+                    let cleaned = String(line).trim();
+                    if (!cleaned) return '';
+                    cleaned = cleaned.replace(/^[-–—_★☆•●◎▲◆▶➤►▸▹▪▫□■·•\s]+/, '');
+                    cleaned = cleaned.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]\s*/, '');
+                    cleaned = cleaned.replace(/^第?\d+\s*[場局輪]\s*/, '');
+                    cleaned = cleaned.replace(/^[A-Za-z]\.?\s*/, '');
+                    cleaned = cleaned.replace(/^\d+\s*[\.、\)\]\-:：]?\s*/, '');
+                    cleaned = cleaned.replace(/[\u{1F000}-\u{1FAFF}\u{1F900}-\u{1F9FF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}]+$/gu, '');
+                    cleaned = cleaned.replace(/[🈵\s，。,、]+$/g, '');
+                    cleaned = cleaned.trim();
+                    if (!cleaned) return '';
+                    if (!/[A-Za-z\u4e00-\u9fff]/.test(cleaned)) return '';
+                    return cleaned;
+                };
+
+                const toUniqueList = (list) => {
+                    const unique = [];
+                    list.forEach(item => {
+                        if (item && !unique.includes(item)) {
+                            unique.push(item);
+                        }
                     });
-                    
+                    return unique;
+                };
+
+                const extractNamesFromText = (text) => {
+                    if (!text) return [];
+                    const rawLines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+                    if (!rawLines.length) return [];
+
+                    const separatorIdx = rawLines.findIndex(line =>
+                        /分隔線|報名成員|報名名單|名單如下|以下報名|參加名單|球員名單/.test(line) ||
+                        /^[-–—_═─]{3,}/.test(line)
+                    );
+                    let lines = separatorIdx !== -1 ? rawLines.slice(separatorIdx + 1) : rawLines.slice();
+                    if (!lines.length) return [];
+
+                    let candidateLines = lines;
+                    if (separatorIdx === -1) {
+                        candidateLines = lines.filter(line =>
+                            /^\d+\s*[\.、\)\]\-:：]\s*/.test(line) ||
+                            /^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/.test(line) ||
+                            /^[\-\*•●◎☆★▪▫□■▸▹▶➤]/.test(line)
+                        );
+                        if (!candidateLines.length) {
+                            candidateLines = lines;
+                        }
+                    }
+
+                    const names = candidateLines
+                        .map(line => sanitizeLineToName(line))
+                        .filter(Boolean)
+                        .filter(name => name !== '🈵');
+
+                    return toUniqueList(names);
+                };
+
+                const applyPlayerNamesFromArray = (rawNames) => {
+                    if (!Array.isArray(rawNames)) return [];
+                    const names = toUniqueList(rawNames.map(name => sanitizeLineToName(name)));
+                    players.value = names.slice(0, 7);
+                    while (players.value.length < 7) players.value.push('');
+                    return players.value.map(n => (n || '')).filter(n => n);
+                };
+
+                const applyPlayerNamesFromText = (text, { syncTextarea = false } = {}) => {
+                    const names = extractNamesFromText(text);
+                    if (syncTextarea) {
+                        playerTextInput.value = text;
+                    }
+                    players.value = names.slice(0, 7);
+                    while (players.value.length < 7) players.value.push('');
+                    return players.value.map(n => (n || '')).filter(n => n);
+                };
+
+                const autoFillPlayers = () => {
+                    const sampleAnnouncement = `11/2 (日) 休假羽球日🏸\n時間: 14:00～16:00\n地點: 關聖里球館場地2號\n費用: 150元\n規則: 無Deuce\n人數: 6～7人止\n備註: 週五對外開放報名\n\n——————————《我是分隔線》\n1. 書書📚\n2. 長宏\n3. 阿民\n4. 岱育\n5. 小小戴\n6. 小P\n7. 群芝\n🈵`;
+                    const names = applyPlayerNamesFromText(sampleAnnouncement, { syncTextarea: true });
+                    if (!names.length) showToast('範例內容解析失敗，請確認格式');
+                    else {
+                        showPasteBox.value = false;
+                        showToast(`✅ 已填入 ${names.length} 位範例球員`);
+                    }
+                };
+
+                const generateGameSchedule = (playerNames) => {
+                    const schedule = [];
+                    const playerStats = {};
+                    playerNames.forEach(name => playerStats[name] = { gamesPlayed: 0, lastPlayed: -2 });
                     for (let round = 0; round < totalRounds.value; round++) {
-                        // 選擇這輪上場的4位球員
                         const availablePlayers = playerNames.slice();
-                        
-                        // 排序：優先選擇上場次數少的，然後是休息時間長的
                         availablePlayers.sort((a, b) => {
                             const statsA = playerStats[a];
                             const statsB = playerStats[b];
-                            
-                            // 先比較上場次數
-                            if (statsA.gamesPlayed !== statsB.gamesPlayed) {
-                                return statsA.gamesPlayed - statsB.gamesPlayed;
-                            }
-                            
-                            // 再比較距離上次上場的時間
+                            if (statsA.gamesPlayed !== statsB.gamesPlayed) return statsA.gamesPlayed - statsB.gamesPlayed;
                             const restTimeA = round - statsA.lastPlayed;
                             const restTimeB = round - statsB.lastPlayed;
                             return restTimeB - restTimeA;
                         });
-                        
-                        // 選擇前4位球員上場
                         const playingThisRound = availablePlayers.slice(0, 4);
                         const restingThisRound = availablePlayers.slice(4);
-                        
-                        // 更新統計
                         playingThisRound.forEach(name => {
                             playerStats[name].gamesPlayed++;
                             playerStats[name].lastPlayed = round;
                         });
-                        
-                        schedule.push({
-                            playing: playingThisRound,
-                            resting: restingThisRound
-                        });
+                        schedule.push({ playing: playingThisRound, resting: restingThisRound });
                     }
-                    
                     return schedule;
                 };
 
-                // 方法
-                const initializePlayers = () => {
-                    allPlayers.length = 0;
-                    players.value.forEach((name, index) => {
-                        if (name.trim()) {
-                            allPlayers.push({
-                                name: name.trim(),
-                                isPlaying: false,
-                                gamesPlayed: 0
-                            });
+                const generateSchedule = () => {
+                    const uniqueNames = toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
+                    if (uniqueNames.length < 4) {
+                        showToast('至少需要 4 位球員才能開始排點');
+                        return;
+                    }
+                    customRounds.value = totalRounds.value;
+                    activePlayerNames.value = uniqueNames;
+                    gameSchedule.value = generateGameSchedule(uniqueNames);
+                    gameStarted.value = true;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+
+                const backToSetup = () => {
+                    closeImageModal();
+                    gameStarted.value = false;
+                    gameSchedule.value = [];
+                    activePlayerNames.value = [];
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+
+                const drawRoundedRect = (ctx, x, y, w, h, r) => {
+                    ctx.beginPath();
+                    ctx.moveTo(x + r, y);
+                    ctx.lineTo(x + w - r, y);
+                    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                    ctx.lineTo(x + w, y + h - r);
+                    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                    ctx.lineTo(x + r, y + h);
+                    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                    ctx.lineTo(x, y + r);
+                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.closePath();
+                };
+
+                const wrapTextLines = (ctx, text, maxWidth) => {
+                    if (!text) return [''];
+                    const parts = text.split('、');
+                    const lines = [];
+                    let current = '';
+                    parts.forEach((part, idx) => {
+                        const token = idx < parts.length - 1 ? `${part}、` : part;
+                        const testLine = current + token;
+                        if (current && ctx.measureText(testLine).width > maxWidth) {
+                            lines.push(current.replace(/、$/, ''));
+                            current = token;
+                        } else {
+                            current = testLine;
                         }
                     });
-                    
-                    // 生成完整排程
-                    gameSchedule.value = generateGameSchedule();
-                    
-                    // 設定第一場的上場球員
-                    if (gameSchedule.value.length > 0) {
-                        const firstRound = gameSchedule.value[0];
-                        allPlayers.forEach(player => {
-                            if (firstRound.playing.includes(player.name)) {
-                                player.isPlaying = true;
-                                player.gamesPlayed = 1;
+                    if (current) lines.push(current.replace(/、$/, ''));
+                    return lines;
+                };
+
+                const generateScheduleImage = () => {
+                    if (!gameSchedule.value.length) {
+                        showToast('請先產生排程');
+                        return;
+                    }
+                    const fontFamily = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif';
+                    const width = 1080;
+                    const padding = 44;
+                    const gap = 22;
+                    const useTwoCols = gameSchedule.value.length > 8;
+                    const cols = useTwoCols ? 2 : 1;
+                    const cardWidth = (width - padding * 2 - gap * (cols - 1)) / cols;
+                    const innerPad = 24;
+                    const tagWidth = 96;
+                    const textMaxWidth = cardWidth - innerPad * 2 - tagWidth - 14;
+
+                    // Measure card heights first
+                    const measureCanvas = document.createElement('canvas');
+                    const mctx = measureCanvas.getContext('2d');
+                    const headerH = 156;
+                    const footerH = 60;
+
+                    const cards = gameSchedule.value.map((round, idx) => {
+                        mctx.font = `600 ${useTwoCols ? 26 : 30}px ${fontFamily}`;
+                        const playLines = wrapTextLines(mctx, round.playing.join('、'), textMaxWidth);
+                        mctx.font = `500 ${useTwoCols ? 24 : 28}px ${fontFamily}`;
+                        const restLines = round.resting.length
+                            ? wrapTextLines(mctx, round.resting.join('、'), textMaxWidth)
+                            : [];
+                        const lineH = useTwoCols ? 36 : 42;
+                        const cardHeadH = useTwoCols ? 50 : 56;
+                        const restGap = restLines.length ? 12 : 0;
+                        const h = innerPad + cardHeadH + playLines.length * lineH + restGap + restLines.length * lineH + innerPad;
+                        return { idx, playLines, restLines, h, lineH, cardHeadH };
+                    });
+
+                    const rows = Math.ceil(cards.length / cols);
+                    const rowHeights = [];
+                    for (let r = 0; r < rows; r++) {
+                        let maxH = 0;
+                        for (let c = 0; c < cols; c++) {
+                            const card = cards[r * cols + c];
+                            if (card && card.h > maxH) maxH = card.h;
+                        }
+                        rowHeights.push(maxH);
+                    }
+
+                    const bodyH = rowHeights.reduce((sum, h) => sum + h, 0) + gap * Math.max(0, rows - 1);
+                    const totalH = padding + headerH + 28 + bodyH + footerH + padding * 0.5;
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = Math.ceil(totalH);
+                    const ctx = canvas.getContext('2d');
+
+                    // Background
+                    const bgGrad = ctx.createLinearGradient(0, 0, width, canvas.height);
+                    bgGrad.addColorStop(0, '#eef0ff');
+                    bgGrad.addColorStop(1, '#f3efff');
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, width, canvas.height);
+
+                    // Header banner
+                    const grad = ctx.createLinearGradient(padding, padding, width - padding, padding + headerH);
+                    grad.addColorStop(0, '#667eea');
+                    grad.addColorStop(1, '#764ba2');
+                    drawRoundedRect(ctx, padding, padding, width - padding * 2, headerH, 28);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `800 44px ${fontFamily}`;
+                    ctx.fillText('羽球排點表', padding + 36, padding + 68);
+
+                    ctx.font = `500 24px ${fontFamily}`;
+                    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                    const playerSummary = `球友：${activePlayerNames.value.join('、')}`;
+                    const summaryLines = wrapTextLines(ctx, playerSummary, width - padding * 2 - 220);
+                    ctx.fillText(summaryLines[0] + (summaryLines.length > 1 ? '…' : ''), padding + 36, padding + 114);
+
+                    // Total rounds pill
+                    const pillText = `共 ${totalRounds.value} 場`;
+                    ctx.font = `700 26px ${fontFamily}`;
+                    const pillW = ctx.measureText(pillText).width + 44;
+                    drawRoundedRect(ctx, width - padding - 36 - pillW, padding + 42, pillW, 56, 28);
+                    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText(pillText, width - padding - 36 - pillW + 22, padding + 79);
+
+                    // Cards
+                    let y = padding + headerH + 28;
+                    for (let r = 0; r < rows; r++) {
+                        const rowH = rowHeights[r];
+                        for (let c = 0; c < cols; c++) {
+                            const card = cards[r * cols + c];
+                            if (!card) continue;
+                            const x = padding + c * (cardWidth + gap);
+
+                            // Card bg
+                            drawRoundedRect(ctx, x, y, cardWidth, rowH, 22);
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fill();
+                            ctx.lineWidth = 2;
+                            ctx.strokeStyle = '#dde2f2';
+                            ctx.stroke();
+
+                            // Round title
+                            ctx.fillStyle = '#4c51bf';
+                            ctx.font = `800 ${useTwoCols ? 28 : 32}px ${fontFamily}`;
+                            ctx.fillText(`第 ${card.idx + 1} 場`, x + innerPad, y + innerPad + 28);
+
+                            // Divider line
+                            ctx.strokeStyle = '#e5e9f5';
+                            ctx.lineWidth = 2;
+                            ctx.beginPath();
+                            ctx.moveTo(x + innerPad, y + innerPad + card.cardHeadH - 8);
+                            ctx.lineTo(x + cardWidth - innerPad, y + innerPad + card.cardHeadH - 8);
+                            ctx.stroke();
+
+                            // Playing tag + names
+                            let curY = y + innerPad + card.cardHeadH + 26;
+                            drawRoundedRect(ctx, x + innerPad, curY - 25, tagWidth, 34, 8);
+                            ctx.fillStyle = '#e8f5e9';
+                            ctx.fill();
+                            ctx.fillStyle = '#2e7d32';
+                            ctx.font = `700 20px ${fontFamily}`;
+                            ctx.fillText('🏸 上場', x + innerPad + 11, curY - 1);
+
+                            ctx.fillStyle = '#2e7d32';
+                            ctx.font = `600 ${useTwoCols ? 26 : 30}px ${fontFamily}`;
+                            card.playLines.forEach((line, li) => {
+                                ctx.fillText(line, x + innerPad + tagWidth + 14, curY + li * card.lineH);
+                            });
+
+                            // Resting tag + names
+                            if (card.restLines.length > 0) {
+                                curY += card.playLines.length * card.lineH + 12;
+                                drawRoundedRect(ctx, x + innerPad, curY - 25, tagWidth, 34, 8);
+                                ctx.fillStyle = '#f1f5f9';
+                                ctx.fill();
+                                ctx.fillStyle = '#64748b';
+                                ctx.font = `700 20px ${fontFamily}`;
+                                ctx.fillText('☕ 休息', x + innerPad + 11, curY - 1);
+
+                                ctx.fillStyle = '#555e6d';
+                                ctx.font = `500 ${useTwoCols ? 24 : 28}px ${fontFamily}`;
+                                card.restLines.forEach((line, li) => {
+                                    ctx.fillText(line, x + innerPad + tagWidth + 14, curY + li * card.lineH);
+                                });
                             }
-                        });
+                        }
+                        y += rowH + gap;
+                    }
+
+                    // Footer
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `500 22px ${fontFamily}`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText('羽球排點系統產生', width / 2, canvas.height - 28);
+                    ctx.textAlign = 'left';
+
+                    scheduleImageUrl.value = canvas.toDataURL('image/png');
+                    showImageModal.value = true;
+                    canShareImage.value = false;
+                    scheduleImageBlob = null;
+
+                    if (canvas.toBlob) {
+                        canvas.toBlob((blob) => {
+                            if (!blob) return;
+                            scheduleImageBlob = blob;
+                            try {
+                                const file = new File([blob], 'badminton-schedule.png', { type: 'image/png' });
+                                canShareImage.value = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+                            } catch (e) {
+                                canShareImage.value = false;
+                            }
+                        }, 'image/png');
                     }
                 };
 
-                const startGame = () => {
-                    initializePlayers();
-                    gameStarted.value = true;
-                    currentRound.value = 1;
+                const closeImageModal = () => {
+                    showImageModal.value = false;
                 };
 
-                const resetGame = () => {
-                    gameStarted.value = false;
-                    currentRound.value = 1;
-                    allPlayers.length = 0;
-                    gameSchedule.value = [];
+                const downloadScheduleImage = () => {
+                    if (!scheduleImageUrl.value) return;
+                    const a = document.createElement('a');
+                    a.href = scheduleImageUrl.value;
+                    a.download = `羽球排點_${totalRounds.value}場.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast('✅ 已觸發圖片下載');
+                };
+
+                const shareScheduleImage = async () => {
+                    if (!scheduleImageBlob) return;
+                    try {
+                        const file = new File([scheduleImageBlob], `羽球排點_${totalRounds.value}場.png`, { type: 'image/png' });
+                        await navigator.share({
+                            title: '羽球排點表',
+                            files: [file]
+                        });
+                    } catch (err) {
+                        if (err && err.name !== 'AbortError') {
+                            showToast('無法開啟分享，請長按圖片儲存');
+                        }
+                    }
                 };
 
                 const resetPlayers = () => {
-                    players.value.fill('');
+                    players.value = Array(7).fill('');
+                    playerTextInput.value = '';
+                    showPasteBox.value = true;
+                    showToast('已清空球員名單');
                 };
 
-                const nextRound = () => {
-                    if (currentRound.value >= totalRounds.value) return;
-                    
-                    currentRound.value++;
-                    
-                    // 根據排程設定新的上場球員
-                    if (currentRound.value <= totalRounds.value) {
-                        const roundSchedule = gameSchedule.value[currentRound.value - 1];
-                        
-                        // 重設所有球員狀態
-                        allPlayers.forEach(player => {
-                            player.isPlaying = false;
-                        });
-                        
-                        // 設定新的上場球員
-                        allPlayers.forEach(player => {
-                            if (roundSchedule.playing.includes(player.name)) {
-                                player.isPlaying = true;
-                                player.gamesPlayed++;
-                            }
-                        });
-                    }
-                };
-
-                // 新增JSON上傳方法
-                const onJsonUpload = (event) => {
-                    const file = event.target.files[0];
-                    if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        try {
-                            const json = JSON.parse(e.target.result);
-                            if (Array.isArray(json.players)) {
-                                json.players.forEach((name, idx) => {
-                                    if (idx < players.value.length) {
-                                        players.value[idx] = name;
-                                    }
-                                });
-                            } else {
-                                alert('JSON格式錯誤，請確認內容為{"players": ["球員1", ...]}');
-                            }
-                        } catch {
-                            alert('JSON解析失敗，請確認檔案格式正確');
-                        }
-                    };
-                    reader.readAsText(file);
-                };
-
-                // 自動讀取 players.json 或 player.txt
-                onMounted(() => {
-                  // 先讀 players.json
-                  fetch('players.json')
-                    .then(res => res.ok ? res.json() : null)
-                    .then(json => {
-                      if (json && Array.isArray(json.players)) {
-                        json.players.forEach((name, idx) => {
-                          if (idx < players.value.length) {
-                            players.value[idx] = name;
-                          }
-                        });
-                      } else {
-                        // 如果沒有json，嘗試讀 player.txt
-                        fetch('player.txt')
-                          .then(res => res.ok ? res.text() : null)
-                          .then(txt => {
-                            if (txt) {
-                              // 每行一位球員，去除標號
-                              const lines = txt.split(/\r?\n/).map(line => line.trim()).filter(line => line);
-                              const names = lines.map(line => {
-                                // 去除開頭的數字、點、空格
-                                return line.replace(/^\d+\.?\s*/, '');
-                              });
-                              names.forEach((name, idx) => {
-                                if (idx < players.value.length) {
-                                  players.value[idx] = name;
-                                }
-                              });
-                            }
-                          });
-                      }
-                    })
-                    .catch(() => {
-                      // 如果json失敗也嘗試讀 player.txt
-                      fetch('player.txt')
-                        .then(res => res.ok ? res.text() : null)
+                const loadPlayersFromTxt = () => {
+                    fetch('player.txt')
+                        .then(res => (res && res.ok ? res.text() : null))
                         .then(txt => {
-                          if (txt) {
-                            const lines = txt.split(/\r?\n/).map(line => line.trim()).filter(line => line);
-                            const names = lines.map(line => line.replace(/^\d+\.?\s*/, ''));
-                            names.forEach((name, idx) => {
-                              if (idx < players.value.length) {
-                                players.value[idx] = name;
-                              }
-                            });
-                          }
-                        });
-                    });
-                });
-
-                onUnmounted(() => {
-                    // 清理工作（如果需要的話）
-                });
-
-                // 匯出排程功能
-                const exportSchedule = () => {
-                  let txt = `羽球排點排程\n場數: ${totalRounds.value}\n球員: ${players.value.filter(n => n).join(', ')}\n\n`;
-                  gameSchedule.value.forEach((round, idx) => {
-                    txt += `第${idx + 1}場\n  上場: ${round.playing.join(', ')}\n  休息: ${round.resting.join(', ')}\n\n`;
-                  });
-                  const blob = new Blob([txt], { type: 'text/plain' });
-                  const url = URL.createObjectURL(blob);
-                  const a = document.createElement('a');
-                  a.href = url;
-                  a.download = 'badminton_schedule.txt';
-                  document.body.appendChild(a);
-                  a.click();
-                  document.body.removeChild(a);
-                  URL.revokeObjectURL(url);
+                            if (txt) {
+                                const names = applyPlayerNamesFromText(txt, { syncTextarea: true });
+                                if (names.length) {
+                                    showPasteBox.value = false;
+                                } else {
+                                    playerTextInput.value = txt;
+                                }
+                            }
+                        })
+                        .catch(() => {});
                 };
 
-                const playerTextInput = ref('');
-                // 解析textarea內容為球員陣列
+                onMounted(() => {
+                    fetch('players.json')
+                        .then(res => (res && res.ok ? res.json() : null))
+                        .then(json => {
+                            if (json && Array.isArray(json.players)) {
+                                const names = applyPlayerNamesFromArray(json.players);
+                                if (names.length) {
+                                    playerTextInput.value = names.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
+                                    showPasteBox.value = false;
+                                } else {
+                                    loadPlayersFromTxt();
+                                }
+                            } else {
+                                loadPlayersFromTxt();
+                            }
+                        })
+                        .catch(() => {
+                            loadPlayersFromTxt();
+                        });
+                });
+
+                const copyAllSchedule = () => {
+                    if (gameSchedule.value.length === 0) {
+                        showToast('請先開始排點後再複製排程');
+                        return;
+                    }
+                    let txt = `🏸 羽球排點表（共 ${gameSchedule.value.length} 場）\n`;
+                    gameSchedule.value.forEach((round, idx) => {
+                        const restPart = round.resting.length ? `（☕ ${round.resting.join('、')}）` : '';
+                        txt += `第${idx + 1}場｜${round.playing.join('、')}${restPart}\n`;
+                    });
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(txt)
+                            .then(() => showToast('✅ 已複製所有排程到剪貼簿'))
+                            .catch(() => fallbackTextareaCopy(txt));
+                    } else {
+                        fallbackTextareaCopy(txt);
+                    }
+                };
+
+                const fallbackTextareaCopy = (text) => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed';
+                    textarea.style.top = '0';
+                    textarea.style.left = '0';
+                    textarea.style.width = '2em';
+                    textarea.style.height = '2em';
+                    textarea.style.padding = '0';
+                    textarea.style.border = 'none';
+                    textarea.style.outline = 'none';
+                    textarea.style.boxShadow = 'none';
+                    textarea.style.background = 'transparent';
+                    document.body.appendChild(textarea);
+                    textarea.focus();
+                    textarea.select();
+                    try {
+                        const successful = document.execCommand('copy');
+                        if (successful) showToast('✅ 已複製所有排程到剪貼簿');
+                        else prompt('請手動複製以下內容：', text);
+                    } catch (err) {
+                        prompt('請手動複製以下內容：', text);
+                    } finally {
+                        document.body.removeChild(textarea);
+                    }
+                };
+
                 const parsePlayerText = () => {
-                  const lines = playerTextInput.value.split(/\r?\n/).map(line => line.trim()).filter(line => line);
-                  const names = lines.map(line => line.replace(/^\d+\.?\s*/, ''));
-                  names.forEach((name, idx) => {
-                    if (idx < players.value.length) {
-                      players.value[idx] = name;
+                    if (!playerTextInput.value || !playerTextInput.value.trim()) {
+                        showToast('請先貼上球員名單內容');
+                        return;
                     }
-                  });
-                  // 若貼上的人數比原本多，擴充players陣列
-                  if (names.length > players.value.length) {
-                    for (let i = players.value.length; i < names.length; i++) {
-                      players.value.push(names[i]);
+                    const names = extractNamesFromText(playerTextInput.value);
+                    if (!names.length) {
+                        showToast('找不到球員名單，請確認格式');
+                        return;
                     }
-                  }
+                    players.value = names.slice(0, 7);
+                    while (players.value.length < 7) players.value.push('');
+                    showPasteBox.value = false;
+                    showToast(`✅ 已解析 ${Math.min(names.length, 7)} 位球員`);
+                };
+
+                const handleTextPaste = (event) => {
+                    const pasted = event.clipboardData && event.clipboardData.getData('text');
+                    if (!pasted) return;
+                    const names = extractNamesFromText(pasted);
+                    if (names.length >= 4) {
+                        playerTextInput.value = pasted;
+                        players.value = names.slice(0, 7);
+                        while (players.value.length < 7) players.value.push('');
+                        showPasteBox.value = false;
+                        showToast(`✅ 已自動解析 ${Math.min(names.length, 7)} 位球員`);
+                        event.preventDefault();
+                    }
                 };
 
                 return {
                     players,
                     gameStarted,
-                    currentRound,
-                    allPlayers,
                     gameSchedule,
+                    activePlayerNames,
+                    showImageModal,
+                    scheduleImageUrl,
+                    canShareImage,
+                    showPasteBox,
+                    toastMessage,
+                    filledPlayersCount,
                     canStartGame,
                     totalRounds,
-                    currentPlayers,
-                    restingPlayers,
-                    nextRoundPlayers,
+                    adjustRounds,
                     autoFillPlayers,
-                    startGame,
-                    resetGame,
+                    generateSchedule,
+                    backToSetup,
+                    generateScheduleImage,
+                    closeImageModal,
+                    downloadScheduleImage,
+                    shareScheduleImage,
                     resetPlayers,
-                    nextRound,
-                    onJsonUpload,
                     customRounds,
-                    exportSchedule,
                     playerTextInput,
-                    parsePlayerText
+                    pastePlaceholder,
+                    parsePlayerText,
+                    handleTextPaste,
+                    copyAllSchedule
                 };
             }
         }).mount('#app');
     </script>
 </body>
+
 </html>
