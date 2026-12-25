@@ -4,33 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#667eea">
+    <meta name="theme-color" content="#059669">
     <title>羽球排點系統</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <style>
         :root {
-            --bg-page: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --bg-app: #f8f9fc;
+            --bg-outer: linear-gradient(155deg, #064e3b 0%, #0f766e 52%, #115e59 100%);
+            --bg-app: #f3f7f5;
             --bg-card: #ffffff;
-            --bg-subtle: #f1f3f9;
-            --primary: #667eea;
-            --primary-light: #764ba2;
-            --primary-dark: #4c51bf;
-            --primary-soft: #eef0ff;
-            --play-green: #4CAF50;
-            --play-green-dark: #2e7d32;
-            --play-green-soft: #e8f5e9;
+            --bg-subtle: #edf4f1;
+            --primary: #059669;
+            --primary-mid: #0d9488;
+            --primary-dark: #065f46;
+            --primary-soft: #e6f7f0;
+            --primary-border: #a7f3d0;
+            --line-green: #06c755;
+            --line-green-dark: #05a847;
             --amber: #f59e0b;
-            --amber-soft: #fff8e1;
-            --amber-border: #fcd34d;
-            --text-main: #1f2937;
-            --text-secondary: #555e6d;
-            --text-muted: #718096;
-            --border: #e2e6f0;
+            --amber-dark: #b45309;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+            --highlight-bg: #fef3c7;
+            --highlight-border: #f59e0b;
+            --highlight-text: #92400e;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #dce8e2;
+            --radius-sm: 10px;
             --radius-md: 14px;
             --radius-lg: 20px;
-            --shadow-sm: 0 2px 6px rgba(102, 126, 234, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
-            --shadow-dock: 0 -4px 20px rgba(76, 81, 191, 0.1);
+            --shadow-sm: 0 2px 8px rgba(6, 95, 70, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 8px 24px rgba(6, 95, 70, 0.12);
+            --shadow-dock: 0 -4px 20px rgba(6, 78, 59, 0.1);
         }
 
         * {
@@ -43,7 +49,7 @@
         html, body {
             min-height: 100%;
             font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
-            background: var(--bg-page);
+            background: var(--bg-outer);
             color: var(--text-main);
             -webkit-font-smoothing: antialiased;
         }
@@ -58,20 +64,20 @@
             display: flex;
             flex-direction: column;
             position: relative;
-            box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 0 48px rgba(0, 0, 0, 0.22);
         }
 
         /* Sticky Header */
         .app-header {
             position: sticky;
             top: 0;
-            z-index: 20;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            z-index: 25;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
-            padding: 12px 16px;
-            padding-top: max(12px, env(safe-area-inset-top));
+            padding: 11px 16px;
+            padding-top: max(11px, env(safe-area-inset-top));
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -86,38 +92,40 @@
         }
 
         .brand-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #10b981 0%, #047857 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 19px;
             flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.35);
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
         }
 
         .brand-title {
-            font-size: 17px;
-            font-weight: 700;
+            font-size: 16.5px;
+            font-weight: 800;
             color: var(--text-main);
             letter-spacing: -0.01em;
             line-height: 1.2;
         }
 
         .brand-sub {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
             font-weight: 500;
+            margin-top: 1px;
         }
 
         .header-pill {
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--primary-dark);
             background: var(--primary-soft);
-            padding: 5px 10px;
+            border: 1px solid var(--primary-border);
+            padding: 5px 11px;
             border-radius: 999px;
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
@@ -128,8 +136,8 @@
             background: var(--bg-card);
             color: var(--text-secondary);
             font-size: 13px;
-            font-weight: 600;
-            padding: 6px 11px;
+            font-weight: 700;
+            padding: 6px 12px;
             border-radius: 999px;
             cursor: pointer;
             display: inline-flex;
@@ -139,17 +147,50 @@
         }
 
         .header-icon-btn:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
             background: var(--bg-subtle);
         }
 
         /* Main scrollable content */
         .app-main {
             flex: 1;
-            padding: 16px 14px calc(92px + env(safe-area-inset-bottom));
+            padding: 14px 14px calc(94px + env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
+        }
+
+        /* LINE In-App Browser Notice Banner */
+        .line-banner {
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            color: #92400e;
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12.5px;
+            line-height: 1.45;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .line-banner-btn {
+            border: none;
+            background: #d97706;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .line-banner-btn:active {
+            transform: scale(0.96);
         }
 
         /* Cards */
@@ -166,12 +207,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .card-title {
             font-size: 15px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -179,8 +220,8 @@
         }
 
         .badge {
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 11.5px;
+            font-weight: 700;
             padding: 3px 9px;
             border-radius: 999px;
             font-variant-numeric: tabular-nums;
@@ -189,20 +230,21 @@
         .badge-primary {
             background: var(--primary-soft);
             color: var(--primary-dark);
+            border: 1px solid var(--primary-border);
         }
 
-        /* Quick Start Guide */
+        /* Quick 3-Step Guide */
         .guide-bar {
-            background: var(--primary-soft);
-            border: 1px solid #dbe2ff;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+            border: 1px solid var(--primary-border);
             border-radius: var(--radius-md);
-            padding: 10px 12px;
+            padding: 9px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 4px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--primary-dark);
         }
 
@@ -214,8 +256,8 @@
         }
 
         .guide-arrow {
-            opacity: 0.45;
-            font-size: 11px;
+            opacity: 0.4;
+            font-size: 12px;
         }
 
         .helper-note {
@@ -228,8 +270,8 @@
         .paste-card {
             padding: 0;
             overflow: hidden;
-            border-color: #fde68a;
-            background: #fffbeb;
+            border-color: var(--amber-border);
+            background: linear-gradient(180deg, #fffdf4 0%, #fffbeb 100%);
         }
 
         .paste-toggle {
@@ -243,7 +285,7 @@
             cursor: pointer;
             color: #92400e;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 800;
             text-align: left;
         }
 
@@ -254,8 +296,9 @@
         }
 
         .chevron {
-            font-size: 12px;
+            font-size: 11px;
             transition: transform 0.2s ease;
+            opacity: 0.7;
         }
 
         .chevron.open {
@@ -272,22 +315,22 @@
         .paste-textarea {
             width: 100%;
             padding: 12px;
-            border: 1.5px solid var(--amber-border);
+            border: 1.5px solid #fcd34d;
             border-radius: var(--radius-md);
             background: #ffffff;
             color: var(--text-main);
             font-family: inherit;
             font-size: 15px;
-            line-height: 1.5;
+            line-height: 1.55;
             resize: vertical;
-            min-height: 120px;
+            min-height: 116px;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .paste-textarea:focus {
             border-color: var(--amber);
-            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
         }
 
         .paste-actions {
@@ -316,29 +359,31 @@
         .player-row:focus-within {
             background: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.18);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
         }
 
         .player-num {
-            width: 28px;
-            height: 28px;
-            border-radius: 9px;
+            width: 29px;
+            height: 29px;
+            border-radius: 10px;
             background: #ffffff;
             color: var(--text-muted);
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
             font-variant-numeric: tabular-nums;
             border: 1px solid var(--border);
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
         }
 
         .player-row.filled .player-num {
-            background: var(--primary);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: #ffffff;
-            border-color: var(--primary);
+            border-color: transparent;
+            box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
         }
 
         .player-input {
@@ -348,7 +393,7 @@
             background: transparent;
             padding: 10px 4px;
             font-size: 16px;
-            font-weight: 500;
+            font-weight: 600;
             color: var(--text-main);
             outline: none;
         }
@@ -362,8 +407,8 @@
             border: none;
             background: #cbd5e1;
             color: #ffffff;
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             font-size: 11px;
             line-height: 1;
@@ -376,7 +421,7 @@
 
         .setup-hint {
             margin-top: 10px;
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--text-muted);
             text-align: center;
         }
@@ -407,7 +452,7 @@
             background: #ffffff;
             color: var(--text-main);
             font-size: 20px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -417,17 +462,17 @@
         }
 
         .stepper-btn:active {
-            transform: scale(0.94);
+            transform: scale(0.93);
             background: var(--primary-soft);
         }
 
         .stepper-input {
-            width: 48px;
+            width: 46px;
             border: none;
             background: transparent;
             text-align: center;
             font-size: 18px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text-main);
             font-variant-numeric: tabular-nums;
             outline: none;
@@ -448,11 +493,11 @@
 
         .chip-btn {
             flex: 1;
-            border: 1px solid var(--border);
+            border: 1.5px solid var(--border);
             background: var(--bg-subtle);
             color: var(--text-secondary);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             padding: 8px 6px;
             border-radius: 999px;
             cursor: pointer;
@@ -465,58 +510,256 @@
             color: var(--primary-dark);
         }
 
-        /* Schedule Result Summary */
-        .result-banner {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        /* Schedule Result Hero Banner (Court-inspired) */
+        .result-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #059669 0%, #0d9488 55%, #0f766e 100%);
             color: #ffffff;
-            border-radius: var(--radius-md);
-            padding: 12px 14px;
-            box-shadow: 0 6px 18px rgba(102, 126, 234, 0.28);
+            border-radius: var(--radius-lg);
+            padding: 15px 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        /* Subtle badminton court line decoration */
+        .result-hero::before {
+            content: '';
+            position: absolute;
+            right: -18px;
+            top: -18px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            pointer-events: none;
+        }
+
+        .result-hero::after {
+            content: '';
+            position: absolute;
+            right: 26px;
+            bottom: -36px;
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .result-hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-hero-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .result-hero-sub {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 3px;
+            font-weight: 500;
+        }
+
+        .result-hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Live Round Progress Control Bar inside Hero */
+        .progress-bar {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            padding: 8px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
 
-        .result-banner-title {
-            font-size: 17px;
-            font-weight: 800;
-            letter-spacing: -0.01em;
-            line-height: 1.2;
+        .progress-status {
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
         }
 
-        .result-banner-sub {
-            font-size: 11px;
-            opacity: 0.9;
-            margin-top: 2px;
+        .progress-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
         }
 
-        .result-banner-badge {
+        .progress-btn {
+            border: none;
             background: rgba(255, 255, 255, 0.2);
-            padding: 4px 10px;
-            border-radius: 999px;
+            color: #ffffff;
             font-size: 12px;
             font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
             white-space: nowrap;
+        }
+
+        .progress-btn.solid {
+            background: #ffffff;
+            color: var(--primary-dark);
+        }
+
+        .progress-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .progress-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Player Fair-Play Filter Strip */
+        .stats-strip {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-strip-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stats-clear-btn {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .stats-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .stat-pill {
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+
+        .stat-pill-count {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: #ffffff;
+            padding: 1px 6px;
+            border-radius: 999px;
             font-variant-numeric: tabular-nums;
         }
 
-        /* Schedule List (compact for 7 rounds on one phone screen) */
+        .stat-pill.selected {
+            background: var(--highlight-bg);
+            border-color: var(--highlight-border);
+            color: var(--highlight-text);
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.22);
+        }
+
+        .stat-pill.selected .stat-pill-count {
+            background: var(--amber);
+            color: #ffffff;
+        }
+
+        /* Schedule List Cards */
         .schedule-list {
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 8px;
         }
 
         .schedule-item {
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 8px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 15px;
+            padding: 10px 12px;
             box-shadow: var(--shadow-sm);
             display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.12s;
+        }
+
+        .schedule-item:active {
+            transform: scale(0.99);
+        }
+
+        .schedule-item.is-current {
+            border-color: var(--primary);
+            background: linear-gradient(180deg, #f0fdf8 0%, #ffffff 100%);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.16);
+        }
+
+        .schedule-item.is-next {
+            border-color: #fcd34d;
+            background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+        }
+
+        .schedule-item.is-done {
+            opacity: 0.62;
+            background: #f8faf9;
+        }
+
+        .schedule-item-head {
+            display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .schedule-round-num {
@@ -524,43 +767,78 @@
             font-weight: 800;
             color: var(--primary-dark);
             background: var(--primary-soft);
-            padding: 5px 8px;
+            padding: 3px 9px;
             border-radius: 8px;
             white-space: nowrap;
-            flex-shrink: 0;
             font-variant-numeric: tabular-nums;
         }
 
-        .schedule-item-body {
-            flex: 1;
-            min-width: 0;
+        .schedule-item.is-current .schedule-round-num {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .schedule-item.is-done .schedule-round-num {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .round-status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .round-status-badge.current {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .round-status-badge.next {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .round-status-badge.done {
+            background: #e2e8f0;
+            color: #64748b;
+        }
+
+        .round-status-hint {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .schedule-rows {
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 6px;
         }
 
         .schedule-line {
             display: flex;
-            align-items: baseline;
-            gap: 6px;
-            font-size: 13.5px;
-            line-height: 1.35;
+            align-items: flex-start;
+            gap: 7px;
         }
 
         .schedule-tag {
             font-size: 11px;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 6px;
+            font-weight: 800;
+            padding: 4px 7px;
+            border-radius: 7px;
             flex-shrink: 0;
             display: inline-flex;
             align-items: center;
             gap: 2px;
+            margin-top: 1px;
         }
 
         .schedule-tag.play {
-            background: var(--play-green-soft);
-            color: var(--play-green-dark);
+            background: #dcfce7;
+            color: #166534;
         }
 
         .schedule-tag.rest {
@@ -568,37 +846,65 @@
             color: #64748b;
         }
 
-        .schedule-names {
-            color: var(--text-main);
-            font-weight: 600;
-            word-break: break-word;
+        .name-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            flex: 1;
+            min-width: 0;
         }
 
-        .schedule-names.rest-names {
-            color: var(--text-secondary);
-            font-weight: 500;
+        .name-chip {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 8px;
+            line-height: 1.35;
+            transition: transform 0.12s, background 0.15s;
+        }
+
+        .name-chip.play {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #bbf7d0;
+        }
+
+        .name-chip.rest {
+            background: #f8fafc;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
             font-size: 12.5px;
+        }
+
+        .name-chip.focused {
+            background: var(--highlight-bg) !important;
+            color: var(--highlight-text) !important;
+            border-color: var(--highlight-border) !important;
+            box-shadow: 0 2px 6px rgba(245, 158, 11, 0.28);
+            transform: translateY(-1px);
         }
 
         /* Buttons */
         .btn {
             border: none;
             border-radius: var(--radius-md);
-            padding: 12px 16px;
-            font-size: 15px;
+            padding: 11px 14px;
+            font-size: 14.5px;
             font-weight: 700;
             font-family: inherit;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             transition: transform 0.1s, opacity 0.15s, background 0.15s;
             min-height: 46px;
+            white-space: nowrap;
         }
 
         .btn:active:not(:disabled) {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         .btn:disabled {
@@ -607,9 +913,15 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-line {
+            background: var(--line-green);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28);
         }
 
         .btn-amber {
@@ -626,7 +938,7 @@
         .btn-soft-primary {
             background: var(--primary-soft);
             color: var(--primary-dark);
-            border: 1px solid #c7d2fe;
+            border: 1px solid var(--primary-border);
         }
 
         .btn-sm {
@@ -639,30 +951,30 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.74);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 60;
-            padding: 16px;
+            padding: 14px;
         }
 
         .modal-sheet {
             width: 100%;
             max-width: 440px;
-            max-height: 90dvh;
+            max-height: 92dvh;
             background: var(--bg-card);
             border-radius: var(--radius-lg);
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
         }
 
         .modal-head {
-            padding: 14px 16px;
+            padding: 13px 16px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -671,8 +983,8 @@
         }
 
         .modal-title {
-            font-size: 16px;
-            font-weight: 700;
+            font-size: 15.5px;
+            font-weight: 800;
             color: var(--text-main);
         }
 
@@ -683,7 +995,7 @@
             border: none;
             background: var(--bg-subtle);
             color: var(--text-secondary);
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -693,7 +1005,7 @@
         .modal-body {
             padding: 14px;
             overflow-y: auto;
-            background: var(--bg-page);
+            background: #e9f2ee;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -703,10 +1015,11 @@
         .preview-img {
             width: 100%;
             height: auto;
-            border-radius: 12px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(6, 78, 59, 0.16);
             display: block;
             -webkit-touch-callout: default;
+            -webkit-user-select: auto;
             user-select: auto;
         }
 
@@ -715,9 +1028,19 @@
             color: var(--text-secondary);
             text-align: center;
             background: var(--bg-card);
-            padding: 6px 12px;
+            padding: 7px 12px;
             border-radius: 999px;
             border: 1px solid var(--border);
+        }
+
+        .preview-tip-warn {
+            width: 100%;
+            border-radius: 12px;
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: #92400e;
+            padding: 10px 12px;
+            line-height: 1.5;
         }
 
         .modal-foot {
@@ -740,10 +1063,10 @@
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-top: 1px solid var(--border);
-            padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             z-index: 30;
             box-shadow: var(--shadow-dock);
         }
@@ -753,9 +1076,14 @@
         }
 
         .dock-icon {
-            min-width: 48px;
-            padding: 10px 12px;
+            min-width: 44px;
+            padding: 10px;
             flex-shrink: 0;
+        }
+
+        .dock-compact {
+            padding: 10px 11px;
+            font-size: 13.5px;
         }
 
         /* Toast */
@@ -764,18 +1092,18 @@
             top: max(68px, calc(env(safe-area-inset-top) + 60px));
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.92);
+            background: rgba(15, 23, 42, 0.93);
             color: #ffffff;
             padding: 10px 16px;
-            border-radius: 999px;
+            border-radius: 14px;
             font-size: 13px;
             font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
             z-index: 100;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-            white-space: nowrap;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+            width: max-content;
             max-width: calc(100vw - 32px);
-            overflow: hidden;
-            text-overflow: ellipsis;
             pointer-events: none;
         }
 
@@ -801,25 +1129,33 @@
                     <div class="brand-icon">🏸</div>
                     <div>
                         <div class="brand-title">羽球排點系統</div>
-                        <div class="brand-sub" v-if="!gameStarted">手機快速排點工具</div>
-                        <div class="brand-sub" v-else>排程結果（共 {{ activePlayerNames.length }} 人）</div>
+                        <div class="brand-sub" v-if="!gameStarted">手機快速排點 · LINE 分享好工具</div>
+                        <div class="brand-sub" v-else>
+                            共 {{ activePlayerNames.length }} 位球友 · {{ totalRounds }} 場
+                        </div>
                     </div>
                 </div>
                 <span class="header-pill" v-if="!gameStarted">已填 {{ filledPlayersCount }}/7</span>
                 <button v-else @click="backToSetup" class="header-icon-btn">
-                    ← 修改
+                    ← 修改名單
                 </button>
             </header>
 
             <!-- Setup View -->
             <main class="app-main" v-if="!gameStarted">
+                <!-- LINE In-App Browser Notice -->
+                <div class="line-banner" v-if="isLineBrowser && isHttpPage">
+                    <span>📱 LINE 內建瀏覽器無法直接分享圖片，建議用外部瀏覽器開啟</span>
+                    <button type="button" class="line-banner-btn" @click="openInExternalBrowser">用瀏覽器開</button>
+                </div>
+
                 <!-- Quick 3-step Guide -->
                 <div class="guide-bar" aria-label="使用步驟">
-                    <span class="guide-step">① 貼上或輸入名單</span>
+                    <span class="guide-step">① 貼上名單</span>
                     <span class="guide-arrow">›</span>
-                    <span class="guide-step">② 選擇場數</span>
+                    <span class="guide-step">② 選場數</span>
                     <span class="guide-arrow">›</span>
-                    <span class="guide-step">③ 產生排點</span>
+                    <span class="guide-step">③ 排點分享</span>
                 </div>
 
                 <!-- Quick Paste Announcement -->
@@ -827,20 +1163,20 @@
                     <button type="button" class="paste-toggle" @click="showPasteBox = !showPasteBox">
                         <span class="paste-toggle-left">
                             <span>📋</span>
-                            <span>快速貼上 LINE 活動公告</span>
+                            <span>快速貼上 LINE 報名公告</span>
                         </span>
                         <span class="chevron" :class="{ open: showPasteBox }">▼</span>
                     </button>
                     <div class="paste-body" v-if="showPasteBox">
                         <textarea
                             v-model="playerTextInput"
-                            rows="6"
+                            rows="5"
                             class="paste-textarea"
                             :placeholder="pastePlaceholder"
                             @paste="handleTextPaste"
                         ></textarea>
                         <div class="helper-note" style="color: #92400e;">
-                            💡 貼上後會自動抓取「分隔線／以下報名成員」下方的名字，也可手動按下方按鈕解析。
+                            💡 貼上後會自動抓取「分隔線／以下報名成員」下方的名字，也可手動按按鈕解析。
                         </div>
                         <div class="paste-actions">
                             <button @click="parsePlayerText" class="btn btn-amber btn-sm" style="flex: 2;">
@@ -860,7 +1196,7 @@
                         <span class="badge badge-primary">至少 4 人</span>
                     </div>
                     <p class="helper-note" style="margin-bottom: 10px;">
-                        可手動輸入或修正姓名，系統會平均分配上場與休息。
+                        可手動輸入或修正姓名，系統會平均分配每位球友的上場與休息。
                     </p>
                     <div class="player-list">
                         <div
@@ -893,7 +1229,7 @@
                     <div class="rounds-row">
                         <div>
                             <div class="card-title">🎯 排點場數</div>
-                            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">預設 7 場，剛好一頁好截圖</div>
+                            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">預設 7 場，7 人輪換最平均好截圖</div>
                         </div>
                         <div class="stepper">
                             <button type="button" class="stepper-btn" @click="adjustRounds(-1)" aria-label="減少場數">−</button>
@@ -924,29 +1260,127 @@
 
             <!-- Schedule Result View -->
             <main class="app-main" v-else>
-                <section class="result-banner">
-                    <div>
-                        <div class="result-banner-title">📋 排點完成</div>
-                        <div class="result-banner-sub">{{ activePlayerNames.join('、') }}</div>
+                <div class="line-banner" v-if="isLineBrowser && isHttpPage">
+                    <span>📱 要分享圖片？用外部瀏覽器開啟會自動保留這份排程</span>
+                    <button type="button" class="line-banner-btn" @click="openInExternalBrowser">用瀏覽器開</button>
+                </div>
+
+                <!-- Court Hero Banner + Live Progress Control -->
+                <section class="result-hero">
+                    <div class="result-hero-top">
+                        <div>
+                            <div class="result-hero-title">🏸 羽球排點表</div>
+                            <div class="result-hero-sub">{{ todayLabel }} · 點擊任一場次可標記目前進度</div>
+                        </div>
+                        <span class="result-hero-badge">共 {{ totalRounds }} 場</span>
                     </div>
-                    <span class="result-banner-badge">共 {{ totalRounds }} 場</span>
+
+                    <div class="progress-bar">
+                        <div class="progress-status" v-if="currentRoundIndex === -1">
+                            <span>⏱️ 尚未開始計場</span>
+                        </div>
+                        <div class="progress-status" v-else>
+                            <span>🔥 目前第 {{ currentRoundIndex + 1 }} 場進行中</span>
+                        </div>
+                        <div class="progress-controls" v-if="currentRoundIndex === -1">
+                            <button type="button" class="progress-btn solid" @click="setCurrentRound(0)">
+                                ▶ 第 1 場開打
+                            </button>
+                        </div>
+                        <div class="progress-controls" v-else>
+                            <button
+                                type="button"
+                                class="progress-btn"
+                                :disabled="currentRoundIndex <= 0"
+                                @click="stepCurrentRound(-1)"
+                            >◀</button>
+                            <button
+                                type="button"
+                                class="progress-btn solid"
+                                :disabled="currentRoundIndex >= gameSchedule.length - 1"
+                                @click="stepCurrentRound(1)"
+                            >下一場 ▶</button>
+                            <button
+                                type="button"
+                                class="progress-btn"
+                                @click="setCurrentRound(-1)"
+                                title="清除進度標記"
+                            >✕</button>
+                        </div>
+                    </div>
                 </section>
 
+                <!-- Player Fair-Play Summary & Highlight Filter -->
+                <section class="stats-strip">
+                    <div class="stats-strip-head">
+                        <span>👥 點選姓名可高亮個人場次（附上場次數）</span>
+                        <button
+                            v-if="selectedPlayer"
+                            type="button"
+                            class="stats-clear-btn"
+                            @click="selectedPlayer = ''"
+                        >取消高亮</button>
+                    </div>
+                    <div class="stats-pills">
+                        <button
+                            v-for="stat in playerPlayCounts"
+                            :key="stat.name"
+                            type="button"
+                            class="stat-pill"
+                            :class="{ selected: selectedPlayer === stat.name }"
+                            @click="togglePlayerHighlight(stat.name)"
+                        >
+                            <span>{{ stat.name }}</span>
+                            <span class="stat-pill-count">{{ stat.count }}場</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Round Cards -->
                 <section class="schedule-list">
                     <div
                         v-for="(round, index) in gameSchedule"
                         :key="index"
                         class="schedule-item"
+                        :class="{
+                            'is-current': currentRoundIndex === index,
+                            'is-next': currentRoundIndex !== -1 && currentRoundIndex + 1 === index,
+                            'is-done': currentRoundIndex !== -1 && index < currentRoundIndex
+                        }"
+                        @click="toggleCurrentRound(index)"
                     >
-                        <span class="schedule-round-num">第 {{ index + 1 }} 場</span>
-                        <div class="schedule-item-body">
+                        <div class="schedule-item-head">
+                            <span class="schedule-round-num">第 {{ index + 1 }} 場</span>
+                            <span v-if="currentRoundIndex === index" class="round-status-badge current">🔥 進行中</span>
+                            <span v-else-if="currentRoundIndex !== -1 && currentRoundIndex + 1 === index" class="round-status-badge next">⏭️ 下一場準備</span>
+                            <span v-else-if="currentRoundIndex !== -1 && index < currentRoundIndex" class="round-status-badge done">✓ 已完賽</span>
+                            <span v-else class="round-status-hint">點擊設為目前場次</span>
+                        </div>
+
+                        <div class="schedule-rows">
                             <div class="schedule-line">
                                 <span class="schedule-tag play">🏸 上場</span>
-                                <span class="schedule-names" style="color: var(--play-green-dark);">{{ round.playing.join('、') }}</span>
+                                <div class="name-chips">
+                                    <span
+                                        v-for="name in round.playing"
+                                        :key="name"
+                                        class="name-chip play"
+                                        :class="{ focused: selectedPlayer === name }"
+                                        @click.stop="togglePlayerHighlight(name)"
+                                    >{{ name }}</span>
+                                </div>
                             </div>
                             <div class="schedule-line" v-if="round.resting.length > 0">
                                 <span class="schedule-tag rest">☕ 休息</span>
-                                <span class="schedule-names rest-names">{{ round.resting.join('、') }}</span>
+                                <div class="name-chips">
+                                    <span
+                                        v-for="name in round.resting"
+                                        :key="name"
+                                        class="name-chip rest"
+                                        :class="{ focused: selectedPlayer === name }"
+                                        @click.stop="togglePlayerHighlight(name)"
+                                    >{{ name }}</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -975,10 +1409,13 @@
                 <button @click="backToSetup" class="btn btn-soft dock-icon" title="返回修改名單" aria-label="返回修改名單">
                     ↩️
                 </button>
-                <button @click="generateScheduleImage" class="btn btn-primary dock-grow">
-                    📷 產生圖片
+                <button @click="generateScheduleImage" class="btn btn-primary dock-grow dock-compact">
+                    📷 排程圖
                 </button>
-                <button @click="copyAllSchedule" class="btn btn-soft-primary" style="min-width: 82px; padding: 12px 12px;">
+                <button @click="shareScheduleToLine" class="btn btn-line dock-grow dock-compact">
+                    💬 傳 LINE
+                </button>
+                <button @click="copyAllSchedule" class="btn btn-soft-primary dock-compact" title="複製排程文字">
                     📋 複製
                 </button>
             </footer>
@@ -987,16 +1424,31 @@
             <div class="modal-overlay" v-if="showImageModal" @click.self="closeImageModal">
                 <div class="modal-sheet">
                     <div class="modal-head">
-                        <div class="modal-title">📷 排程圖片</div>
+                        <div class="modal-title">📷 排程分享圖</div>
                         <button type="button" class="modal-close" @click="closeImageModal" aria-label="關閉">✕</button>
                     </div>
                     <div class="modal-body">
                         <img :src="scheduleImageUrl" alt="羽球排點結果" class="preview-img" />
-                        <div class="preview-tip">💡 長按圖片即可儲存到相簿或傳到 LINE</div>
+                        <div class="preview-tip preview-tip-warn" v-if="isLineBrowser">
+                            <strong>LINE 內建瀏覽器不支援直接分享／下載圖片</strong><br>
+                            請「長按上方圖片」儲存，或點下方傳送文字／改用外部瀏覽器開啟
+                        </div>
+                        <div class="preview-tip" v-else>💡 可點下方直接分享給球友，或長按圖片儲存</div>
                     </div>
-                    <div class="modal-foot">
+                    <div class="modal-foot" v-if="isLineBrowser">
+                        <button @click="shareScheduleToLine" class="btn btn-line dock-grow">
+                            💬 傳文字到 LINE
+                        </button>
+                        <button v-if="isHttpPage" @click="openInExternalBrowser" class="btn btn-soft-primary dock-grow">
+                            🌐 外部瀏覽器
+                        </button>
+                        <button v-else @click="copyAllSchedule" class="btn btn-soft-primary dock-grow">
+                            📋 複製文字
+                        </button>
+                    </div>
+                    <div class="modal-foot" v-else>
                         <button v-if="canShareImage" @click="shareScheduleImage" class="btn btn-primary dock-grow">
-                            📤 分享
+                            📤 分享圖片
                         </button>
                         <button @click="downloadScheduleImage" class="btn" :class="canShareImage ? 'btn-soft-primary dock-grow' : 'btn-primary dock-grow'">
                             💾 下載圖片
@@ -1026,18 +1478,28 @@
                 const toastMessage = ref('');
                 const gameSchedule = ref([]);
                 const activePlayerNames = ref([]);
+                const currentRoundIndex = ref(-1);
+                const selectedPlayer = ref('');
                 const showImageModal = ref(false);
                 const scheduleImageUrl = ref('');
                 const canShareImage = ref(false);
+                const isLineBrowser = /\bLine\//i.test(navigator.userAgent || '');
+                const isHttpPage = /^https?:$/i.test(window.location.protocol || '');
                 let scheduleImageBlob = null;
                 let toastTimer = null;
 
-                const showToast = (msg) => {
+                const todayLabel = computed(() => {
+                    const now = new Date();
+                    const days = ['日', '一', '二', '三', '四', '五', '六'];
+                    return `${now.getMonth() + 1}/${now.getDate()}（${days[now.getDay()]}）`;
+                });
+
+                const showToast = (msg, duration = 2200) => {
                     toastMessage.value = msg;
                     if (toastTimer) clearTimeout(toastTimer);
                     toastTimer = setTimeout(() => {
                         toastMessage.value = '';
-                    }, 2200);
+                    }, duration);
                 };
 
                 const filledPlayersCount = computed(() => {
@@ -1053,9 +1515,48 @@
                     return Number.isFinite(val) && val > 0 ? Math.min(val, 50) : 7;
                 });
 
+                const playerPlayCounts = computed(() => {
+                    const counts = {};
+                    activePlayerNames.value.forEach(name => {
+                        counts[name] = 0;
+                    });
+                    gameSchedule.value.forEach(round => {
+                        round.playing.forEach(name => {
+                            if (counts[name] !== undefined) counts[name]++;
+                        });
+                    });
+                    return activePlayerNames.value.map(name => ({
+                        name,
+                        count: counts[name] || 0
+                    }));
+                });
+
                 const adjustRounds = (delta) => {
                     const next = Math.max(1, Math.min(50, (Number(customRounds.value) || 7) + delta));
                     customRounds.value = next;
+                };
+
+                const setCurrentRound = (idx) => {
+                    if (idx < 0 || idx >= gameSchedule.value.length) {
+                        currentRoundIndex.value = -1;
+                        return;
+                    }
+                    currentRoundIndex.value = idx;
+                };
+
+                const toggleCurrentRound = (idx) => {
+                    currentRoundIndex.value = currentRoundIndex.value === idx ? -1 : idx;
+                };
+
+                const stepCurrentRound = (delta) => {
+                    const next = currentRoundIndex.value + delta;
+                    if (next >= 0 && next < gameSchedule.value.length) {
+                        currentRoundIndex.value = next;
+                    }
+                };
+
+                const togglePlayerHighlight = (name) => {
+                    selectedPlayer.value = selectedPlayer.value === name ? '' : name;
                 };
 
                 const sanitizeLineToName = (line) => {
@@ -1179,6 +1680,8 @@
                     customRounds.value = totalRounds.value;
                     activePlayerNames.value = uniqueNames;
                     gameSchedule.value = generateGameSchedule(uniqueNames);
+                    currentRoundIndex.value = -1;
+                    selectedPlayer.value = '';
                     gameStarted.value = true;
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 };
@@ -1188,40 +1691,74 @@
                     gameStarted.value = false;
                     gameSchedule.value = [];
                     activePlayerNames.value = [];
+                    currentRoundIndex.value = -1;
+                    selectedPlayer.value = '';
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 };
 
                 const drawRoundedRect = (ctx, x, y, w, h, r) => {
+                    const radius = Math.min(r, w / 2, h / 2);
                     ctx.beginPath();
-                    ctx.moveTo(x + r, y);
-                    ctx.lineTo(x + w - r, y);
-                    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-                    ctx.lineTo(x + w, y + h - r);
-                    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-                    ctx.lineTo(x + r, y + h);
-                    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-                    ctx.lineTo(x, y + r);
-                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.moveTo(x + radius, y);
+                    ctx.lineTo(x + w - radius, y);
+                    ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+                    ctx.lineTo(x + w, y + h - radius);
+                    ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+                    ctx.lineTo(x + radius, y + h);
+                    ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+                    ctx.lineTo(x, y + radius);
+                    ctx.quadraticCurveTo(x, y, x + radius, y);
                     ctx.closePath();
                 };
 
-                const wrapTextLines = (ctx, text, maxWidth) => {
-                    if (!text) return [''];
-                    const parts = text.split('、');
-                    const lines = [];
-                    let current = '';
-                    parts.forEach((part, idx) => {
-                        const token = idx < parts.length - 1 ? `${part}、` : part;
-                        const testLine = current + token;
-                        if (current && ctx.measureText(testLine).width > maxWidth) {
-                            lines.push(current.replace(/、$/, ''));
-                            current = token;
+                const layoutPillRows = (ctx, names, maxWidth, pillPadX, pillGapX, pillH, pillGapY) => {
+                    const rows = [];
+                    let currentRow = [];
+                    let currentW = 0;
+
+                    names.forEach((name) => {
+                        const textW = ctx.measureText(name).width;
+                        const pillW = Math.min(maxWidth, textW + pillPadX * 2);
+                        const needed = currentRow.length ? currentW + pillGapX + pillW : pillW;
+                        if (currentRow.length && needed > maxWidth) {
+                            rows.push(currentRow);
+                            currentRow = [{ name, w: pillW }];
+                            currentW = pillW;
                         } else {
-                            current = testLine;
+                            currentRow.push({ name, w: pillW });
+                            currentW = needed;
                         }
                     });
-                    if (current) lines.push(current.replace(/、$/, ''));
-                    return lines;
+                    if (currentRow.length) rows.push(currentRow);
+
+                    const totalHeight = rows.length
+                        ? rows.length * pillH + (rows.length - 1) * pillGapY
+                        : 0;
+                    return { rows, totalHeight };
+                };
+
+                const drawPillRows = (ctx, layout, startX, startY, opts) => {
+                    let y = startY;
+                    ctx.font = opts.font;
+                    ctx.textBaseline = 'middle';
+                    layout.rows.forEach((row) => {
+                        let x = startX;
+                        row.forEach((pill) => {
+                            drawRoundedRect(ctx, x, y, pill.w, opts.pillH, opts.radius);
+                            ctx.fillStyle = opts.bg;
+                            ctx.fill();
+                            if (opts.border) {
+                                ctx.lineWidth = 1.5;
+                                ctx.strokeStyle = opts.border;
+                                ctx.stroke();
+                            }
+                            ctx.fillStyle = opts.color;
+                            ctx.fillText(pill.name, x + opts.padX, y + opts.pillH / 2 + 1, pill.w - opts.padX * 2);
+                            x += pill.w + opts.gapX;
+                        });
+                        y += opts.pillH + opts.gapY;
+                    });
+                    ctx.textBaseline = 'alphabetic';
                 };
 
                 const generateScheduleImage = () => {
@@ -1231,33 +1768,42 @@
                     }
                     const fontFamily = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif';
                     const width = 1080;
-                    const padding = 44;
-                    const gap = 22;
+                    const padding = 40;
+                    const gap = 20;
                     const useTwoCols = gameSchedule.value.length > 8;
                     const cols = useTwoCols ? 2 : 1;
                     const cardWidth = (width - padding * 2 - gap * (cols - 1)) / cols;
-                    const innerPad = 24;
-                    const tagWidth = 96;
-                    const textMaxWidth = cardWidth - innerPad * 2 - tagWidth - 14;
+                    const innerPad = useTwoCols ? 22 : 26;
+                    const tagWidth = useTwoCols ? 96 : 108;
+                    const tagGap = 14;
+                    const pillsMaxWidth = cardWidth - innerPad * 2 - tagWidth - tagGap;
 
-                    // Measure card heights first
+                    const playFont = `700 ${useTwoCols ? 24 : 28}px ${fontFamily}`;
+                    const restFont = `600 ${useTwoCols ? 22 : 25}px ${fontFamily}`;
+                    const playPillH = useTwoCols ? 42 : 48;
+                    const restPillH = useTwoCols ? 38 : 42;
+                    const pillPadX = useTwoCols ? 14 : 18;
+                    const pillGapX = 10;
+                    const pillGapY = 10;
+
                     const measureCanvas = document.createElement('canvas');
                     const mctx = measureCanvas.getContext('2d');
-                    const headerH = 156;
-                    const footerH = 60;
+                    const headerH = currentRoundIndex.value !== -1 ? 184 : 152;
+                    const statsBoxH = 74;
+                    const footerH = 44;
 
                     const cards = gameSchedule.value.map((round, idx) => {
-                        mctx.font = `600 ${useTwoCols ? 26 : 30}px ${fontFamily}`;
-                        const playLines = wrapTextLines(mctx, round.playing.join('、'), textMaxWidth);
-                        mctx.font = `500 ${useTwoCols ? 24 : 28}px ${fontFamily}`;
-                        const restLines = round.resting.length
-                            ? wrapTextLines(mctx, round.resting.join('、'), textMaxWidth)
-                            : [];
-                        const lineH = useTwoCols ? 36 : 42;
-                        const cardHeadH = useTwoCols ? 50 : 56;
-                        const restGap = restLines.length ? 12 : 0;
-                        const h = innerPad + cardHeadH + playLines.length * lineH + restGap + restLines.length * lineH + innerPad;
-                        return { idx, playLines, restLines, h, lineH, cardHeadH };
+                        mctx.font = playFont;
+                        const playLayout = layoutPillRows(mctx, round.playing, pillsMaxWidth, pillPadX, pillGapX, playPillH, pillGapY);
+                        mctx.font = restFont;
+                        const restLayout = round.resting.length
+                            ? layoutPillRows(mctx, round.resting, pillsMaxWidth, pillPadX, pillGapX, restPillH, pillGapY)
+                            : { rows: [], totalHeight: 0 };
+
+                        const headH = useTwoCols ? 46 : 50;
+                        const restGap = restLayout.totalHeight ? 14 : 0;
+                        const h = innerPad + headH + 14 + playLayout.totalHeight + restGap + restLayout.totalHeight + innerPad;
+                        return { idx, playLayout, restLayout, h, headH };
                     });
 
                     const rows = Math.ceil(cards.length / cols);
@@ -1272,7 +1818,7 @@
                     }
 
                     const bodyH = rowHeights.reduce((sum, h) => sum + h, 0) + gap * Math.max(0, rows - 1);
-                    const totalH = padding + headerH + 28 + bodyH + footerH + padding * 0.5;
+                    const totalH = padding + headerH + 24 + bodyH + 22 + statsBoxH + footerH + padding * 0.4;
 
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
@@ -1281,110 +1827,190 @@
 
                     // Background
                     const bgGrad = ctx.createLinearGradient(0, 0, width, canvas.height);
-                    bgGrad.addColorStop(0, '#eef0ff');
-                    bgGrad.addColorStop(1, '#f3efff');
+                    bgGrad.addColorStop(0, '#eaf7f1');
+                    bgGrad.addColorStop(1, '#f3f9f6');
                     ctx.fillStyle = bgGrad;
                     ctx.fillRect(0, 0, width, canvas.height);
 
-                    // Header banner
-                    const grad = ctx.createLinearGradient(padding, padding, width - padding, padding + headerH);
-                    grad.addColorStop(0, '#667eea');
-                    grad.addColorStop(1, '#764ba2');
+                    // Header banner (Court Emerald)
+                    const headerGrad = ctx.createLinearGradient(padding, padding, width - padding, padding + headerH);
+                    headerGrad.addColorStop(0, '#059669');
+                    headerGrad.addColorStop(0.6, '#0d9488');
+                    headerGrad.addColorStop(1, '#0f766e');
+                    ctx.save();
                     drawRoundedRect(ctx, padding, padding, width - padding * 2, headerH, 28);
-                    ctx.fillStyle = grad;
+                    ctx.fillStyle = headerGrad;
                     ctx.fill();
+                    ctx.clip();
+
+                    // Decorative court rings
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(width - padding - 40, padding + 24, 92, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                    ctx.beginPath();
+                    ctx.arc(width - padding - 130, padding + headerH + 10, 74, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
 
                     ctx.fillStyle = '#ffffff';
                     ctx.font = `800 44px ${fontFamily}`;
-                    ctx.fillText('羽球排點表', padding + 36, padding + 68);
+                    ctx.fillText('🏸 羽球排點表', padding + 32, padding + 68);
 
                     ctx.font = `500 24px ${fontFamily}`;
-                    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-                    const playerSummary = `球友：${activePlayerNames.value.join('、')}`;
-                    const summaryLines = wrapTextLines(ctx, playerSummary, width - padding * 2 - 220);
-                    ctx.fillText(summaryLines[0] + (summaryLines.length > 1 ? '…' : ''), padding + 36, padding + 114);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                    ctx.fillText(`${todayLabel.value} · 共 ${activePlayerNames.value.length} 位球友`, padding + 34, padding + 112);
+
+                    if (currentRoundIndex.value !== -1) {
+                        const statusPillText = `🔥 目前進行中：第 ${currentRoundIndex.value + 1} 場`;
+                        ctx.font = `700 22px ${fontFamily}`;
+                        const sw = ctx.measureText(statusPillText).width + 36;
+                        drawRoundedRect(ctx, padding + 34, padding + 128, sw, 38, 19);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+                        ctx.fill();
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillText(statusPillText, padding + 52, padding + 154);
+                    }
 
                     // Total rounds pill
                     const pillText = `共 ${totalRounds.value} 場`;
-                    ctx.font = `700 26px ${fontFamily}`;
+                    ctx.font = `800 26px ${fontFamily}`;
                     const pillW = ctx.measureText(pillText).width + 44;
-                    drawRoundedRect(ctx, width - padding - 36 - pillW, padding + 42, pillW, 56, 28);
-                    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+                    drawRoundedRect(ctx, width - padding - 32 - pillW, padding + 36, pillW, 54, 27);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
                     ctx.fill();
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
                     ctx.fillStyle = '#ffffff';
-                    ctx.fillText(pillText, width - padding - 36 - pillW + 22, padding + 79);
+                    ctx.fillText(pillText, width - padding - 32 - pillW + 22, padding + 72);
 
-                    // Cards
-                    let y = padding + headerH + 28;
+                    // Round Cards
+                    let y = padding + headerH + 24;
                     for (let r = 0; r < rows; r++) {
                         const rowH = rowHeights[r];
                         for (let c = 0; c < cols; c++) {
                             const card = cards[r * cols + c];
                             if (!card) continue;
                             const x = padding + c * (cardWidth + gap);
+                            const isCurrent = currentRoundIndex.value === card.idx;
+                            const isNext = currentRoundIndex.value !== -1 && currentRoundIndex.value + 1 === card.idx;
+                            const isDone = currentRoundIndex.value !== -1 && card.idx < currentRoundIndex.value;
 
-                            // Card bg
+                            // Card container
                             drawRoundedRect(ctx, x, y, cardWidth, rowH, 22);
-                            ctx.fillStyle = '#ffffff';
+                            ctx.fillStyle = isCurrent ? '#f2fdf8' : (isDone ? '#f8faf9' : '#ffffff');
                             ctx.fill();
-                            ctx.lineWidth = 2;
-                            ctx.strokeStyle = '#dde2f2';
+                            ctx.lineWidth = isCurrent ? 3.5 : 2;
+                            ctx.strokeStyle = isCurrent ? '#059669' : (isNext ? '#fcd34d' : '#d8e7e0');
                             ctx.stroke();
 
-                            // Round title
-                            ctx.fillStyle = '#4c51bf';
-                            ctx.font = `800 ${useTwoCols ? 28 : 32}px ${fontFamily}`;
-                            ctx.fillText(`第 ${card.idx + 1} 場`, x + innerPad, y + innerPad + 28);
+                            // Round badge
+                            const roundLabel = `第 ${card.idx + 1} 場`;
+                            ctx.font = `800 ${useTwoCols ? 24 : 26}px ${fontFamily}`;
+                            const rlW = ctx.measureText(roundLabel).width + 28;
+                            drawRoundedRect(ctx, x + innerPad, y + innerPad, rlW, 38, 10);
+                            ctx.fillStyle = isCurrent ? '#059669' : (isDone ? '#e2e8f0' : '#e6f7f0');
+                            ctx.fill();
+                            ctx.fillStyle = isCurrent ? '#ffffff' : (isDone ? '#475569' : '#065f46');
+                            ctx.fillText(roundLabel, x + innerPad + 14, y + innerPad + 28);
 
-                            // Divider line
-                            ctx.strokeStyle = '#e5e9f5';
-                            ctx.lineWidth = 2;
+                            // Status tag on right of header
+                            if (isCurrent || isNext || isDone) {
+                                const stText = isCurrent ? '🔥 進行中' : (isNext ? '⏭️ 下一場' : '✓ 已完賽');
+                                ctx.font = `700 20px ${fontFamily}`;
+                                const stW = ctx.measureText(stText).width + 24;
+                                drawRoundedRect(ctx, x + cardWidth - innerPad - stW, y + innerPad + 3, stW, 32, 16);
+                                ctx.fillStyle = isCurrent ? '#dcfce7' : (isNext ? '#fef3c7' : '#e2e8f0');
+                                ctx.fill();
+                                ctx.fillStyle = isCurrent ? '#166534' : (isNext ? '#92400e' : '#64748b');
+                                ctx.fillText(stText, x + cardWidth - innerPad - stW + 12, y + innerPad + 26);
+                            }
+
+                            // Divider
+                            const divY = y + innerPad + card.headH;
+                            ctx.strokeStyle = '#e5f0eb';
+                            ctx.lineWidth = 1.5;
                             ctx.beginPath();
-                            ctx.moveTo(x + innerPad, y + innerPad + card.cardHeadH - 8);
-                            ctx.lineTo(x + cardWidth - innerPad, y + innerPad + card.cardHeadH - 8);
+                            ctx.moveTo(x + innerPad, divY);
+                            ctx.lineTo(x + cardWidth - innerPad, divY);
                             ctx.stroke();
 
-                            // Playing tag + names
-                            let curY = y + innerPad + card.cardHeadH + 26;
-                            drawRoundedRect(ctx, x + innerPad, curY - 25, tagWidth, 34, 8);
-                            ctx.fillStyle = '#e8f5e9';
+                            // Playing tag + player pills
+                            let curY = divY + 14;
+                            drawRoundedRect(ctx, x + innerPad, curY + 4, tagWidth, playPillH - 8, 10);
+                            ctx.fillStyle = isDone ? '#e2e8f0' : '#dcfce7';
                             ctx.fill();
-                            ctx.fillStyle = '#2e7d32';
-                            ctx.font = `700 20px ${fontFamily}`;
-                            ctx.fillText('🏸 上場', x + innerPad + 11, curY - 1);
+                            ctx.fillStyle = isDone ? '#64748b' : '#166534';
+                            ctx.font = `700 ${useTwoCols ? 19 : 21}px ${fontFamily}`;
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText('🏸 上場', x + innerPad + 12, curY + playPillH / 2 + 1);
+                            ctx.textBaseline = 'alphabetic';
 
-                            ctx.fillStyle = '#2e7d32';
-                            ctx.font = `600 ${useTwoCols ? 26 : 30}px ${fontFamily}`;
-                            card.playLines.forEach((line, li) => {
-                                ctx.fillText(line, x + innerPad + tagWidth + 14, curY + li * card.lineH);
+                            drawPillRows(ctx, card.playLayout, x + innerPad + tagWidth + tagGap, curY, {
+                                font: playFont,
+                                pillH: playPillH,
+                                padX: pillPadX,
+                                gapX: pillGapX,
+                                gapY: pillGapY,
+                                radius: 12,
+                                bg: isDone ? '#f1f5f9' : '#ecfdf5',
+                                border: isDone ? '#cbd5e1' : '#a7f3d0',
+                                color: isDone ? '#475569' : '#065f46'
                             });
 
-                            // Resting tag + names
-                            if (card.restLines.length > 0) {
-                                curY += card.playLines.length * card.lineH + 12;
-                                drawRoundedRect(ctx, x + innerPad, curY - 25, tagWidth, 34, 8);
+                            // Resting tag + player pills
+                            if (card.restLayout.totalHeight > 0) {
+                                curY += card.playLayout.totalHeight + 14;
+                                drawRoundedRect(ctx, x + innerPad, curY + 3, tagWidth, restPillH - 6, 10);
                                 ctx.fillStyle = '#f1f5f9';
                                 ctx.fill();
                                 ctx.fillStyle = '#64748b';
-                                ctx.font = `700 20px ${fontFamily}`;
-                                ctx.fillText('☕ 休息', x + innerPad + 11, curY - 1);
+                                ctx.font = `700 ${useTwoCols ? 19 : 20}px ${fontFamily}`;
+                                ctx.textBaseline = 'middle';
+                                ctx.fillText('☕ 休息', x + innerPad + 12, curY + restPillH / 2 + 1);
+                                ctx.textBaseline = 'alphabetic';
 
-                                ctx.fillStyle = '#555e6d';
-                                ctx.font = `500 ${useTwoCols ? 24 : 28}px ${fontFamily}`;
-                                card.restLines.forEach((line, li) => {
-                                    ctx.fillText(line, x + innerPad + tagWidth + 14, curY + li * card.lineH);
+                                drawPillRows(ctx, card.restLayout, x + innerPad + tagWidth + tagGap, curY, {
+                                    font: restFont,
+                                    pillH: restPillH,
+                                    padX: pillPadX,
+                                    gapX: pillGapX,
+                                    gapY: pillGapY,
+                                    radius: 11,
+                                    bg: '#f8fafc',
+                                    border: '#e2e8f0',
+                                    color: '#64748b'
                                 });
                             }
                         }
                         y += rowH + gap;
                     }
 
+                    // Fair-play summary strip at bottom
+                    const statsY = y + 2;
+                    drawRoundedRect(ctx, padding, statsY, width - padding * 2, statsBoxH, 18);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = '#d8e7e0';
+                    ctx.stroke();
+
+                    const summaryText = '上場統計：' + playerPlayCounts.value.map(s => `${s.name} ${s.count}場`).join(' · ');
+                    ctx.fillStyle = '#334155';
+                    ctx.font = `600 22px ${fontFamily}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(summaryText, width / 2, statsY + statsBoxH / 2 + 1, width - padding * 2 - 36);
+
                     // Footer
                     ctx.fillStyle = '#64748b';
-                    ctx.font = `500 22px ${fontFamily}`;
-                    ctx.textAlign = 'center';
-                    ctx.fillText('羽球排點系統產生', width / 2, canvas.height - 28);
+                    ctx.font = `500 20px ${fontFamily}`;
+                    ctx.fillText('羽球排點系統產生 · 祝打球愉快 🏸', width / 2, canvas.height - 22);
                     ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
 
                     scheduleImageUrl.value = canvas.toDataURL('image/png');
                     showImageModal.value = true;
@@ -1395,9 +2021,21 @@
                         canvas.toBlob((blob) => {
                             if (!blob) return;
                             scheduleImageBlob = blob;
+                            if (isLineBrowser) {
+                                canShareImage.value = false;
+                                return;
+                            }
                             try {
-                                const file = new File([blob], 'badminton-schedule.png', { type: 'image/png' });
-                                canShareImage.value = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+                                const file = new File(
+                                    [blob],
+                                    `badminton-schedule-${totalRounds.value}.png`,
+                                    { type: 'image/png' }
+                                );
+                                canShareImage.value = !!(
+                                    typeof navigator.share === 'function' &&
+                                    typeof navigator.canShare === 'function' &&
+                                    navigator.canShare({ files: [file] })
+                                );
                             } catch (e) {
                                 canShareImage.value = false;
                             }
@@ -1411,27 +2049,171 @@
 
                 const downloadScheduleImage = () => {
                     if (!scheduleImageUrl.value) return;
+                    if (isLineBrowser) {
+                        showToast('LINE 內建瀏覽器不支援直接下載，請長按圖片儲存或改用外部瀏覽器', 3500);
+                        return;
+                    }
                     const a = document.createElement('a');
-                    a.href = scheduleImageUrl.value;
+                    let objectUrl = '';
+                    if (scheduleImageBlob && window.URL && URL.createObjectURL) {
+                        objectUrl = URL.createObjectURL(scheduleImageBlob);
+                        a.href = objectUrl;
+                    } else {
+                        a.href = scheduleImageUrl.value;
+                    }
                     a.download = `羽球排點_${totalRounds.value}場.png`;
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
+                    if (objectUrl) {
+                        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+                    }
                     showToast('✅ 已觸發圖片下載');
                 };
 
                 const shareScheduleImage = async () => {
+                    if (isLineBrowser) {
+                        showToast('LINE 內建瀏覽器不支援直接分享圖片，請長按圖片或改用外部瀏覽器', 3500);
+                        return;
+                    }
                     if (!scheduleImageBlob) return;
                     try {
-                        const file = new File([scheduleImageBlob], `羽球排點_${totalRounds.value}場.png`, { type: 'image/png' });
-                        await navigator.share({
-                            title: '羽球排點表',
-                            files: [file]
-                        });
+                        const file = new File(
+                            [scheduleImageBlob],
+                            `badminton-schedule-${totalRounds.value}.png`,
+                            { type: 'image/png' }
+                        );
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                            await navigator.share({ files: [file] });
+                        } else {
+                            showToast('此瀏覽器不支援直接分享圖片，請長按圖片儲存或改用下載', 3000);
+                        }
                     } catch (err) {
                         if (err && err.name !== 'AbortError') {
-                            showToast('無法開啟分享，請長按圖片儲存');
+                            showToast('無法開啟分享，請長按圖片儲存或改用下載', 3000);
                         }
+                    }
+                };
+
+                const buildScheduleText = () => {
+                    if (gameSchedule.value.length === 0) return '';
+                    let txt = `🏸 羽球排點表（${todayLabel.value}｜共 ${gameSchedule.value.length} 場）\n`;
+                    if (currentRoundIndex.value !== -1) {
+                        txt += `🔥 目前進度：第 ${currentRoundIndex.value + 1} 場進行中\n`;
+                    }
+                    txt += '\n';
+                    gameSchedule.value.forEach((round, idx) => {
+                        let prefix = '';
+                        if (currentRoundIndex.value !== -1) {
+                            if (idx < currentRoundIndex.value) prefix = '✅ ';
+                            else if (idx === currentRoundIndex.value) prefix = '🔥 ';
+                            else if (idx === currentRoundIndex.value + 1) prefix = '⏭️ ';
+                        }
+                        const restPart = round.resting.length ? `（☕ ${round.resting.join('、')}）` : '';
+                        txt += `${prefix}第${idx + 1}場｜${round.playing.join('、')}${restPart}\n`;
+                    });
+                    return txt.trim();
+                };
+
+                const shareScheduleToLine = () => {
+                    const txt = buildScheduleText();
+                    if (!txt) {
+                        showToast('請先開始排點後再分享');
+                        return;
+                    }
+                    window.location.href = `https://line.me/R/share?text=${encodeURIComponent(txt)}`;
+                };
+
+                const openInExternalBrowser = () => {
+                    if (!isHttpPage) {
+                        showToast('請改用 Safari 或 Chrome 開啟此頁面', 3000);
+                        return;
+                    }
+                    try {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('openExternalBrowser', '1');
+                        const currentNames = gameStarted.value
+                            ? activePlayerNames.value
+                            : toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
+                        if (currentNames.length > 0) {
+                            url.searchParams.set('p', JSON.stringify(currentNames));
+                        } else {
+                            url.searchParams.delete('p');
+                        }
+                        url.searchParams.set('r', String(totalRounds.value));
+                        if (gameStarted.value) {
+                            url.searchParams.set('start', '1');
+                        } else {
+                            url.searchParams.delete('start');
+                        }
+                        if (currentRoundIndex.value >= 0) {
+                            url.searchParams.set('cur', String(currentRoundIndex.value));
+                        } else {
+                            url.searchParams.delete('cur');
+                        }
+                        if (showImageModal.value) {
+                            url.searchParams.set('img', '1');
+                        } else {
+                            url.searchParams.delete('img');
+                        }
+                        const targetUrl = url.toString();
+                        if (targetUrl === window.location.href) {
+                            showToast('請點選畫面選單「⋯」→「以預設瀏覽器開啟」', 3800);
+                            return;
+                        }
+                        window.location.href = targetUrl;
+                        setTimeout(() => {
+                            showToast('若未自動跳轉，請點選選單「⋯」→「以預設瀏覽器開啟」', 3800);
+                        }, 1200);
+                    } catch (e) {
+                        showToast('請點選畫面選單「⋯」→「以預設瀏覽器開啟」', 3800);
+                    }
+                };
+
+                const restoreStateFromUrl = () => {
+                    try {
+                        const url = new URL(window.location.href);
+                        const params = url.searchParams;
+                        let restoredPlayers = false;
+
+                        const rParam = parseInt(params.get('r'), 10);
+                        if (Number.isFinite(rParam) && rParam >= 1 && rParam <= 50) {
+                            customRounds.value = rParam;
+                        }
+
+                        const pParam = params.get('p');
+                        if (pParam) {
+                            const parsed = JSON.parse(pParam);
+                            if (Array.isArray(parsed)) {
+                                const names = applyPlayerNamesFromArray(parsed);
+                                if (names.length > 0) {
+                                    playerTextInput.value = names.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
+                                    showPasteBox.value = false;
+                                    restoredPlayers = true;
+                                }
+                            }
+                        }
+
+                        if (params.get('start') === '1' && canStartGame.value) {
+                            generateSchedule();
+                            const curParam = parseInt(params.get('cur'), 10);
+                            if (Number.isFinite(curParam) && curParam >= 0 && curParam < gameSchedule.value.length) {
+                                currentRoundIndex.value = curParam;
+                            }
+                            if (params.get('img') === '1' && gameSchedule.value.length > 0) {
+                                generateScheduleImage();
+                            }
+                        }
+
+                        const stateKeys = ['openExternalBrowser', 'p', 'r', 'start', 'cur', 'img'];
+                        if (!isLineBrowser && isHttpPage && stateKeys.some(k => params.has(k))) {
+                            stateKeys.forEach(k => url.searchParams.delete(k));
+                            window.history.replaceState({}, '', url.toString());
+                        }
+
+                        return restoredPlayers;
+                    } catch (e) {
+                        return false;
                     }
                 };
 
@@ -1459,6 +2241,20 @@
                 };
 
                 onMounted(() => {
+                    if (isLineBrowser && isHttpPage) {
+                        try {
+                            const url = new URL(window.location.href);
+                            if (!url.searchParams.has('openExternalBrowser')) {
+                                url.searchParams.set('openExternalBrowser', '1');
+                                window.location.href = url.toString();
+                            }
+                        } catch (e) {}
+                    }
+
+                    if (restoreStateFromUrl()) {
+                        return;
+                    }
+
                     fetch('players.json')
                         .then(res => (res && res.ok ? res.json() : null))
                         .then(json => {
@@ -1480,15 +2276,11 @@
                 });
 
                 const copyAllSchedule = () => {
-                    if (gameSchedule.value.length === 0) {
+                    const txt = buildScheduleText();
+                    if (!txt) {
                         showToast('請先開始排點後再複製排程');
                         return;
                     }
-                    let txt = `🏸 羽球排點表（共 ${gameSchedule.value.length} 場）\n`;
-                    gameSchedule.value.forEach((round, idx) => {
-                        const restPart = round.resting.length ? `（☕ ${round.resting.join('、')}）` : '';
-                        txt += `第${idx + 1}場｜${round.playing.join('、')}${restPart}\n`;
-                    });
                     if (navigator.clipboard && navigator.clipboard.writeText) {
                         navigator.clipboard.writeText(txt)
                             .then(() => showToast('✅ 已複製所有排程到剪貼簿'))
@@ -1560,15 +2352,25 @@
                     gameStarted,
                     gameSchedule,
                     activePlayerNames,
+                    currentRoundIndex,
+                    selectedPlayer,
+                    todayLabel,
+                    playerPlayCounts,
                     showImageModal,
                     scheduleImageUrl,
                     canShareImage,
+                    isLineBrowser,
+                    isHttpPage,
                     showPasteBox,
                     toastMessage,
                     filledPlayersCount,
                     canStartGame,
                     totalRounds,
                     adjustRounds,
+                    setCurrentRound,
+                    toggleCurrentRound,
+                    stepCurrentRound,
+                    togglePlayerHighlight,
                     autoFillPlayers,
                     generateSchedule,
                     backToSetup,
@@ -1576,6 +2378,8 @@
                     closeImageModal,
                     downloadScheduleImage,
                     shareScheduleImage,
+                    shareScheduleToLine,
+                    openInExternalBrowser,
                     resetPlayers,
                     customRounds,
                     playerTextInput,
