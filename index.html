@@ -1603,7 +1603,6 @@
                     const measureCanvas = document.createElement('canvas');
                     const mctx = measureCanvas.getContext('2d');
                     const headerH = 88;
-                    const statsBoxH = 46;
 
                     const cards = gameSchedule.value.map((round, idx) => {
                         mctx.font = playFont;
@@ -1633,7 +1632,7 @@
                     }
 
                     const bodyH = rowHeights.reduce((sum, h) => sum + h, 0) + gap * Math.max(0, rows - 1);
-                    const totalH = padding + headerH + 12 + bodyH + 12 + statsBoxH + padding;
+                    const totalH = padding + headerH + 12 + bodyH + padding;
 
                     const canvas = document.createElement('canvas');
                     canvas.width = width;
@@ -1852,24 +1851,6 @@
                         }
                         y += rowH + gap;
                     }
-
-                    // Compact fair-play summary strip at bottom
-                    const statsY = y + 3;
-                    drawRoundedRect(ctx, padding, statsY, width - padding * 2, statsBoxH, 13);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fill();
-                    ctx.lineWidth = 1.5;
-                    ctx.strokeStyle = '#d6e6de';
-                    ctx.stroke();
-
-                    const summaryText = '上場統計：' + playerPlayCounts.value.map(s => `${s.name} ${s.count}場`).join(' · ');
-                    ctx.fillStyle = '#334155';
-                    ctx.font = `600 20px ${fontFamily}`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(summaryText, width / 2, statsY + statsBoxH / 2 + 1, width - padding * 2 - 28);
-                    ctx.textAlign = 'left';
-                    ctx.textBaseline = 'alphabetic';
 
                     scheduleImageUrl.value = canvas.toDataURL('image/png');
                     showImageModal.value = true;
