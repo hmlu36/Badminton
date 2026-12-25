@@ -1517,152 +1517,41 @@
                     ctx.closePath();
                 };
 
-                const layoutPillRows = (ctx, names, maxWidth, pillPadX, pillGapX, pillH, pillGapY) => {
-                    const rows = [];
-                    let currentRow = [];
-                    let currentW = 0;
-                    let maxRowWidth = 0;
-
-                    names.forEach((name) => {
-                        const textW = ctx.measureText(name).width;
-                        const pillW = Math.min(maxWidth, textW + pillPadX * 2);
-                        const needed = currentRow.length ? currentW + pillGapX + pillW : pillW;
-                        if (currentRow.length && needed > maxWidth) {
-                            rows.push(currentRow);
-                            if (currentW > maxRowWidth) maxRowWidth = currentW;
-                            currentRow = [{ name, w: pillW }];
-                            currentW = pillW;
-                        } else {
-                            currentRow.push({ name, w: pillW });
-                            currentW = needed;
-                        }
-                    });
-                    if (currentRow.length) {
-                        rows.push(currentRow);
-                        if (currentW > maxRowWidth) maxRowWidth = currentW;
-                    }
-
-                    const totalHeight = rows.length
-                        ? rows.length * pillH + (rows.length - 1) * pillGapY
-                        : 0;
-                    return { rows, totalHeight, maxRowWidth };
-                };
-
-                const drawPillRows = (ctx, layout, startX, startY, opts) => {
-                    let y = startY;
-                    ctx.font = opts.font;
-                    ctx.textBaseline = 'middle';
-                    layout.rows.forEach((row) => {
-                        let x = startX;
-                        row.forEach((pill) => {
-                            drawRoundedRect(ctx, x, y, pill.w, opts.pillH, opts.radius);
-                            ctx.fillStyle = opts.bg;
-                            ctx.fill();
-                            if (opts.border) {
-                                ctx.lineWidth = 1.5;
-                                ctx.strokeStyle = opts.border;
-                                ctx.stroke();
-                            }
-                            ctx.fillStyle = opts.color;
-                            ctx.fillText(pill.name, x + opts.padX, y + opts.pillH / 2 + 1, pill.w - opts.padX * 2);
-                            x += pill.w + opts.gapX;
-                        });
-                        y += opts.pillH + opts.gapY;
-                    });
-                    ctx.textBaseline = 'alphabetic';
-                };
-
                 const generateScheduleImage = () => {
                     if (!gameSchedule.value.length) {
                         showToast('請先產生排程');
                         return;
                     }
                     const fontFamily = '"PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif';
-                    const padding = 20;
-                    const useTwoCols = gameSchedule.value.length > 10;
+                    const width = 540;
+                    const baseHeight = 960; // Exact 9:16 full-screen mobile aspect ratio
+                    const paddingX = 18;
+                    const paddingTop = 18;
+                    const paddingBottom = 18;
+                    const headerH = 92;
+                    const headerGap = 12;
+                    const contentW = width - paddingX * 2;
+
+                    const roundCount = gameSchedule.value.length;
+                    const useTwoCols = roundCount > 8;
                     const cols = useTwoCols ? 2 : 1;
-                    const gap = useTwoCols ? 10 : 8;
+                    const colGap = 10;
+                    const rows = Math.ceil(roundCount / cols);
+                    const rowGap = useTwoCols ? (rows >= 7 ? 8 : 10) : (rows >= 8 ? 8 : 10);
+                    const cardW = useTwoCols ? (contentW - colGap) / 2 : contentW;
 
-                    const innerPadX = useTwoCols ? 13 : 14;
-                    const innerPadY = useTwoCols ? 10 : 10;
-                    const roundColW = 94;
-                    const roundColGap = 11;
-                    const tagWidth = useTwoCols ? 52 : 84;
-                    const tagGap = useTwoCols ? 7 : 9;
-                    const pillsWrapLimit = useTwoCols ? 360 : 480;
+                    const availH = baseHeight - paddingTop - headerH - headerGap - paddingBottom;
+                    const minCardH = useTwoCols ? 106 : 90;
+                    const maxCardH = useTwoCols ? 136 : 124;
+                    const fittedCardH = (availH - rowGap * Math.max(0, rows - 1)) / rows;
+                    const cardH = Math.max(minCardH, Math.min(maxCardH, fittedCardH));
 
-                    const playFont = `700 ${useTwoCols ? 22 : 26}px ${fontFamily}`;
-                    const restFont = `600 ${useTwoCols ? 19 : 21}px ${fontFamily}`;
-                    const playPillH = useTwoCols ? 33 : 38;
-                    const restPillH = useTwoCols ? 28 : 31;
-                    const playPadX = useTwoCols ? 9 : 13;
-                    const restPadX = useTwoCols ? 8 : 11;
-                    const pillGapX = useTwoCols ? 6 : 8;
-                    const playGapY = useTwoCols ? 5 : 6;
-                    const restGapY = useTwoCols ? 5 : 5;
-                    const restRowGap = useTwoCols ? 6 : 6;
-                    const twoColHeadH = 28;
+                    const bodyH = rows * cardH + Math.max(0, rows - 1) * rowGap;
+                    const totalH = Math.max(baseHeight, Math.ceil(paddingTop + headerH + headerGap + bodyH + paddingBottom));
+                    const extraSpace = Math.max(0, totalH - (paddingTop + headerH + headerGap + bodyH + paddingBottom));
+                    const startY = paddingTop + headerH + headerGap + Math.round(extraSpace / 2);
 
-                    const measureCanvas = document.createElement('canvas');
-                    const mctx = measureCanvas.getContext('2d');
-                    const headerH = 80;
-
-                    let maxPillsW = 0;
-                    const cards = gameSchedule.value.map((round, idx) => {
-                        mctx.font = playFont;
-                        const playLayout = layoutPillRows(mctx, round.playing, pillsWrapLimit, playPadX, pillGapX, playPillH, playGapY);
-                        mctx.font = restFont;
-                        const restLayout = round.resting.length
-                            ? layoutPillRows(mctx, round.resting, pillsWrapLimit, restPadX, pillGapX, restPillH, restGapY)
-                            : { rows: [], totalHeight: 0, maxRowWidth: 0 };
-
-                        maxPillsW = Math.max(maxPillsW, playLayout.maxRowWidth, restLayout.maxRowWidth);
-                        const restGap = restLayout.totalHeight ? restRowGap : 0;
-                        const contentH = playLayout.totalHeight + restGap + restLayout.totalHeight;
-                        const h = useTwoCols
-                            ? innerPadY + twoColHeadH + 6 + contentH + innerPadY
-                            : innerPadY + Math.max(38, contentH) + innerPadY;
-                        return { idx, playLayout, restLayout, h, contentH };
-                    });
-
-                    // Measure minimum header width so title & badge never overlap
-                    const titleText = '🏸 羽球排點表';
-                    const subText = `${todayLabel.value} · 共 ${activePlayerNames.value.length} 位球友`;
-                    const pillText = `共 ${totalRounds.value} 場`;
-                    mctx.font = `800 30px ${fontFamily}`;
-                    const titleW = mctx.measureText(titleText).width;
-                    mctx.font = `500 18px ${fontFamily}`;
-                    const subW = mctx.measureText(subText).width;
-                    mctx.font = `800 21px ${fontFamily}`;
-                    const pillW = mctx.measureText(pillText).width + 32;
-                    const minHeaderContentW = Math.max(titleW, subW) + pillW + 64;
-
-                    const measuredCardW = useTwoCols
-                        ? innerPadX * 2 + tagWidth + tagGap + maxPillsW
-                        : innerPadX * 2 + roundColW + roundColGap + tagWidth + tagGap + maxPillsW;
-
-                    const cardWidth = Math.ceil(
-                        useTwoCols
-                            ? Math.max(measuredCardW, (minHeaderContentW - gap) / 2)
-                            : Math.max(measuredCardW, minHeaderContentW)
-                    );
-                    const width = Math.ceil(padding * 2 + cardWidth * cols + gap * (cols - 1));
-
-                    const rows = Math.ceil(cards.length / cols);
-                    const rowHeights = [];
-                    for (let r = 0; r < rows; r++) {
-                        let maxH = 0;
-                        for (let c = 0; c < cols; c++) {
-                            const card = cards[r * cols + c];
-                            if (card && card.h > maxH) maxH = card.h;
-                        }
-                        rowHeights.push(maxH);
-                    }
-
-                    const bodyH = rowHeights.reduce((sum, h) => sum + h, 0) + gap * Math.max(0, rows - 1);
-                    const totalH = Math.ceil(padding + headerH + 11 + bodyH + padding);
-
-                    // Render at 2x Retina DPR for sharp mobile viewing
+                    // Render at 2x Retina DPR (1080x1920 for 9:16)
                     const dpr = 2;
                     const canvas = document.createElement('canvas');
                     canvas.width = width * dpr;
@@ -1670,216 +1559,279 @@
                     const ctx = canvas.getContext('2d');
                     ctx.scale(dpr, dpr);
 
-                    // Background
-                    const bgGrad = ctx.createLinearGradient(0, 0, width, totalH);
-                    bgGrad.addColorStop(0, '#eaf7f1');
-                    bgGrad.addColorStop(1, '#f3f9f6');
+                    // Court-inspired mint vertical gradient background
+                    const bgGrad = ctx.createLinearGradient(0, 0, 0, totalH);
+                    bgGrad.addColorStop(0, '#dff2ea');
+                    bgGrad.addColorStop(0.5, '#f2faf6');
+                    bgGrad.addColorStop(1, '#dceee5');
                     ctx.fillStyle = bgGrad;
                     ctx.fillRect(0, 0, width, totalH);
 
-                    // Compact Header Banner (Court Emerald)
-                    const headerGrad = ctx.createLinearGradient(padding, padding, width - padding, padding + headerH);
-                    headerGrad.addColorStop(0, '#059669');
-                    headerGrad.addColorStop(0.6, '#0d9488');
-                    headerGrad.addColorStop(1, '#0f766e');
+                    // Subtle geometric badminton court markings
                     ctx.save();
-                    drawRoundedRect(ctx, padding, padding, width - padding * 2, headerH, 18);
-                    ctx.fillStyle = headerGrad;
-                    ctx.fill();
-                    ctx.clip();
-
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                    ctx.strokeStyle = 'rgba(5, 150, 105, 0.075)';
                     ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.arc(width - padding - 30, padding + 12, 58, 0, Math.PI * 2);
+                    drawRoundedRect(ctx, 10, 10, width - 20, totalH - 20, 22);
                     ctx.stroke();
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
                     ctx.beginPath();
-                    ctx.arc(width - padding - 96, padding + headerH + 6, 46, 0, Math.PI * 2);
+                    ctx.moveTo(width / 2, 10);
+                    ctx.lineTo(width / 2, totalH - 10);
+                    ctx.stroke();
+                    ctx.setLineDash([7, 6]);
+                    ctx.beginPath();
+                    ctx.moveTo(10, totalH / 2);
+                    ctx.lineTo(width - 10, totalH / 2);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Championship Emerald & Gold Header Banner
+                    const headerGrad = ctx.createLinearGradient(paddingX, paddingTop, paddingX + contentW, paddingTop + headerH);
+                    headerGrad.addColorStop(0, '#065f46');
+                    headerGrad.addColorStop(0.55, '#059669');
+                    headerGrad.addColorStop(1, '#0d9488');
+
+                    ctx.save();
+                    ctx.shadowColor = 'rgba(6, 95, 70, 0.22)';
+                    ctx.shadowBlur = 14;
+                    ctx.shadowOffsetY = 5;
+                    drawRoundedRect(ctx, paddingX, paddingTop, contentW, headerH, 18);
+                    ctx.fillStyle = headerGrad;
                     ctx.fill();
                     ctx.restore();
 
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = `800 30px ${fontFamily}`;
-                    ctx.fillText(titleText, padding + 20, padding + 40);
+                    ctx.save();
+                    drawRoundedRect(ctx, paddingX, paddingTop, contentW, headerH, 18);
+                    ctx.clip();
 
-                    ctx.font = `500 18px ${fontFamily}`;
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
-                    ctx.fillText(subText, padding + 22, padding + 65);
-
-                    // Total rounds pill
-                    drawRoundedRect(ctx, width - padding - 18 - pillW, padding + 21, pillW, 38, 19);
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-                    ctx.fill();
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
-                    ctx.lineWidth = 1.5;
+                    // Subtle decorative court arcs inside header
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(paddingX + contentW - 24, paddingTop + 10, 62, 0, Math.PI * 2);
                     ctx.stroke();
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+                    ctx.beginPath();
+                    ctx.arc(paddingX + contentW - 92, paddingTop + headerH + 8, 52, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Gold accent bottom bar
+                    const goldGrad = ctx.createLinearGradient(paddingX, 0, paddingX + contentW, 0);
+                    goldGrad.addColorStop(0, '#fbbf24');
+                    goldGrad.addColorStop(0.5, '#fde68a');
+                    goldGrad.addColorStop(1, '#f59e0b');
+                    ctx.fillStyle = goldGrad;
+                    ctx.fillRect(paddingX, paddingTop + headerH - 3.5, contentW, 3.5);
+                    ctx.restore();
+
+                    // Header title & date subtitle
                     ctx.fillStyle = '#ffffff';
-                    ctx.font = `800 21px ${fontFamily}`;
+                    ctx.font = `800 27px ${fontFamily}`;
+                    ctx.fillText('🏸 羽球排點表', paddingX + 18, paddingTop + 42);
+
+                    ctx.fillStyle = 'rgba(236, 253, 245, 0.92)';
+                    ctx.font = `500 14.5px ${fontFamily}`;
+                    ctx.fillText(`${todayLabel.value} · 共 ${activePlayerNames.value.length} 位球友`, paddingX + 20, paddingTop + 68);
+
+                    // Gold-tinted total rounds pill
+                    const pillText = `共 ${totalRounds.value} 場`;
+                    ctx.font = `800 17px ${fontFamily}`;
+                    const pillW = ctx.measureText(pillText).width + 28;
+                    const pillX = paddingX + contentW - 16 - pillW;
+                    const pillY = paddingTop + (headerH - 36) / 2;
+                    drawRoundedRect(ctx, pillX, pillY, pillW, 36, 18);
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+                    ctx.fill();
+                    ctx.strokeStyle = 'rgba(253, 230, 138, 0.75)';
+                    ctx.lineWidth = 1.4;
+                    ctx.stroke();
+                    ctx.fillStyle = '#fef3c7';
+                    ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(pillText, width - padding - 18 - pillW + 16, padding + 41);
+                    ctx.fillText(pillText, pillX + pillW / 2, pillY + 19);
+                    ctx.textAlign = 'left';
                     ctx.textBaseline = 'alphabetic';
 
                     // Round Cards
-                    let y = padding + headerH + 11;
-                    for (let r = 0; r < rows; r++) {
-                        const rowH = rowHeights[r];
-                        for (let c = 0; c < cols; c++) {
-                            const card = cards[r * cols + c];
-                            if (!card) continue;
-                            const x = padding + c * (cardWidth + gap);
+                    gameSchedule.value.forEach((round, idx) => {
+                        const r = Math.floor(idx / cols);
+                        const c = idx % cols;
+                        const x = paddingX + c * (cardW + colGap);
+                        const y = startY + r * (cardH + rowGap);
+                        const hasRest = round.resting.length > 0;
 
-                            // Card container
-                            drawRoundedRect(ctx, x, y, cardWidth, rowH, 14);
-                            ctx.fillStyle = '#ffffff';
+                        // Card with subtle elevation shadow
+                        ctx.save();
+                        ctx.shadowColor = 'rgba(6, 78, 59, 0.08)';
+                        ctx.shadowBlur = 10;
+                        ctx.shadowOffsetY = 3;
+                        drawRoundedRect(ctx, x, y, cardW, cardH, 14);
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fill();
+                        ctx.restore();
+
+                        drawRoundedRect(ctx, x, y, cardW, cardH, 14);
+                        ctx.lineWidth = 1.2;
+                        ctx.strokeStyle = '#cfe5da';
+                        ctx.stroke();
+
+                        // Left emerald accent bar
+                        const accentGrad = ctx.createLinearGradient(0, y + 9, 0, y + cardH - 9);
+                        accentGrad.addColorStop(0, '#10b981');
+                        accentGrad.addColorStop(1, '#0d9488');
+                        drawRoundedRect(ctx, x + 5.5, y + 9, useTwoCols ? 3.5 : 4.5, cardH - 18, 2.5);
+                        ctx.fillStyle = accentGrad;
+                        ctx.fill();
+
+                        const roundLabel = `第 ${idx + 1} 場`;
+
+                        if (useTwoCols) {
+                            // Two-column compact poster card (2x2 equal-width tiles)
+                            const ix = x + 13;
+                            const iw = cardW - 22;
+                            const topH = 19;
+                            const gap1 = 5;
+                            const tileGapX = 6;
+                            const tileGapY = 5;
+                            const restH = hasRest ? 18 : 0;
+                            const gap2 = hasRest ? 5 : 0;
+                            const tileH = Math.min(28, Math.max(22, Math.floor((cardH - 16 - topH - gap1 - tileGapY - gap2 - restH) / 2)));
+                            const blockH = topH + gap1 + tileH * 2 + tileGapY + gap2 + restH;
+                            let curY = y + Math.round((cardH - blockH) / 2);
+
+                            // Round badge + badminton mark
+                            ctx.font = `800 13px ${fontFamily}`;
+                            const rlW = ctx.measureText(roundLabel).width + 16;
+                            drawRoundedRect(ctx, ix, curY, rlW, topH, 6);
+                            ctx.fillStyle = '#d1fae5';
                             ctx.fill();
-                            ctx.lineWidth = 1.5;
-                            ctx.strokeStyle = '#d6e6de';
-                            ctx.stroke();
+                            ctx.fillStyle = '#065f46';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(roundLabel, ix + 8, curY + topH / 2 + 0.5);
 
-                            const roundLabel = `第 ${card.idx + 1} 場`;
+                            ctx.fillStyle = '#059669';
+                            ctx.font = `700 11.5px ${fontFamily}`;
+                            ctx.textAlign = 'right';
+                            ctx.fillText('🏸 上場', ix + iw, curY + topH / 2 + 0.5);
+                            ctx.textAlign = 'left';
 
-                            if (useTwoCols) {
-                                // Two-column compact card
-                                ctx.font = `800 20px ${fontFamily}`;
-                                const rlW = ctx.measureText(roundLabel).width + 18;
-                                drawRoundedRect(ctx, x + innerPadX, y + innerPadY, rlW, 26, 7);
-                                ctx.fillStyle = '#e6f7f0';
+                            // 2x2 equal-width playing tiles
+                            curY += topH + gap1;
+                            const tileW = (iw - tileGapX) / 2;
+                            round.playing.forEach((name, pi) => {
+                                const tr = Math.floor(pi / 2);
+                                const tc = pi % 2;
+                                const tx = ix + tc * (tileW + tileGapX);
+                                const ty = curY + tr * (tileH + tileGapY);
+                                drawRoundedRect(ctx, tx, ty, tileW, tileH, 8);
+                                ctx.fillStyle = '#ecfdf5';
                                 ctx.fill();
-                                ctx.fillStyle = '#065f46';
-                                ctx.textBaseline = 'middle';
-                                ctx.fillText(roundLabel, x + innerPadX + 9, y + innerPadY + 14);
-                                ctx.textBaseline = 'alphabetic';
-
-                                const divY = y + innerPadY + twoColHeadH + 2;
-                                ctx.strokeStyle = '#e8f1ed';
                                 ctx.lineWidth = 1;
-                                ctx.beginPath();
-                                ctx.moveTo(x + innerPadX, divY);
-                                ctx.lineTo(x + cardWidth - innerPadX, divY);
+                                ctx.strokeStyle = '#6ee7b7';
                                 ctx.stroke();
 
-                                let curY = divY + 4;
-                                drawRoundedRect(ctx, x + innerPadX, curY + 2, tagWidth, playPillH - 4, 7);
-                                ctx.fillStyle = '#dcfce7';
-                                ctx.fill();
-                                ctx.fillStyle = '#166534';
-                                ctx.font = `700 17px ${fontFamily}`;
+                                ctx.fillStyle = '#064e3b';
+                                ctx.font = `700 15.5px ${fontFamily}`;
                                 ctx.textAlign = 'center';
                                 ctx.textBaseline = 'middle';
-                                ctx.fillText('上場', x + innerPadX + tagWidth / 2, curY + playPillH / 2 + 1);
-                                ctx.textAlign = 'left';
-                                ctx.textBaseline = 'alphabetic';
+                                ctx.fillText(name, tx + tileW / 2, ty + tileH / 2 + 0.5, tileW - 10);
+                            });
+                            ctx.textAlign = 'left';
 
-                                drawPillRows(ctx, card.playLayout, x + innerPadX + tagWidth + tagGap, curY, {
-                                    font: playFont,
-                                    pillH: playPillH,
-                                    padX: playPadX,
-                                    gapX: pillGapX,
-                                    gapY: playGapY,
-                                    radius: 8,
-                                    bg: '#ecfdf5',
-                                    border: '#a7f3d0',
-                                    color: '#065f46'
-                                });
-
-                                if (card.restLayout.totalHeight > 0) {
-                                    curY += card.playLayout.totalHeight + restRowGap;
-                                    drawRoundedRect(ctx, x + innerPadX, curY + 1, tagWidth, restPillH - 2, 7);
-                                    ctx.fillStyle = '#f1f5f9';
-                                    ctx.fill();
-                                    ctx.fillStyle = '#64748b';
-                                    ctx.font = `700 16px ${fontFamily}`;
-                                    ctx.textAlign = 'center';
-                                    ctx.textBaseline = 'middle';
-                                    ctx.fillText('休息', x + innerPadX + tagWidth / 2, curY + restPillH / 2 + 1);
-                                    ctx.textAlign = 'left';
-                                    ctx.textBaseline = 'alphabetic';
-
-                                    drawPillRows(ctx, card.restLayout, x + innerPadX + tagWidth + tagGap, curY, {
-                                        font: restFont,
-                                        pillH: restPillH,
-                                        padX: restPadX,
-                                        gapX: pillGapX,
-                                        gapY: restGapY,
-                                        radius: 7,
-                                        bg: '#f8fafc',
-                                        border: '#e2e8f0',
-                                        color: '#475569'
-                                    });
-                                }
-                            } else {
-                                // Single-column tight portrait row
-                                const badgeH = 38;
-                                const badgeY = y + (rowH - badgeH) / 2;
-                                drawRoundedRect(ctx, x + innerPadX, badgeY, roundColW, badgeH, 10);
-                                ctx.fillStyle = '#e6f7f0';
+                            // Resting strip
+                            if (hasRest) {
+                                curY += tileH * 2 + tileGapY + gap2;
+                                drawRoundedRect(ctx, ix, curY, iw, restH, 6);
+                                ctx.fillStyle = '#f5f8f7';
                                 ctx.fill();
-                                ctx.fillStyle = '#065f46';
-                                ctx.font = `800 22px ${fontFamily}`;
+                                ctx.fillStyle = '#64748b';
+                                ctx.font = `600 12px ${fontFamily}`;
                                 ctx.textAlign = 'center';
                                 ctx.textBaseline = 'middle';
-                                ctx.fillText(roundLabel, x + innerPadX + roundColW / 2, badgeY + badgeH / 2 + 1);
+                                ctx.fillText(`☕ ${round.resting.join(' · ')}`, ix + iw / 2, curY + restH / 2 + 0.5, iw - 10);
                                 ctx.textAlign = 'left';
-                                ctx.textBaseline = 'alphabetic';
-
-                                const rightX = x + innerPadX + roundColW + roundColGap;
-                                let curY = y + (rowH - card.contentH) / 2;
-
-                                // Playing tag + player pills
-                                drawRoundedRect(ctx, rightX, curY + 2, tagWidth, playPillH - 4, 8);
-                                ctx.fillStyle = '#dcfce7';
-                                ctx.fill();
-                                ctx.fillStyle = '#166534';
-                                ctx.font = `700 18px ${fontFamily}`;
-                                ctx.textAlign = 'center';
-                                ctx.textBaseline = 'middle';
-                                ctx.fillText('🏸 上場', rightX + tagWidth / 2, curY + playPillH / 2 + 1);
-                                ctx.textAlign = 'left';
-                                ctx.textBaseline = 'alphabetic';
-
-                                drawPillRows(ctx, card.playLayout, rightX + tagWidth + tagGap, curY, {
-                                    font: playFont,
-                                    pillH: playPillH,
-                                    padX: playPadX,
-                                    gapX: pillGapX,
-                                    gapY: playGapY,
-                                    radius: 9,
-                                    bg: '#ecfdf5',
-                                    border: '#a7f3d0',
-                                    color: '#065f46'
-                                });
-
-                                // Resting tag + player pills
-                                if (card.restLayout.totalHeight > 0) {
-                                    curY += card.playLayout.totalHeight + restRowGap;
-                                    drawRoundedRect(ctx, rightX, curY + 1, tagWidth, restPillH - 2, 8);
-                                    ctx.fillStyle = '#f1f5f9';
-                                    ctx.fill();
-                                    ctx.fillStyle = '#64748b';
-                                    ctx.font = `700 17px ${fontFamily}`;
-                                    ctx.textAlign = 'center';
-                                    ctx.textBaseline = 'middle';
-                                    ctx.fillText('☕ 休息', rightX + tagWidth / 2, curY + restPillH / 2 + 1);
-                                    ctx.textAlign = 'left';
-                                    ctx.textBaseline = 'alphabetic';
-
-                                    drawPillRows(ctx, card.restLayout, rightX + tagWidth + tagGap, curY, {
-                                        font: restFont,
-                                        pillH: restPillH,
-                                        padX: restPadX,
-                                        gapX: pillGapX,
-                                        gapY: restGapY,
-                                        radius: 8,
-                                        bg: '#f8fafc',
-                                        border: '#e2e8f0',
-                                        color: '#475569'
-                                    });
-                                }
                             }
+                            ctx.textBaseline = 'alphabetic';
+                        } else {
+                            // Single-column full-width poster card (4 equal-width playing tiles)
+                            const ix = x + 17;
+                            const iw = cardW - 29;
+                            const topH = 22;
+                            const playH = Math.min(38, Math.max(30, Math.round(cardH * 0.35)));
+                            const restH = hasRest ? Math.min(23, Math.max(19, Math.round(cardH * 0.21))) : 0;
+                            const gap1 = cardH >= 102 ? 7 : 5;
+                            const gap2 = hasRest ? (cardH >= 102 ? 6 : 4) : 0;
+                            const blockH = topH + gap1 + playH + gap2 + restH;
+                            let curY = y + Math.round((cardH - blockH) / 2);
+
+                            // Card top row: Round pill (left) + Playing indicator (right)
+                            ctx.font = `800 14.5px ${fontFamily}`;
+                            const rlW = ctx.measureText(roundLabel).width + 20;
+                            drawRoundedRect(ctx, ix, curY, rlW, topH, 7);
+                            ctx.fillStyle = '#d1fae5';
+                            ctx.fill();
+                            ctx.fillStyle = '#065f46';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(roundLabel, ix + 10, curY + topH / 2 + 0.5);
+
+                            ctx.fillStyle = '#059669';
+                            ctx.font = `700 12.5px ${fontFamily}`;
+                            ctx.textAlign = 'right';
+                            ctx.fillText('🏸 上場 4 人', ix + iw, curY + topH / 2 + 0.5);
+                            ctx.textAlign = 'left';
+
+                            // Hero Playing Row: 4 equal-width emerald tiles spanning 100% card width
+                            curY += topH + gap1;
+                            const count = Math.max(1, round.playing.length);
+                            const tileGap = 8;
+                            const tileW = (iw - tileGap * (count - 1)) / count;
+                            round.playing.forEach((name, pi) => {
+                                const tx = ix + pi * (tileW + tileGap);
+                                const tileGrad = ctx.createLinearGradient(tx, curY, tx, curY + playH);
+                                tileGrad.addColorStop(0, '#f0fdf7');
+                                tileGrad.addColorStop(1, '#dcfce9');
+                                drawRoundedRect(ctx, tx, curY, tileW, playH, 9);
+                                ctx.fillStyle = tileGrad;
+                                ctx.fill();
+                                ctx.lineWidth = 1.2;
+                                ctx.strokeStyle = '#6ee7b7';
+                                ctx.stroke();
+
+                                ctx.fillStyle = '#064e3b';
+                                ctx.font = `700 ${cardH >= 102 ? 19 : 17.5}px ${fontFamily}`;
+                                ctx.textAlign = 'center';
+                                ctx.textBaseline = 'middle';
+                                ctx.fillText(name, tx + tileW / 2, curY + playH / 2 + 0.5, tileW - 10);
+                            });
+                            ctx.textAlign = 'left';
+
+                            // Resting Row: full-width calm warm-slate bar
+                            if (hasRest) {
+                                curY += playH + gap2;
+                                drawRoundedRect(ctx, ix, curY, iw, restH, 7);
+                                ctx.fillStyle = '#f5f8f7';
+                                ctx.fill();
+                                ctx.lineWidth = 1;
+                                ctx.strokeStyle = '#e2ece8';
+                                ctx.stroke();
+
+                                const restTagW = 58;
+                                ctx.fillStyle = '#64748b';
+                                ctx.font = `700 12px ${fontFamily}`;
+                                ctx.textBaseline = 'middle';
+                                ctx.fillText('☕ 休息', ix + 10, curY + restH / 2 + 0.5);
+
+                                ctx.fillStyle = '#334155';
+                                ctx.font = `600 14px ${fontFamily}`;
+                                ctx.fillText(
+                                    round.resting.join('  ·  '),
+                                    ix + 10 + restTagW,
+                                    curY + restH / 2 + 0.5,
+                                    iw - restTagW - 20
+                                );
+                            }
+                            ctx.textBaseline = 'alphabetic';
                         }
-                        y += rowH + gap;
-                    }
+                    });
 
                     scheduleImageUrl.value = canvas.toDataURL('image/png');
                     showImageModal.value = true;
