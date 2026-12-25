@@ -266,6 +266,227 @@
             line-height: 1.5;
         }
 
+        /* Court Count & Mode Selector */
+        .court-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .court-option {
+            border: 1.5px solid var(--border);
+            background: var(--bg-subtle);
+            border-radius: var(--radius-md);
+            padding: 10px 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font-family: inherit;
+        }
+
+        .court-option:active {
+            transform: scale(0.97);
+        }
+
+        .court-option.active {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.14);
+        }
+
+        .court-option-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .court-option.active .court-option-title {
+            color: var(--primary-dark);
+        }
+
+        .court-option-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .court-option.active .court-option-desc {
+            color: #047857;
+        }
+
+        .mode-subpanel {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .mode-subpanel-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .mode-pills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+        }
+
+        .mode-pill {
+            border: 1.5px solid var(--border);
+            background: #ffffff;
+            color: var(--text-secondary);
+            border-radius: 11px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s ease;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .mode-pill small {
+            font-size: 10.5px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .mode-pill.active {
+            background: #f0f9ff;
+            border-color: #0284c7;
+            color: #0369a1;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
+        }
+
+        .court-names-row {
+            margin-top: 9px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+        }
+
+        .court-name-field {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 5px 9px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .court-name-field:focus-within {
+            background: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .court-name-field.court2:focus-within {
+            border-color: #0284c7;
+        }
+
+        .court-name-input {
+            width: 100%;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            font-family: inherit;
+            outline: none;
+        }
+
+        .chip-btn.fair-chip {
+            border-color: var(--primary-border);
+            color: var(--primary-dark);
+        }
+
+        .chip-btn.active {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .rounds-hint-ok {
+            color: var(--primary-dark) !important;
+            font-weight: 600;
+        }
+
+        /* Split Court Group Headers */
+        .court-group-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 12px 0 7px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+
+        .court-group-head:first-of-type {
+            margin-top: 4px;
+        }
+
+        .court-group-head.court1 {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .court-group-head.court2 {
+            background: #f0f9ff;
+            color: #075985;
+            border: 1px solid #bae6fd;
+        }
+
+        .court-group-count {
+            font-size: 11.5px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.9;
+        }
+
+        .card-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mini-action-btn {
+            border: 1px solid var(--primary-border);
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.1s, background 0.15s;
+        }
+
+        .mini-action-btn:active {
+            transform: scale(0.95);
+        }
+
         /* Collapsible Paste Announcement Card */
         .paste-card {
             padding: 0;
@@ -384,6 +605,35 @@
             color: #ffffff;
             border-color: transparent;
             box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+        }
+
+        .player-row.court2:focus-within {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .player-row.court2.filled .player-num {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+        }
+
+        .move-court-btn {
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 7px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-family: inherit;
+            transition: background 0.15s, transform 0.1s;
+        }
+
+        .move-court-btn:active {
+            transform: scale(0.94);
+            background: var(--bg-subtle);
         }
 
         .player-input {
@@ -584,6 +834,42 @@
             backdrop-filter: blur(4px);
         }
 
+        /* Court View Filter Tabs */
+        .view-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .view-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+        }
+
+        .view-tab.active {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.24);
+        }
+
+        .view-tab.active.tab-court2 {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.24);
+        }
+
         /* Player Fair-Play Filter Strip */
         .stats-strip {
             background: var(--bg-card);
@@ -591,6 +877,33 @@
             border-radius: var(--radius-md);
             padding: 9px 11px;
             box-shadow: var(--shadow-sm);
+        }
+
+        .stats-group + .stats-group {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .stats-group-label {
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .stats-group-label.court1 {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .stats-group-label.court2 {
+            background: #e0f2fe;
+            color: #075985;
         }
 
         .stats-strip-head {
@@ -715,9 +1028,20 @@
             color: #166534;
         }
 
+        .schedule-tag.court2 {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
         .schedule-tag.rest {
             background: #f1f5f9;
             color: #64748b;
+        }
+
+        .split-divider {
+            height: 1px;
+            background: #e6efea;
+            margin: 3px 0;
         }
 
         .name-chips {
@@ -742,6 +1066,12 @@
             background: #ecfdf5;
             color: #065f46;
             border: 1px solid #bbf7d0;
+        }
+
+        .name-chip.court2 {
+            background: #f0f9ff;
+            color: #075985;
+            border: 1px solid #bae6fd;
         }
 
         .name-chip.rest {
@@ -877,6 +1207,58 @@
             justify-content: center;
         }
 
+        .modal-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-tab {
+            border: 1.5px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 7px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .modal-tab.active.court1 {
+            background: #ecfdf5;
+            border-color: #059669;
+            color: #065f46;
+        }
+
+        .modal-tab.active.court2 {
+            background: #f0f9ff;
+            border-color: #0284c7;
+            color: #075985;
+        }
+
+        .modal-tab-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .modal-tab-dot.court1 {
+            background: #059669;
+        }
+
+        .modal-tab-dot.court2 {
+            background: #0284c7;
+        }
+
         .modal-body {
             padding: 10px 12px;
             overflow-y: auto;
@@ -1006,13 +1388,18 @@
                     <div class="brand-icon">🏸</div>
                     <div>
                         <div class="brand-title">羽球排點系統</div>
-                        <div class="brand-sub" v-if="!gameStarted">手機快速排點 · LINE 分享好工具</div>
-                        <div class="brand-sub" v-else>
+                        <div class="brand-sub" v-if="!gameStarted">手機快速排點 · 支援單場／雙場地</div>
+                        <div class="brand-sub" v-else-if="courtCount === 1">
                             共 {{ activePlayerNames.length }} 位球友 · {{ totalRounds }} 場
+                        </div>
+                        <div class="brand-sub" v-else>
+                            2 場地（{{ twoCourtMode === 'mixed' ? '混排' : '分組' }}）· {{ activePlayerNames.length }} 人 · {{ totalRounds }} 場
                         </div>
                     </div>
                 </div>
-                <span class="header-pill" v-if="!gameStarted">已填 {{ filledPlayersCount }}/7</span>
+                <span class="header-pill" v-if="!gameStarted">
+                    {{ courtCount === 2 ? '2 場 · ' : '' }}已填 {{ filledPlayersCount }}/{{ maxPlayers }}
+                </span>
                 <button v-else @click="backToSetup" class="header-icon-btn">
                     ← 修改名單
                 </button>
@@ -1028,12 +1415,88 @@
 
                 <!-- Quick 3-step Guide -->
                 <div class="guide-bar" aria-label="使用步驟">
-                    <span class="guide-step">① 貼上名單</span>
+                    <span class="guide-step">① 選場地與名單</span>
                     <span class="guide-arrow">›</span>
                     <span class="guide-step">② 選場數</span>
                     <span class="guide-arrow">›</span>
                     <span class="guide-step">③ 排點分享</span>
                 </div>
+
+                <!-- Court Count & Mode Config -->
+                <section class="card">
+                    <div class="card-header" style="margin-bottom: 8px;">
+                        <h2 class="card-title">🏟️ 場地版本</h2>
+                        <span class="badge badge-primary">{{ courtCount === 2 ? '拆成 2 張分享圖' : '單場 1 張分享圖' }}</span>
+                    </div>
+                    <div class="court-selector" role="radiogroup" aria-label="選擇場地數量">
+                        <button
+                            type="button"
+                            class="court-option"
+                            :class="{ active: courtCount === 1 }"
+                            @click="setCourtCount(1)"
+                        >
+                            <span class="court-option-title">1 個場地</span>
+                            <span class="court-option-desc">4～7 人（單場輪換）</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="court-option"
+                            :class="{ active: courtCount === 2 }"
+                            @click="setCourtCount(2)"
+                        >
+                            <span class="court-option-title">2 個場地</span>
+                            <span class="court-option-desc">8～14 人（雙場各一張圖）</span>
+                        </button>
+                    </div>
+
+                    <div class="mode-subpanel" v-if="courtCount === 2">
+                        <div class="mode-subpanel-label">
+                            <span>⚙️ 雙場排點方式</span>
+                            <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">14 人排 7 場皆為每人打 4 場</span>
+                        </div>
+                        <div class="mode-pills" role="radiogroup" aria-label="雙場排點方式">
+                            <button
+                                type="button"
+                                class="mode-pill"
+                                :class="{ active: twoCourtMode === 'mixed' }"
+                                @click="setTwoCourtMode('mixed')"
+                            >
+                                <span>🔀 全體混排</span>
+                                <small>跨兩場輪換、減少重複搭檔</small>
+                            </button>
+                            <button
+                                type="button"
+                                class="mode-pill"
+                                :class="{ active: twoCourtMode === 'split' }"
+                                @click="setTwoCourtMode('split')"
+                            >
+                                <span>👥 分組各排</span>
+                                <small>兩場各自 4～7 人獨立輪換</small>
+                            </button>
+                        </div>
+
+                        <div class="court-names-row" aria-label="自訂場地名稱">
+                            <label class="court-name-field">
+                                <span style="font-size: 11px;">🟢</span>
+                                <input
+                                    v-model="courtNames[0]"
+                                    class="court-name-input"
+                                    placeholder="1 號場"
+                                    maxlength="12"
+                                />
+                            </label>
+                            <label class="court-name-field court2">
+                                <span style="font-size: 11px;">🔵</span>
+                                <input
+                                    v-model="courtNames[1]"
+                                    class="court-name-input"
+                                    placeholder="2 號場"
+                                    maxlength="12"
+                                />
+                            </label>
+                        </div>
+                    </div>
+                </section>
 
                 <!-- Quick Paste Announcement -->
                 <section class="card paste-card">
@@ -1053,14 +1516,14 @@
                             @paste="handleTextPaste"
                         ></textarea>
                         <div class="helper-note" style="color: #92400e;">
-                            💡 貼上後會自動抓取「分隔線／以下報名成員」下方的名字，也可手動按按鈕解析。
+                            💡 貼上後會自動抓取「分隔線／以下報名成員」下方的名單、日期與場地號（如 2號、3號）；超過 7 人自動切換為「2 個場地」。
                         </div>
                         <div class="paste-actions">
                             <button @click="parsePlayerText" class="btn btn-amber btn-sm" style="flex: 2;">
                                 📝 解析球員名單
                             </button>
                             <button @click="autoFillPlayers" class="btn btn-soft btn-sm" style="flex: 1;">
-                                ⚡ 試用範例
+                                ⚡ {{ courtCount === 2 ? '14人範例' : '7人範例' }}
                             </button>
                         </div>
                     </div>
@@ -1070,31 +1533,123 @@
                 <section class="card">
                     <div class="card-header" style="margin-bottom: 6px;">
                         <h2 class="card-title">👥 球員名單</h2>
-                        <span class="badge badge-primary">至少 4 人</span>
+                        <div class="card-header-actions">
+                            <button
+                                v-if="courtCount === 2 && twoCourtMode === 'split'"
+                                type="button"
+                                class="mini-action-btn"
+                                @click="shuffleSplitGroups"
+                                title="將已填球友隨機平均分配至 1、2 號場"
+                            >🎲 隨機分組</button>
+                            <span class="badge badge-primary">
+                                {{ courtCount === 1 ? '4～7 人' : (twoCourtMode === 'split' ? '各 4～7 人' : '8～14 人') }}
+                            </span>
+                        </div>
                     </div>
-                    <p class="helper-note" style="margin-bottom: 10px;">
+                    <p class="helper-note" style="margin-bottom: 10px;" v-if="courtCount === 1">
                         可手動輸入或修正姓名，系統會平均分配每位球友的上場與休息。
                     </p>
-                    <div class="player-list">
+                    <p class="helper-note" style="margin-bottom: 10px;" v-else-if="twoCourtMode === 'mixed'">
+                        全體球友會跨 {{ court1Label }}、{{ court2Label }} 平均輪換上場，並盡量讓大家與不同球友搭檔。
+                    </p>
+                    <p class="helper-note" style="margin-bottom: 10px;" v-else>
+                        {{ court1Label }}與{{ court2Label }}各自獨立輪換；可按每列右側按鈕快速調整場地或按「隨機分組」。
+                    </p>
+
+                    <!-- Split Two-Court Inputs -->
+                    <template v-if="courtCount === 2 && twoCourtMode === 'split'">
+                        <div class="court-group-head court1">
+                            <span>🟢 {{ court1Label }}名單（至少 4 人）</span>
+                            <span class="court-group-count">已填 {{ court1FilledCount }}/7</span>
+                        </div>
+                        <div class="player-list">
+                            <div
+                                v-for="slot in 7"
+                                :key="'c1-' + slot"
+                                class="player-row"
+                                :class="{ filled: players[slot - 1] && players[slot - 1].trim() !== '' }"
+                            >
+                                <span class="player-num">{{ slot }}</span>
+                                <input
+                                    v-model="players[slot - 1]"
+                                    :placeholder="`${court1Label}第 ${slot} 位球友`"
+                                    class="player-input"
+                                    autocomplete="off"
+                                />
+                                <button
+                                    v-if="players[slot - 1] && players[slot - 1].trim() !== ''"
+                                    type="button"
+                                    class="move-court-btn"
+                                    @click="movePlayerCourt(slot - 1)"
+                                    :title="`移到 ${court2Label}`"
+                                >→{{ court2ShortLabel }}</button>
+                                <button
+                                    v-if="players[slot - 1] && players[slot - 1].trim() !== ''"
+                                    type="button"
+                                    class="clear-input-btn"
+                                    @click="players[slot - 1] = ''"
+                                    :aria-label="`清除 ${court1Label}球員 ${slot}`"
+                                >✕</button>
+                            </div>
+                        </div>
+
+                        <div class="court-group-head court2">
+                            <span>🔵 {{ court2Label }}名單（至少 4 人）</span>
+                            <span class="court-group-count">已填 {{ court2FilledCount }}/7</span>
+                        </div>
+                        <div class="player-list">
+                            <div
+                                v-for="slot in 7"
+                                :key="'c2-' + slot"
+                                class="player-row court2"
+                                :class="{ filled: players[slot + 6] && players[slot + 6].trim() !== '' }"
+                            >
+                                <span class="player-num">{{ slot }}</span>
+                                <input
+                                    v-model="players[slot + 6]"
+                                    :placeholder="`${court2Label}第 ${slot} 位球友`"
+                                    class="player-input"
+                                    autocomplete="off"
+                                />
+                                <button
+                                    v-if="players[slot + 6] && players[slot + 6].trim() !== ''"
+                                    type="button"
+                                    class="move-court-btn"
+                                    @click="movePlayerCourt(slot + 6)"
+                                    :title="`移到 ${court1Label}`"
+                                >→{{ court1ShortLabel }}</button>
+                                <button
+                                    v-if="players[slot + 6] && players[slot + 6].trim() !== ''"
+                                    type="button"
+                                    class="clear-input-btn"
+                                    @click="players[slot + 6] = ''"
+                                    :aria-label="`清除 ${court2Label}球員 ${slot}`"
+                                >✕</button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Single Court (1~7) or Mixed Two-Court (1~14) Inputs -->
+                    <div class="player-list" v-else>
                         <div
-                            v-for="(player, index) in players"
-                            :key="index"
+                            v-for="slot in maxPlayers"
+                            :key="slot"
                             class="player-row"
-                            :class="{ filled: player && player.trim() !== '' }"
+                            :class="{ filled: players[slot - 1] && players[slot - 1].trim() !== '' }"
                         >
-                            <span class="player-num">{{ index + 1 }}</span>
+                            <span class="player-num">{{ slot }}</span>
                             <input
-                                v-model="players[index]"
-                                :placeholder="`輸入第 ${index + 1} 位球員姓名`"
+                                v-model="players[slot - 1]"
+                                :placeholder="`輸入第 ${slot} 位球員姓名`"
                                 class="player-input"
                                 autocomplete="off"
                             />
                             <button
-                                v-if="player && player.trim() !== ''"
+                                v-if="players[slot - 1] && players[slot - 1].trim() !== ''"
                                 type="button"
                                 class="clear-input-btn"
-                                @click="players[index] = ''"
-                                :aria-label="`清除球員 ${index + 1}`"
+                                @click="players[slot - 1] = ''"
+                                :aria-label="`清除球員 ${slot}`"
                             >✕</button>
                         </div>
                     </div>
@@ -1106,7 +1661,12 @@
                     <div class="rounds-row">
                         <div>
                             <div class="card-title">🎯 排點場數</div>
-                            <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">預設 7 場，7 人輪換最平均好截圖</div>
+                            <div
+                                style="font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.4;"
+                                :class="{ 'rounds-hint-ok': roundsFairnessHint.exact }"
+                            >
+                                {{ roundsFairnessHint.text }}
+                            </div>
                         </div>
                         <div class="stepper">
                             <button type="button" class="stepper-btn" @click="adjustRounds(-1)" aria-label="減少場數">−</button>
@@ -1122,14 +1682,14 @@
                     </div>
                     <div class="preset-chips">
                         <button
-                            v-for="preset in [7, 10, 12, 14]"
+                            v-for="preset in roundPresets"
                             :key="preset"
                             type="button"
                             class="chip-btn"
-                            :class="{ active: customRounds === preset }"
+                            :class="{ active: customRounds === preset, 'fair-chip': isExactFairRound(preset) }"
                             @click="customRounds = preset"
                         >
-                            {{ preset }} 場
+                            {{ preset }} 場{{ isExactFairRound(preset) ? ' ✓' : '' }}
                         </button>
                     </div>
                 </section>
@@ -1142,16 +1702,47 @@
                     <button type="button" class="line-banner-btn" @click="openInExternalBrowser">用瀏覽器開</button>
                 </div>
 
-                <!-- Court Hero Banner + Live Progress Control -->
+                <!-- Court Hero Banner -->
                 <section class="result-hero">
                     <div class="result-hero-top">
                         <div>
-                            <div class="result-hero-title">🏸 羽球排點表</div>
-                            <div class="result-hero-sub">{{ todayLabel }} · 共 {{ activePlayerNames.length }} 位球友</div>
+                            <div class="result-hero-title">
+                                🏸 羽球排點表{{ courtCount === 2 ? '（雙場地）' : '' }}
+                            </div>
+                            <div class="result-hero-sub" v-if="courtCount === 1">
+                                {{ displayDateLabel }}{{ customSingleCourtSub }} · 共 {{ activePlayerNames.length }} 位球友
+                            </div>
+                            <div class="result-hero-sub" v-else>
+                                {{ displayDateLabel }} · {{ court1Label }}、{{ court2Label }}（{{ twoCourtMode === 'mixed' ? '混排' : '分組' }}）· {{ activePlayerNames.length }} 人
+                            </div>
                         </div>
-                        <span class="result-hero-badge">共 {{ totalRounds }} 場</span>
+                        <span class="result-hero-badge">
+                            {{ courtCount === 2 ? `2 場 × ${totalRounds} 局` : `共 ${totalRounds} 場` }}
+                        </span>
                     </div>
                 </section>
+
+                <!-- Court Filter Tabs (2-Court Mode Only) -->
+                <div class="view-tabs" v-if="courtCount === 2" role="tablist" aria-label="檢視場地">
+                    <button
+                        type="button"
+                        class="view-tab"
+                        :class="{ active: activeCourtTab === 'all' }"
+                        @click="activeCourtTab = 'all'"
+                    >全部總覽</button>
+                    <button
+                        type="button"
+                        class="view-tab"
+                        :class="{ active: activeCourtTab === '1' }"
+                        @click="activeCourtTab = '1'"
+                    >🟢 {{ court1Label }}</button>
+                    <button
+                        type="button"
+                        class="view-tab tab-court2"
+                        :class="{ active: activeCourtTab === '2' }"
+                        @click="activeCourtTab = '2'"
+                    >🔵 {{ court2Label }}</button>
+                </div>
 
                 <!-- Player Fair-Play Summary & Highlight Filter -->
                 <section class="stats-strip">
@@ -1164,7 +1755,45 @@
                             @click="selectedPlayer = ''"
                         >取消高亮</button>
                     </div>
-                    <div class="stats-pills">
+
+                    <!-- Split mode grouped player pills -->
+                    <template v-if="courtCount === 2 && twoCourtMode === 'split'">
+                        <div class="stats-group" v-if="activeCourtTab === 'all' || activeCourtTab === '1'">
+                            <div class="stats-group-label court1" v-if="activeCourtTab === 'all'">🟢 {{ court1Label }}（{{ court1PlayCounts.length }} 人）</div>
+                            <div class="stats-pills">
+                                <button
+                                    v-for="stat in court1PlayCounts"
+                                    :key="'s1-' + stat.name"
+                                    type="button"
+                                    class="stat-pill"
+                                    :class="{ selected: selectedPlayer === stat.name }"
+                                    @click="togglePlayerHighlight(stat.name)"
+                                >
+                                    <span>{{ stat.name }}</span>
+                                    <span class="stat-pill-count">{{ stat.count }}場</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="stats-group" v-if="activeCourtTab === 'all' || activeCourtTab === '2'">
+                            <div class="stats-group-label court2" v-if="activeCourtTab === 'all'">🔵 {{ court2Label }}（{{ court2PlayCounts.length }} 人）</div>
+                            <div class="stats-pills">
+                                <button
+                                    v-for="stat in court2PlayCounts"
+                                    :key="'s2-' + stat.name"
+                                    type="button"
+                                    class="stat-pill"
+                                    :class="{ selected: selectedPlayer === stat.name }"
+                                    @click="togglePlayerHighlight(stat.name)"
+                                >
+                                    <span>{{ stat.name }}</span>
+                                    <span class="stat-pill-count">{{ stat.count }}場</span>
+                                </button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Single court or Mixed 2-court player pills -->
+                    <div class="stats-pills" v-else>
                         <button
                             v-for="stat in playerPlayCounts"
                             :key="stat.name"
@@ -1188,12 +1817,13 @@
                     >
                         <span class="schedule-round-num">第 {{ index + 1 }} 場</span>
 
-                        <div class="schedule-rows">
+                        <!-- 1-Court View -->
+                        <div class="schedule-rows" v-if="courtCount === 1">
                             <div class="schedule-line">
                                 <span class="schedule-tag play">🏸 上場</span>
                                 <div class="name-chips">
                                     <span
-                                        v-for="name in round.playing"
+                                        v-for="name in round.courts[0]"
                                         :key="name"
                                         class="name-chip play"
                                         :class="{ focused: selectedPlayer === name }"
@@ -1214,6 +1844,105 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- 2-Court Mixed View -->
+                        <div class="schedule-rows" v-else-if="twoCourtMode === 'mixed'">
+                            <div class="schedule-line" v-if="activeCourtTab === 'all' || activeCourtTab === '1'">
+                                <span class="schedule-tag play">{{ court1Label }}</span>
+                                <div class="name-chips">
+                                    <span
+                                        v-for="name in round.courts[0]"
+                                        :key="'c1-' + name"
+                                        class="name-chip play"
+                                        :class="{ focused: selectedPlayer === name }"
+                                        @click="togglePlayerHighlight(name)"
+                                    >{{ name }}</span>
+                                </div>
+                            </div>
+                            <div class="schedule-line" v-if="activeCourtTab === 'all' || activeCourtTab === '2'">
+                                <span class="schedule-tag court2">{{ court2Label }}</span>
+                                <div class="name-chips">
+                                    <span
+                                        v-for="name in round.courts[1]"
+                                        :key="'c2-' + name"
+                                        class="name-chip court2"
+                                        :class="{ focused: selectedPlayer === name }"
+                                        @click="togglePlayerHighlight(name)"
+                                    >{{ name }}</span>
+                                </div>
+                            </div>
+                            <div class="schedule-line" v-if="round.resting.length > 0">
+                                <span class="schedule-tag rest">☕ 休息</span>
+                                <div class="name-chips">
+                                    <span
+                                        v-for="name in round.resting"
+                                        :key="'r-' + name"
+                                        class="name-chip rest"
+                                        :class="{ focused: selectedPlayer === name }"
+                                        @click="togglePlayerHighlight(name)"
+                                    >{{ name }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Court Split View -->
+                        <div class="schedule-rows" v-else>
+                            <template v-if="activeCourtTab === 'all' || activeCourtTab === '1'">
+                                <div class="schedule-line">
+                                    <span class="schedule-tag play">{{ court1Label }}</span>
+                                    <div class="name-chips">
+                                        <span
+                                            v-for="name in round.courts[0]"
+                                            :key="'sc1-' + name"
+                                            class="name-chip play"
+                                            :class="{ focused: selectedPlayer === name }"
+                                            @click="togglePlayerHighlight(name)"
+                                        >{{ name }}</span>
+                                    </div>
+                                </div>
+                                <div class="schedule-line" v-if="round.courtRestings[0].length > 0">
+                                    <span class="schedule-tag rest">☕ 休</span>
+                                    <div class="name-chips">
+                                        <span
+                                            v-for="name in round.courtRestings[0]"
+                                            :key="'sr1-' + name"
+                                            class="name-chip rest"
+                                            :class="{ focused: selectedPlayer === name }"
+                                            @click="togglePlayerHighlight(name)"
+                                        >{{ name }}</span>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="split-divider" v-if="activeCourtTab === 'all'"></div>
+
+                            <template v-if="activeCourtTab === 'all' || activeCourtTab === '2'">
+                                <div class="schedule-line">
+                                    <span class="schedule-tag court2">{{ court2Label }}</span>
+                                    <div class="name-chips">
+                                        <span
+                                            v-for="name in round.courts[1]"
+                                            :key="'sc2-' + name"
+                                            class="name-chip court2"
+                                            :class="{ focused: selectedPlayer === name }"
+                                            @click="togglePlayerHighlight(name)"
+                                        >{{ name }}</span>
+                                    </div>
+                                </div>
+                                <div class="schedule-line" v-if="round.courtRestings[1].length > 0">
+                                    <span class="schedule-tag rest">☕ 休</span>
+                                    <div class="name-chips">
+                                        <span
+                                            v-for="name in round.courtRestings[1]"
+                                            :key="'sr2-' + name"
+                                            class="name-chip rest"
+                                            :class="{ focused: selectedPlayer === name }"
+                                            @click="togglePlayerHighlight(name)"
+                                        >{{ name }}</span>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
                     </div>
                 </section>
             </main>
@@ -1231,7 +1960,7 @@
                     class="btn btn-primary dock-grow"
                     :disabled="!canStartGame"
                 >
-                    🚀 開始排點
+                    🚀 {{ courtCount === 2 ? '開始雙場排點' : '開始排點' }}
                 </button>
             </footer>
 
@@ -1241,7 +1970,7 @@
                     ↩️
                 </button>
                 <button @click="generateScheduleImage" class="btn btn-primary dock-grow">
-                    📷 產生排程圖片
+                    📷 {{ courtCount === 2 ? '產生兩張排程圖' : '產生排程圖片' }}
                 </button>
                 <button @click="copyAllSchedule" class="btn btn-soft-primary dock-compact" title="複製排程文字">
                     📋 複製
@@ -1252,17 +1981,47 @@
             <div class="modal-overlay" v-if="showImageModal" @click.self="closeImageModal">
                 <div class="modal-sheet">
                     <div class="modal-head">
-                        <div class="modal-title">📷 排程分享圖</div>
+                        <div class="modal-title">
+                            📷 排程分享圖{{ scheduleImages.length > 1 ? '（共 2 張）' : '' }}
+                        </div>
                         <button type="button" class="modal-close" @click="closeImageModal" aria-label="關閉">✕</button>
                     </div>
-                    <div class="modal-body">
-                        <img :src="scheduleImageUrl" alt="羽球排點結果" class="preview-img" />
+
+                    <!-- Dual Court Image Switcher Tabs -->
+                    <div class="modal-tabs" v-if="scheduleImages.length > 1">
+                        <button
+                            v-for="(imgItem, idx) in scheduleImages"
+                            :key="imgItem.courtNum"
+                            type="button"
+                            class="modal-tab"
+                            :class="[idx === 0 ? 'court1' : 'court2', { active: activeImageIndex === idx }]"
+                            @click="activeImageIndex = idx"
+                        >
+                            <span class="modal-tab-dot" :class="idx === 0 ? 'court1' : 'court2'"></span>
+                            <span>{{ imgItem.label }}</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body" v-if="currentScheduleImage">
+                        <img
+                            :src="currentScheduleImage.dataUrl"
+                            :alt="`羽球排點結果 - ${currentScheduleImage.label}`"
+                            class="preview-img"
+                        />
                         <div class="preview-tip preview-tip-warn" v-if="isLineBrowser">
                             <strong>LINE 內建瀏覽器不支援直接分享／下載圖片</strong><br>
-                            請「長按上方圖片」儲存，或點下方傳送文字／改用外部瀏覽器開啟
+                            <template v-if="scheduleImages.length > 1">
+                                請切換上方「{{ court1Label }}／{{ court2Label }}」分別長按圖片儲存，或點下方傳送文字／改用外部瀏覽器開啟
+                            </template>
+                            <template v-else>
+                                請「長按上方圖片」儲存，或點下方傳送文字／改用外部瀏覽器開啟
+                            </template>
                         </div>
-                        <div class="preview-tip" v-else>💡 可點下方直接分享給球友，或長按圖片儲存</div>
+                        <div class="preview-tip" v-else>
+                            {{ scheduleImages.length > 1 ? `💡 可切換上方頁籤預覽 ${court1Label}、${court2Label}，或點下方一次分享／下載` : '💡 可點下方直接分享給球友，或長按圖片儲存' }}
+                        </div>
                     </div>
+
                     <div class="modal-foot" v-if="isLineBrowser">
                         <button @click="shareScheduleToLine" class="btn btn-line dock-grow">
                             💬 傳文字到 LINE
@@ -1274,11 +2033,25 @@
                             📋 複製文字
                         </button>
                     </div>
+                    <div class="modal-foot" v-else-if="scheduleImages.length > 1">
+                        <button v-if="canShareAllImages" @click="shareAllScheduleImages" class="btn btn-primary dock-grow">
+                            📤 分享兩張圖
+                        </button>
+                        <button v-else-if="canShareCurrentImage" @click="shareCurrentScheduleImage" class="btn btn-primary dock-grow">
+                            📤 分享{{ currentScheduleImage.label }}
+                        </button>
+                        <button v-else @click="downloadAllScheduleImages" class="btn btn-primary dock-grow">
+                            💾 下載兩張圖
+                        </button>
+                        <button @click="downloadScheduleImage(activeImageIndex)" class="btn btn-soft-primary dock-grow">
+                            💾 下載{{ currentScheduleImage.label }}
+                        </button>
+                    </div>
                     <div class="modal-foot" v-else>
-                        <button v-if="canShareImage" @click="shareScheduleImage" class="btn btn-primary dock-grow">
+                        <button v-if="canShareCurrentImage" @click="shareCurrentScheduleImage" class="btn btn-primary dock-grow">
                             📤 分享圖片
                         </button>
-                        <button @click="downloadScheduleImage" class="btn" :class="canShareImage ? 'btn-soft-primary dock-grow' : 'btn-primary dock-grow'">
+                        <button @click="downloadScheduleImage(0)" class="btn" :class="canShareCurrentImage ? 'btn-soft-primary dock-grow' : 'btn-primary dock-grow'">
                             💾 下載圖片
                         </button>
                     </div>
@@ -1297,22 +2070,31 @@
 
         createApp({
             setup() {
-                const players = ref(Array(7).fill(''));
+                const MAX_SLOTS = 14;
+                const courtCount = ref(1); // 1 or 2
+                const twoCourtMode = ref('mixed'); // 'mixed' (全體混排) or 'split' (分組各排)
+                const courtNames = ref(['1 號場', '2 號場']);
+                const parsedDateLabel = ref('');
+                const players = ref(Array(MAX_SLOTS).fill(''));
                 const gameStarted = ref(false);
                 const customRounds = ref(7);
                 const playerTextInput = ref('');
-                const pastePlaceholder = `貼上 LINE 報名公告（會自動辨識名單），範例：\n\n12/20（日）關聖里羽球場\n——————「以下報名成員」\n1. 育哥\n2. 書書\n3. 楊愷`;
+                const pastePlaceholder = `貼上 LINE 報名公告（自動辨識名單、日期與場地號），範例：\n\n12/27 （日） 關聖里羽球場\n場地：2號、3號\n「以下報名成員」\n1. 媛姊A\n2. 媛姊B`;
                 const showPasteBox = ref(true);
                 const toastMessage = ref('');
                 const gameSchedule = ref([]);
                 const activePlayerNames = ref([]);
+                const activeCourt1Players = ref([]);
+                const activeCourt2Players = ref([]);
+                const activeCourtTab = ref('all'); // 'all' | '1' | '2'
                 const selectedPlayer = ref('');
                 const showImageModal = ref(false);
-                const scheduleImageUrl = ref('');
-                const canShareImage = ref(false);
+                const scheduleImages = ref([]);
+                const activeImageIndex = ref(0);
+                const canShareAllImages = ref(false);
                 const isLineBrowser = /\bLine\//i.test(navigator.userAgent || '');
                 const isHttpPage = /^https?:$/i.test(window.location.protocol || '');
-                let scheduleImageBlob = null;
+                let imageRenderToken = 0;
                 let toastTimer = null;
 
                 const todayLabel = computed(() => {
@@ -1321,7 +2103,126 @@
                     return `${now.getMonth() + 1}/${now.getDate()}（${days[now.getDay()]}）`;
                 });
 
-                const showToast = (msg, duration = 2200) => {
+                const displayDateLabel = computed(() => parsedDateLabel.value || todayLabel.value);
+
+                const court1Label = computed(() => {
+                    const raw = (courtNames.value[0] || '').trim();
+                    return raw || '1 號場';
+                });
+
+                const court2Label = computed(() => {
+                    const raw = (courtNames.value[1] || '').trim();
+                    return raw || '2 號場';
+                });
+
+                const toShortCourtLabel = (label) => {
+                    const m = label.match(/^([A-Za-z0-9]+)\s*號?場?$/);
+                    return m ? `${m[1]}場` : label.replace(/\s+/g, '').slice(0, 4);
+                };
+
+                const court1ShortLabel = computed(() => toShortCourtLabel(court1Label.value));
+                const court2ShortLabel = computed(() => toShortCourtLabel(court2Label.value));
+
+                const customSingleCourtSub = computed(() => {
+                    const c1 = court1Label.value;
+                    return c1 && c1 !== '1 號場' ? ` · ${c1}` : '';
+                });
+
+                const gcd = (a, b) => {
+                    let x = Math.abs(a);
+                    let y = Math.abs(b);
+                    while (y) {
+                        const t = x % y;
+                        x = y;
+                        y = t;
+                    }
+                    return x || 1;
+                };
+
+                const lcm = (a, b) => (a * b) / gcd(a, b);
+
+                const fairCycleForSetup = computed(() => {
+                    if (courtCount.value === 1) {
+                        const n = toUniqueList(players.value.slice(0, 7).map(s => (s || '').trim()).filter(Boolean)).length;
+                        if (n < 4) return { n: 0, cycle: 7, slots: 4, unevenSplit: false };
+                        return { n, cycle: n / gcd(n, 4), slots: 4, unevenSplit: false };
+                    }
+                    if (twoCourtMode.value === 'split') {
+                        const n1 = toUniqueList(players.value.slice(0, 7).map(s => (s || '').trim()).filter(Boolean)).length;
+                        const n2 = toUniqueList(players.value.slice(7, 14).map(s => (s || '').trim()).filter(Boolean)).length;
+                        if (n1 < 4 || n2 < 4) return { n: n1 + n2, cycle: 7, slots: 8, unevenSplit: false, n1, n2 };
+                        const c1 = n1 / gcd(n1, 4);
+                        const c2 = n2 / gcd(n2, 4);
+                        return { n: n1 + n2, cycle: lcm(c1, c2), slots: 8, unevenSplit: n1 !== n2, n1, n2 };
+                    }
+                    const n = toUniqueList(players.value.slice(0, 14).map(s => (s || '').trim()).filter(Boolean)).length;
+                    if (n < 8) return { n: 0, cycle: 7, slots: 8, unevenSplit: false };
+                    return { n, cycle: n / gcd(n, 8), slots: 8, unevenSplit: false };
+                });
+
+                const isExactFairRound = (rounds) => {
+                    const info = fairCycleForSetup.value;
+                    if (!info.n || !rounds) return false;
+                    return rounds % info.cycle === 0;
+                };
+
+                const roundPresets = computed(() => {
+                    const info = fairCycleForSetup.value;
+                    if (info.n) {
+                        if (info.cycle === 3) return [6, 7, 9, 12];
+                        if (info.cycle === 5) return [5, 7, 10, 12];
+                        if (info.cycle === 1) return [6, 7, 8, 10];
+                    }
+                    return [7, 10, 12, 14];
+                });
+
+                const roundsFairnessHint = computed(() => {
+                    const info = fairCycleForSetup.value;
+                    const r = totalRounds.value;
+                    if (!info.n || (courtCount.value === 2 && twoCourtMode.value === 'split' && (info.n1 < 4 || info.n2 < 4))) {
+                        return {
+                            exact: false,
+                            text: courtCount.value === 2
+                                ? '12 人建議 6／9 場，14 人建議 7 場最平均'
+                                : '預設 7 場，7 人輪換最平均好截圖'
+                        };
+                    }
+                    if (info.unevenSplit) {
+                        const min1 = Math.floor((r * 4) / info.n1);
+                        const max1 = Math.ceil((r * 4) / info.n1);
+                        const min2 = Math.floor((r * 4) / info.n2);
+                        const max2 = Math.ceil((r * 4) / info.n2);
+                        const g1 = min1 === max1 ? `${min1}` : `${min1}～${max1}`;
+                        const g2 = min2 === max2 ? `${min2}` : `${min2}～${max2}`;
+                        const exact = min1 === max1 && min2 === max2;
+                        return {
+                            exact,
+                            text: `${exact ? '✅ ' : ''}${court1ShortLabel.value}每人 ${g1} 場、${court2ShortLabel.value}每人 ${g2} 場`
+                        };
+                    }
+                    const minG = Math.floor((r * info.slots) / info.n);
+                    const maxG = Math.ceil((r * info.slots) / info.n);
+                    if (minG === maxG) {
+                        return {
+                            exact: true,
+                            text: `✅ ${info.n} 人排 ${r} 場：每人剛好打 ${minG} 場最平均`
+                        };
+                    }
+                    const suggestions = [];
+                    for (let k = 1; k * info.cycle <= 14; k++) {
+                        const cand = k * info.cycle;
+                        if (cand >= 4) suggestions.push(cand);
+                    }
+                    const sugText = suggestions.length
+                        ? `（選 ${suggestions.slice(0, 3).join('、')} 場可完全平均）`
+                        : '';
+                    return {
+                        exact: false,
+                        text: `${info.n} 人排 ${r} 場：每人打 ${minG}～${maxG} 場${sugText}`
+                    };
+                });
+
+                const showToast = (msg, duration = 2400) => {
                     toastMessage.value = msg;
                     if (toastTimer) clearTimeout(toastTimer);
                     toastTimer = setTimeout(() => {
@@ -1329,12 +2230,44 @@
                     }, duration);
                 };
 
+                const toUniqueList = (list) => {
+                    const unique = [];
+                    list.forEach(item => {
+                        if (item && !unique.includes(item)) {
+                            unique.push(item);
+                        }
+                    });
+                    return unique;
+                };
+
+                const maxPlayers = computed(() => (courtCount.value === 2 ? 14 : 7));
+
                 const filledPlayersCount = computed(() => {
-                    return players.value.filter(name => name && name.trim() !== '').length;
+                    return players.value
+                        .slice(0, maxPlayers.value)
+                        .filter(name => name && name.trim() !== '').length;
+                });
+
+                const court1FilledCount = computed(() => {
+                    return players.value.slice(0, 7).filter(name => name && name.trim() !== '').length;
+                });
+
+                const court2FilledCount = computed(() => {
+                    return players.value.slice(7, 14).filter(name => name && name.trim() !== '').length;
                 });
 
                 const canStartGame = computed(() => {
-                    return filledPlayersCount.value >= 4;
+                    if (courtCount.value === 1) {
+                        const names = toUniqueList(players.value.slice(0, 7).map(n => (n || '').trim()).filter(Boolean));
+                        return names.length >= 4;
+                    }
+                    if (twoCourtMode.value === 'split') {
+                        const c1 = toUniqueList(players.value.slice(0, 7).map(n => (n || '').trim()).filter(Boolean));
+                        const c2 = toUniqueList(players.value.slice(7, 14).map(n => (n || '').trim()).filter(Boolean));
+                        return c1.length >= 4 && c2.length >= 4;
+                    }
+                    const all = toUniqueList(players.value.slice(0, 14).map(n => (n || '').trim()).filter(Boolean));
+                    return all.length >= 8;
                 });
 
                 const totalRounds = computed(() => {
@@ -1348,8 +2281,10 @@
                         counts[name] = 0;
                     });
                     gameSchedule.value.forEach(round => {
-                        round.playing.forEach(name => {
-                            if (counts[name] !== undefined) counts[name]++;
+                        round.courts.forEach(courtPlayers => {
+                            courtPlayers.forEach(name => {
+                                if (counts[name] !== undefined) counts[name]++;
+                            });
                         });
                     });
                     return activePlayerNames.value.map(name => ({
@@ -1357,6 +2292,135 @@
                         count: counts[name] || 0
                     }));
                 });
+
+                const court1PlayCounts = computed(() => {
+                    const counts = {};
+                    activeCourt1Players.value.forEach(name => { counts[name] = 0; });
+                    gameSchedule.value.forEach(round => {
+                        (round.courts[0] || []).forEach(name => {
+                            if (counts[name] !== undefined) counts[name]++;
+                        });
+                    });
+                    return activeCourt1Players.value.map(name => ({ name, count: counts[name] || 0 }));
+                });
+
+                const court2PlayCounts = computed(() => {
+                    const counts = {};
+                    activeCourt2Players.value.forEach(name => { counts[name] = 0; });
+                    gameSchedule.value.forEach(round => {
+                        (round.courts[1] || []).forEach(name => {
+                            if (counts[name] !== undefined) counts[name]++;
+                        });
+                    });
+                    return activeCourt2Players.value.map(name => ({ name, count: counts[name] || 0 }));
+                });
+
+                const currentScheduleImage = computed(() => {
+                    return scheduleImages.value[activeImageIndex.value] || null;
+                });
+
+                const canShareCurrentImage = computed(() => {
+                    return !!(currentScheduleImage.value && currentScheduleImage.value.canShare);
+                });
+
+                const fillSlotsLinear = (names, limit) => {
+                    const next = Array(MAX_SLOTS).fill('');
+                    const sliced = names.slice(0, limit);
+                    sliced.forEach((name, idx) => {
+                        next[idx] = name;
+                    });
+                    players.value = next;
+                    return sliced;
+                };
+
+                const fillSlotsEvenlyForSplit = (names) => {
+                    const next = Array(MAX_SLOTS).fill('');
+                    const sliced = names.slice(0, 14);
+                    if (sliced.length <= 7) {
+                        sliced.forEach((name, idx) => { next[idx] = name; });
+                    } else {
+                        const c1Count = Math.min(7, Math.ceil(sliced.length / 2));
+                        for (let i = 0; i < c1Count; i++) {
+                            next[i] = sliced[i];
+                        }
+                        for (let i = c1Count; i < sliced.length; i++) {
+                            next[7 + (i - c1Count)] = sliced[i];
+                        }
+                    }
+                    players.value = next;
+                    return sliced;
+                };
+
+                const compactAllSlots = () => {
+                    const existing = players.value.map(n => (n || '').trim()).filter(Boolean);
+                    fillSlotsLinear(existing, 14);
+                };
+
+                const setCourtCount = (count) => {
+                    if (courtCount.value === count) return;
+                    courtCount.value = count;
+                    if (count === 2 && twoCourtMode.value === 'split') {
+                        const allFilled = toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
+                        const diff = Math.abs(court1FilledCount.value - court2FilledCount.value);
+                        if (allFilled.length >= 8 && (court1FilledCount.value < 4 || court2FilledCount.value < 4 || diff > 1)) {
+                            fillSlotsEvenlyForSplit(allFilled);
+                            showToast('已自動平均分配兩場地名單');
+                        }
+                    }
+                };
+
+                const setTwoCourtMode = (mode) => {
+                    if (twoCourtMode.value === mode) return;
+                    twoCourtMode.value = mode;
+                    if (mode === 'split') {
+                        const allFilled = toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
+                        const diff = Math.abs(court1FilledCount.value - court2FilledCount.value);
+                        if (allFilled.length >= 8 && (court1FilledCount.value < 4 || court2FilledCount.value < 4 || diff > 1)) {
+                            fillSlotsEvenlyForSplit(allFilled);
+                            showToast(`已自動平均分配 ${court1Label.value}、${court2Label.value} 名單（可微調或隨機分組）`);
+                        }
+                    } else {
+                        compactAllSlots();
+                    }
+                };
+
+                const shuffleSplitGroups = () => {
+                    const allFilled = toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
+                    if (allFilled.length < 2) {
+                        showToast('請先填入球員名單再隨機分組');
+                        return;
+                    }
+                    const shuffled = allFilled.slice();
+                    for (let i = shuffled.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        const tmp = shuffled[i];
+                        shuffled[i] = shuffled[j];
+                        shuffled[j] = tmp;
+                    }
+                    fillSlotsEvenlyForSplit(shuffled);
+                    showToast(`🎲 已隨機分組（${court1Label.value} ${court1FilledCount.value} 人、${court2Label.value} ${court2FilledCount.value} 人）`);
+                };
+
+                const movePlayerCourt = (idx) => {
+                    const name = (players.value[idx] || '').trim();
+                    if (!name) return;
+                    const fromCourt1 = idx < 7;
+                    const targetStart = fromCourt1 ? 7 : 0;
+                    const targetEnd = fromCourt1 ? 14 : 7;
+                    let emptyIdx = -1;
+                    for (let i = targetStart; i < targetEnd; i++) {
+                        if (!players.value[i] || players.value[i].trim() === '') {
+                            emptyIdx = i;
+                            break;
+                        }
+                    }
+                    if (emptyIdx === -1) {
+                        showToast(`${fromCourt1 ? court2Label.value : court1Label.value}已滿 7 人，請先清出空位`);
+                        return;
+                    }
+                    players.value[emptyIdx] = name;
+                    players.value[idx] = '';
+                };
 
                 const adjustRounds = (delta) => {
                     const next = Math.max(1, Math.min(50, (Number(customRounds.value) || 7) + delta));
@@ -1374,7 +2438,7 @@
                     cleaned = cleaned.replace(/^[-–—_★☆•●◎▲◆▶➤►▸▹▪▫□■·•\s]+/, '');
                     cleaned = cleaned.replace(/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]\s*/, '');
                     cleaned = cleaned.replace(/^第?\d+\s*[場局輪]\s*/, '');
-                    cleaned = cleaned.replace(/^[A-Za-z]\.?\s*/, '');
+                    cleaned = cleaned.replace(/^[A-Za-z][\.、\)\]:：]\s*/, '');
                     cleaned = cleaned.replace(/^\d+\s*[\.、\)\]\-:：]?\s*/, '');
                     cleaned = cleaned.replace(/[\u{1F000}-\u{1FAFF}\u{1F900}-\u{1F9FF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}]+$/gu, '');
                     cleaned = cleaned.replace(/[🈵\s，。,、]+$/g, '');
@@ -1382,16 +2446,6 @@
                     if (!cleaned) return '';
                     if (!/[A-Za-z\u4e00-\u9fff]/.test(cleaned)) return '';
                     return cleaned;
-                };
-
-                const toUniqueList = (list) => {
-                    const unique = [];
-                    list.forEach(item => {
-                        if (item && !unique.includes(item)) {
-                            unique.push(item);
-                        }
-                    });
-                    return unique;
                 };
 
                 const extractNamesFromText = (text) => {
@@ -1409,7 +2463,7 @@
                     let candidateLines = lines;
                     if (separatorIdx === -1) {
                         candidateLines = lines.filter(line =>
-                            /^\d+\s*[\.、\)\]\-:：]\s*/.test(line) ||
+                            /^\d+(?:\s*[\.、\)\]\-:：]\s*|\s+)(?![\d/:-])/.test(line) ||
                             /^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/.test(line) ||
                             /^[\-\*•●◎☆★▪▫□■▸▹▶➤]/.test(line)
                         );
@@ -1426,39 +2480,126 @@
                     return toUniqueList(names);
                 };
 
-                const applyPlayerNamesFromArray = (rawNames) => {
-                    if (!Array.isArray(rawNames)) return [];
-                    const names = toUniqueList(rawNames.map(name => sanitizeLineToName(name)));
-                    players.value = names.slice(0, 7);
-                    while (players.value.length < 7) players.value.push('');
-                    return players.value.map(n => (n || '')).filter(n => n);
+                const extractMetadataFromText = (text) => {
+                    const meta = { dateLabel: '', courtLabels: [] };
+                    if (!text) return meta;
+                    const rawLines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+                    if (!rawLines.length) return meta;
+
+                    const separatorIdx = rawLines.findIndex(line =>
+                        /分隔線|報名成員|報名名單|名單如下|以下報名|參加名單|球員名單/.test(line) ||
+                        /^[-–—_═─]{3,}/.test(line)
+                    );
+                    const headerLines = separatorIdx !== -1
+                        ? rawLines.slice(0, separatorIdx)
+                        : rawLines.filter(line => !/^\d+(?:\s*[\.、\)\]\-:：]\s*|\s+)(?![\d/:-])/.test(line));
+
+                    for (const line of headerLines) {
+                        if (!meta.dateLabel && !/^時間/.test(line)) {
+                            const dm = line.match(/(\d{1,2})\s*[/／]\s*(\d{1,2})(?:\s*[（(]\s*([日一二三四五六])\s*[）)])?/);
+                            if (dm) {
+                                const month = parseInt(dm[1], 10);
+                                const day = parseInt(dm[2], 10);
+                                if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+                                    meta.dateLabel = dm[3] ? `${month}/${day}（${dm[3]}）` : `${month}/${day}`;
+                                }
+                            }
+                        }
+
+                        if (!meta.courtLabels.length && /場地/.test(line)) {
+                            const cm = line.match(/場地\s*[:：]?\s*(.+)$/);
+                            if (cm) {
+                                const expr = cm[1].trim();
+                                const nums = [...expr.matchAll(/(\d{1,2})\s*號?場?/g)].map(m => `${m[1]} 號場`);
+                                if (nums.length > 0) {
+                                    meta.courtLabels = toUniqueList(nums).slice(0, 2);
+                                } else {
+                                    const letters = [...expr.matchAll(/(?<![A-Za-z])([A-Za-z])(?![A-Za-z])\s*場?/g)].map(m => `${m[1].toUpperCase()} 場`);
+                                    if (letters.length > 0) {
+                                        meta.courtLabels = toUniqueList(letters).slice(0, 2);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    return meta;
                 };
 
-                const applyPlayerNamesFromText = (text, { syncTextarea = false } = {}) => {
+                const applyDetectedMetadata = (meta) => {
+                    if (!meta) return { detectedCourts: [] };
+                    parsedDateLabel.value = meta.dateLabel || '';
+                    if (meta.courtLabels && meta.courtLabels.length >= 2) {
+                        courtNames.value = [meta.courtLabels[0], meta.courtLabels[1]];
+                        return { detectedCourts: meta.courtLabels };
+                    }
+                    if (meta.courtLabels && meta.courtLabels.length === 1) {
+                        const first = meta.courtLabels[0];
+                        let second = courtNames.value[1] || '2 號場';
+                        if (second === first) {
+                            const nm = first.match(/^(\d+)\s*號場$/);
+                            second = nm ? `${parseInt(nm[1], 10) + 1} 號場` : '2 號場';
+                        }
+                        courtNames.value = [first, second];
+                        return { detectedCourts: [first] };
+                    }
+                    return { detectedCourts: [] };
+                };
+
+                const applyPlayerNames = (rawNames, { autoDetectCourts = true, meta = null } = {}) => {
+                    const names = toUniqueList(rawNames.map(name => sanitizeLineToName(name)).filter(Boolean));
+                    let autoSwitchedToTwo = false;
+                    const metaRes = applyDetectedMetadata(meta);
+                    if (autoDetectCourts && names.length > 7 && courtCount.value === 1) {
+                        courtCount.value = 2;
+                        autoSwitchedToTwo = true;
+                    }
+                    const limit = courtCount.value === 2 ? 14 : 7;
+                    const loaded = (courtCount.value === 2 && twoCourtMode.value === 'split')
+                        ? fillSlotsEvenlyForSplit(names.slice(0, limit))
+                        : fillSlotsLinear(names, limit);
+                    return {
+                        loaded,
+                        totalFound: names.length,
+                        autoSwitchedToTwo,
+                        detectedCourts: metaRes.detectedCourts
+                    };
+                };
+
+                const applyPlayerNamesFromArray = (rawNames, options = {}) => {
+                    if (!Array.isArray(rawNames)) return { loaded: [], totalFound: 0, autoSwitchedToTwo: false, detectedCourts: [] };
+                    return applyPlayerNames(rawNames, options);
+                };
+
+                const applyPlayerNamesFromText = (text, { syncTextarea = false, autoDetectCourts = true } = {}) => {
                     const names = extractNamesFromText(text);
+                    const meta = extractMetadataFromText(text);
                     if (syncTextarea) {
                         playerTextInput.value = text;
                     }
-                    players.value = names.slice(0, 7);
-                    while (players.value.length < 7) players.value.push('');
-                    return players.value.map(n => (n || '')).filter(n => n);
+                    return applyPlayerNames(names, { autoDetectCourts, meta });
                 };
 
                 const autoFillPlayers = () => {
-                    const sampleAnnouncement = `11/2 (日) 休假羽球日🏸\n時間: 14:00～16:00\n地點: 關聖里球館場地2號\n費用: 150元\n規則: 無Deuce\n人數: 6～7人止\n備註: 週五對外開放報名\n\n——————————《我是分隔線》\n1. 書書📚\n2. 采\n3. 阿民\n4. 岱育\n5. 媛姊A\n6. 媛姊B\n7. 群芝\n🈵`;
-                    const names = applyPlayerNamesFromText(sampleAnnouncement, { syncTextarea: true });
-                    if (!names.length) showToast('範例內容解析失敗，請確認格式');
-                    else {
+                    const sampleAnnouncement = courtCount.value === 2
+                        ? `11/2 (日) 休假羽球日🏸（雙場地）\n時間: 14:00～16:00\n地點: 關聖里球館場地 1、2 號\n費用: 150元\n規則: 無Deuce\n人數: 12～14人止\n備註: 週五對外開放報名\n\n——————————《我是分隔線》\n1. 書書📚\n2. 采\n3. 阿民\n4. 岱育\n5. 媛姊A\n6. 媛姊B\n7. 群芝\n8. 小明\n9. 阿華\n10. 美玲\n11. 志偉\n12. 雅婷\n13. 俊傑\n14. 佩珊\n🈵`
+                        : `11/2 (日) 休假羽球日🏸\n時間: 14:00～16:00\n地點: 關聖里球館場地2號\n費用: 150元\n規則: 無Deuce\n人數: 6～7人止\n備註: 週五對外開放報名\n\n——————————《我是分隔線》\n1. 書書📚\n2. 采\n3. 阿民\n4. 岱育\n5. 媛姊A\n6. 媛姊B\n7. 群芝\n🈵`;
+                    const result = applyPlayerNamesFromText(sampleAnnouncement, { syncTextarea: true });
+                    if (!result.loaded.length) {
+                        showToast('範例內容解析失敗，請確認格式');
+                    } else {
                         showPasteBox.value = false;
-                        showToast(`✅ 已填入 ${names.length} 位範例球員`);
+                        showToast(`✅ 已填入 ${result.loaded.length} 位範例球員`);
                     }
                 };
 
-                const generateGameSchedule = (playerNames) => {
+                const generateSingleCourtSchedule = (playerNames, rounds) => {
                     const schedule = [];
                     const playerStats = {};
-                    playerNames.forEach(name => playerStats[name] = { gamesPlayed: 0, lastPlayed: -2 });
-                    for (let round = 0; round < totalRounds.value; round++) {
+                    playerNames.forEach(name => {
+                        playerStats[name] = { gamesPlayed: 0, lastPlayed: -2 };
+                    });
+                    for (let round = 0; round < rounds; round++) {
                         const availablePlayers = playerNames.slice();
                         availablePlayers.sort((a, b) => {
                             const statsA = playerStats[a];
@@ -1479,15 +2620,194 @@
                     return schedule;
                 };
 
-                const generateSchedule = () => {
-                    const uniqueNames = toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
-                    if (uniqueNames.length < 4) {
-                        showToast('至少需要 4 位球員才能開始排點');
-                        return;
+                const makePairKey = (a, b) => (a < b ? `${a}\0${b}` : `${b}\0${a}`);
+
+                const generateMixedTwoCourtSchedule = (playerNames, rounds) => {
+                    const schedule = [];
+                    const orderIndex = {};
+                    const playerStats = {};
+                    playerNames.forEach((name, idx) => {
+                        orderIndex[name] = idx;
+                        playerStats[name] = {
+                            gamesPlayed: 0,
+                            lastPlayed: -2,
+                            court1Games: 0,
+                            court2Games: 0,
+                            lastCourt: 0
+                        };
+                    });
+
+                    const coPlayCount = new Map();
+                    const seenGroups = new Map();
+                    let prevRoundPairs = new Set();
+
+                    // Precompute all 70 ways to choose 4 indices out of 8 for Court 1 (rest go to Court 2)
+                    const partitions = [];
+                    for (let i = 0; i < 8; i++) {
+                        for (let j = i + 1; j < 8; j++) {
+                            for (let k = j + 1; k < 8; k++) {
+                                for (let l = k + 1; l < 8; l++) {
+                                    const inC1 = [false, false, false, false, false, false, false, false];
+                                    inC1[i] = inC1[j] = inC1[k] = inC1[l] = true;
+                                    const c2 = [];
+                                    for (let m = 0; m < 8; m++) {
+                                        if (!inC1[m]) c2.push(m);
+                                    }
+                                    partitions.push([[i, j, k, l], c2]);
+                                }
+                            }
+                        }
                     }
-                    customRounds.value = totalRounds.value;
-                    activePlayerNames.value = uniqueNames;
-                    gameSchedule.value = generateGameSchedule(uniqueNames);
+
+                    const scoreGroupPairs = (group) => {
+                        let s = 0;
+                        for (let a = 0; a < 4; a++) {
+                            for (let b = a + 1; b < 4; b++) {
+                                const key = makePairKey(group[a], group[b]);
+                                const cnt = coPlayCount.get(key) || 0;
+                                s += cnt * cnt * 100 + cnt * 10;
+                                if (prevRoundPairs.has(key)) s += 35;
+                            }
+                        }
+                        const gKey = group.slice().sort().join('\0');
+                        const gSeen = seenGroups.get(gKey) || 0;
+                        if (gSeen > 0) s += gSeen * 500;
+                        return s;
+                    };
+
+                    for (let round = 0; round < rounds; round++) {
+                        const available = playerNames.slice();
+                        available.sort((a, b) => {
+                            const sa = playerStats[a];
+                            const sb = playerStats[b];
+                            if (sa.gamesPlayed !== sb.gamesPlayed) return sa.gamesPlayed - sb.gamesPlayed;
+                            const restA = round - sa.lastPlayed;
+                            const restB = round - sb.lastPlayed;
+                            if (restA !== restB) return restB - restA;
+                            return orderIndex[a] - orderIndex[b];
+                        });
+
+                        const playing8 = available.slice(0, 8);
+                        const resting = available.slice(8);
+
+                        let bestScore = Infinity;
+                        let bestC1 = null;
+                        let bestC2 = null;
+
+                        for (let p = 0; p < partitions.length; p++) {
+                            const [idx1, idx2] = partitions[p];
+                            const c1 = [playing8[idx1[0]], playing8[idx1[1]], playing8[idx1[2]], playing8[idx1[3]]];
+                            const c2 = [playing8[idx2[0]], playing8[idx2[1]], playing8[idx2[2]], playing8[idx2[3]]];
+
+                            let score = scoreGroupPairs(c1) + scoreGroupPairs(c2);
+
+                            for (let x = 0; x < 4; x++) {
+                                const st1 = playerStats[c1[x]];
+                                const diff1 = (st1.court1Games + 1) - st1.court2Games;
+                                score += diff1 * diff1 * 3 + (st1.lastCourt === 1 ? 2 : 0);
+
+                                const st2 = playerStats[c2[x]];
+                                const diff2 = st2.court1Games - (st2.court2Games + 1);
+                                score += diff2 * diff2 * 3 + (st2.lastCourt === 2 ? 2 : 0);
+                            }
+
+                            if (score < bestScore) {
+                                bestScore = score;
+                                bestC1 = c1;
+                                bestC2 = c2;
+                            }
+                        }
+
+                        bestC1.sort((a, b) => orderIndex[a] - orderIndex[b]);
+                        bestC2.sort((a, b) => orderIndex[a] - orderIndex[b]);
+
+                        const nextPairs = new Set();
+                        [bestC1, bestC2].forEach((group, courtIdx) => {
+                            const gKey = group.slice().sort().join('\0');
+                            seenGroups.set(gKey, (seenGroups.get(gKey) || 0) + 1);
+                            for (let a = 0; a < 4; a++) {
+                                const name = group[a];
+                                playerStats[name].gamesPlayed++;
+                                playerStats[name].lastPlayed = round;
+                                if (courtIdx === 0) {
+                                    playerStats[name].court1Games++;
+                                    playerStats[name].lastCourt = 1;
+                                } else {
+                                    playerStats[name].court2Games++;
+                                    playerStats[name].lastCourt = 2;
+                                }
+                                for (let b = a + 1; b < 4; b++) {
+                                    const key = makePairKey(group[a], group[b]);
+                                    coPlayCount.set(key, (coPlayCount.get(key) || 0) + 1);
+                                    nextPairs.add(key);
+                                }
+                            }
+                        });
+                        prevRoundPairs = nextPairs;
+
+                        schedule.push({
+                            courts: [bestC1, bestC2],
+                            courtRestings: [resting, resting],
+                            resting
+                        });
+                    }
+                    return schedule;
+                };
+
+                const generateSchedule = () => {
+                    const rounds = totalRounds.value;
+                    customRounds.value = rounds;
+
+                    if (courtCount.value === 1) {
+                        const uniqueNames = toUniqueList(players.value.slice(0, 7).map(n => (n || '').trim()).filter(Boolean));
+                        if (uniqueNames.length < 4) {
+                            showToast('至少需要 4 位不重複球員才能開始排點');
+                            return;
+                        }
+                        const single = generateSingleCourtSchedule(uniqueNames, rounds);
+                        activePlayerNames.value = uniqueNames;
+                        activeCourt1Players.value = [];
+                        activeCourt2Players.value = [];
+                        gameSchedule.value = single.map(r => ({
+                            courts: [r.playing],
+                            courtRestings: [r.resting],
+                            resting: r.resting
+                        }));
+                    } else if (twoCourtMode.value === 'split') {
+                        const c1Names = toUniqueList(players.value.slice(0, 7).map(n => (n || '').trim()).filter(Boolean));
+                        const c2Names = toUniqueList(players.value.slice(7, 14).map(n => (n || '').trim()).filter(Boolean));
+                        if (c1Names.length < 4 || c2Names.length < 4) {
+                            showToast(`分組模式每場地至少 4 人（目前 ${court1Label.value} ${c1Names.length} 人、${court2Label.value} ${c2Names.length} 人）`, 3000);
+                            return;
+                        }
+                        const overlap = c1Names.filter(n => c2Names.includes(n));
+                        if (overlap.length > 0) {
+                            showToast(`「${overlap[0]}」同時出現在兩個場地，請先修正重複名單`, 3200);
+                            return;
+                        }
+                        const s1 = generateSingleCourtSchedule(c1Names, rounds);
+                        const s2 = generateSingleCourtSchedule(c2Names, rounds);
+                        activeCourt1Players.value = c1Names;
+                        activeCourt2Players.value = c2Names;
+                        activePlayerNames.value = [...c1Names, ...c2Names];
+                        gameSchedule.value = Array.from({ length: rounds }, (_, i) => ({
+                            courts: [s1[i].playing, s2[i].playing],
+                            courtRestings: [s1[i].resting, s2[i].resting],
+                            resting: [...s1[i].resting, ...s2[i].resting]
+                        }));
+                    } else {
+                        const uniqueNames = toUniqueList(players.value.slice(0, 14).map(n => (n || '').trim()).filter(Boolean));
+                        if (uniqueNames.length < 8) {
+                            showToast('2 個場地至少需要 8 位不重複球員才能開始排點');
+                            return;
+                        }
+                        activePlayerNames.value = uniqueNames;
+                        activeCourt1Players.value = [];
+                        activeCourt2Players.value = [];
+                        gameSchedule.value = generateMixedTwoCourtSchedule(uniqueNames, rounds);
+                    }
+
+                    activeCourtTab.value = 'all';
                     selectedPlayer.value = '';
                     gameStarted.value = true;
                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1498,6 +2818,9 @@
                     gameStarted.value = false;
                     gameSchedule.value = [];
                     activePlayerNames.value = [];
+                    activeCourt1Players.value = [];
+                    activeCourt2Players.value = [];
+                    activeCourtTab.value = 'all';
                     selectedPlayer.value = '';
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 };
@@ -1517,11 +2840,35 @@
                     ctx.closePath();
                 };
 
-                const generateScheduleImage = () => {
-                    if (!gameSchedule.value.length) {
-                        showToast('請先產生排程');
-                        return;
+                const POSTER_THEMES = {
+                    emerald: {
+                        bgStops: ['#dff2ea', '#f2faf6', '#dceee5'],
+                        courtLine: 'rgba(5, 150, 105, 0.075)',
+                        headerStops: ['#065f46', '#059669', '#0d9488'],
+                        headerShadow: 'rgba(6, 95, 70, 0.22)',
+                        cardShadow: 'rgba(6, 78, 59, 0.08)',
+                        cardBorder: '#cfe5da',
+                        accentStops: ['#10b981', '#0d9488'],
+                        roundBadgeFill: '#059669',
+                        tileFill: '#f5f9f7',
+                        tileBorder: '#dceae3'
+                    },
+                    ocean: {
+                        bgStops: ['#e0f2fe', '#f2f9ff', '#dbeafe'],
+                        courtLine: 'rgba(2, 132, 199, 0.075)',
+                        headerStops: ['#0c4a6e', '#0284c7', '#0d9488'],
+                        headerShadow: 'rgba(12, 74, 110, 0.22)',
+                        cardShadow: 'rgba(12, 74, 110, 0.08)',
+                        cardBorder: '#c7e2f4',
+                        accentStops: ['#0ea5e9', '#0284c7'],
+                        roundBadgeFill: '#0284c7',
+                        tileFill: '#f4f9fd',
+                        tileBorder: '#d6e9f8'
                     }
+                };
+
+                const renderCourtPosterCanvas = ({ headerTitle, subtitle, roundsData, themeKey = 'emerald', compactRestPrefix = false }) => {
+                    const palette = POSTER_THEMES[themeKey] || POSTER_THEMES.emerald;
                     const fontFamily = '-apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
                     const width = 540;
                     const baseHeight = 960; // Exact 9:16 full-screen mobile aspect ratio
@@ -1532,7 +2879,7 @@
                     const headerGap = 12;
                     const contentW = width - paddingX * 2;
 
-                    const roundCount = gameSchedule.value.length;
+                    const roundCount = roundsData.length;
                     const useTwoCols = roundCount > 8;
                     const cols = useTwoCols ? 2 : 1;
                     const colGap = 10;
@@ -1551,7 +2898,6 @@
                     const extraSpace = Math.max(0, totalH - (paddingTop + headerH + headerGap + bodyH + paddingBottom));
                     const startY = paddingTop + headerH + headerGap + Math.round(extraSpace / 2);
 
-                    // Render at 2x Retina DPR (1080x1920 for 9:16)
                     const dpr = 2;
                     const canvas = document.createElement('canvas');
                     canvas.width = width * dpr;
@@ -1559,17 +2905,17 @@
                     const ctx = canvas.getContext('2d');
                     ctx.scale(dpr, dpr);
 
-                    // Court-inspired mint vertical gradient background
+                    // Court-inspired vertical gradient background
                     const bgGrad = ctx.createLinearGradient(0, 0, 0, totalH);
-                    bgGrad.addColorStop(0, '#dff2ea');
-                    bgGrad.addColorStop(0.5, '#f2faf6');
-                    bgGrad.addColorStop(1, '#dceee5');
+                    bgGrad.addColorStop(0, palette.bgStops[0]);
+                    bgGrad.addColorStop(0.5, palette.bgStops[1]);
+                    bgGrad.addColorStop(1, palette.bgStops[2]);
                     ctx.fillStyle = bgGrad;
                     ctx.fillRect(0, 0, width, totalH);
 
                     // Subtle geometric badminton court markings
                     ctx.save();
-                    ctx.strokeStyle = 'rgba(5, 150, 105, 0.075)';
+                    ctx.strokeStyle = palette.courtLine;
                     ctx.lineWidth = 2;
                     drawRoundedRect(ctx, 10, 10, width - 20, totalH - 20, 22);
                     ctx.stroke();
@@ -1584,14 +2930,14 @@
                     ctx.stroke();
                     ctx.restore();
 
-                    // Championship Emerald & Gold Header Banner
+                    // Header Banner
                     const headerGrad = ctx.createLinearGradient(paddingX, paddingTop, paddingX + contentW, paddingTop + headerH);
-                    headerGrad.addColorStop(0, '#065f46');
-                    headerGrad.addColorStop(0.55, '#059669');
-                    headerGrad.addColorStop(1, '#0d9488');
+                    headerGrad.addColorStop(0, palette.headerStops[0]);
+                    headerGrad.addColorStop(0.55, palette.headerStops[1]);
+                    headerGrad.addColorStop(1, palette.headerStops[2]);
 
                     ctx.save();
-                    ctx.shadowColor = 'rgba(6, 95, 70, 0.22)';
+                    ctx.shadowColor = palette.headerShadow;
                     ctx.shadowBlur = 14;
                     ctx.shadowOffsetY = 5;
                     drawRoundedRect(ctx, paddingX, paddingTop, contentW, headerH, 18);
@@ -1603,7 +2949,6 @@
                     drawRoundedRect(ctx, paddingX, paddingTop, contentW, headerH, 18);
                     ctx.clip();
 
-                    // Subtle decorative court arcs inside header
                     ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
@@ -1614,7 +2959,6 @@
                     ctx.arc(paddingX + contentW - 92, paddingTop + headerH + 8, 52, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // Gold accent bottom bar
                     const goldGrad = ctx.createLinearGradient(paddingX, 0, paddingX + contentW, 0);
                     goldGrad.addColorStop(0, '#fbbf24');
                     goldGrad.addColorStop(0.5, '#fde68a');
@@ -1623,21 +2967,22 @@
                     ctx.fillRect(paddingX, paddingTop + headerH - 3.5, contentW, 3.5);
                     ctx.restore();
 
-                    // Header title & date subtitle
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = `800 27px ${fontFamily}`;
-                    ctx.fillText('🏸 羽球排點表', paddingX + 18, paddingTop + 42);
-
-                    ctx.fillStyle = 'rgba(236, 253, 245, 0.92)';
-                    ctx.font = `500 14.5px ${fontFamily}`;
-                    ctx.fillText(`${todayLabel.value} · 共 ${activePlayerNames.value.length} 位球友`, paddingX + 20, paddingTop + 68);
-
-                    // Gold-tinted total rounds pill
-                    const pillText = `共 ${totalRounds.value} 場`;
+                    // Gold-tinted total rounds pill (measured first to guard title width)
+                    const pillText = `共 ${roundCount} 場`;
                     ctx.font = `800 17px ${fontFamily}`;
                     const pillW = ctx.measureText(pillText).width + 28;
                     const pillX = paddingX + contentW - 16 - pillW;
                     const pillY = paddingTop + (headerH - 36) / 2;
+                    const titleMaxW = pillX - (paddingX + 18) - 12;
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = `800 ${headerTitle.length > 9 ? 24.5 : 27}px ${fontFamily}`;
+                    ctx.fillText(headerTitle, paddingX + 18, paddingTop + 42, titleMaxW);
+
+                    ctx.fillStyle = 'rgba(236, 253, 245, 0.92)';
+                    ctx.font = `500 14.5px ${fontFamily}`;
+                    ctx.fillText(subtitle, paddingX + 20, paddingTop + 68, titleMaxW);
+
                     drawRoundedRect(ctx, pillX, pillY, pillW, 36, 18);
                     ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
                     ctx.fill();
@@ -1645,6 +2990,7 @@
                     ctx.lineWidth = 1.4;
                     ctx.stroke();
                     ctx.fillStyle = '#fef3c7';
+                    ctx.font = `800 17px ${fontFamily}`;
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(pillText, pillX + pillW / 2, pillY + 19);
@@ -1652,16 +2998,15 @@
                     ctx.textBaseline = 'alphabetic';
 
                     // Round Cards
-                    gameSchedule.value.forEach((round, idx) => {
+                    roundsData.forEach((round, idx) => {
                         const r = Math.floor(idx / cols);
                         const c = idx % cols;
                         const x = paddingX + c * (cardW + colGap);
                         const y = startY + r * (cardH + rowGap);
                         const hasRest = round.resting.length > 0;
 
-                        // Card with subtle elevation shadow
                         ctx.save();
-                        ctx.shadowColor = 'rgba(6, 78, 59, 0.08)';
+                        ctx.shadowColor = palette.cardShadow;
                         ctx.shadowBlur = 10;
                         ctx.shadowOffsetY = 3;
                         drawRoundedRect(ctx, x, y, cardW, cardH, 14);
@@ -1671,13 +3016,12 @@
 
                         drawRoundedRect(ctx, x, y, cardW, cardH, 14);
                         ctx.lineWidth = 1.2;
-                        ctx.strokeStyle = '#cfe5da';
+                        ctx.strokeStyle = palette.cardBorder;
                         ctx.stroke();
 
-                        // Left emerald accent bar
                         const accentGrad = ctx.createLinearGradient(0, y + 9, 0, y + cardH - 9);
-                        accentGrad.addColorStop(0, '#10b981');
-                        accentGrad.addColorStop(1, '#0d9488');
+                        accentGrad.addColorStop(0, palette.accentStops[0]);
+                        accentGrad.addColorStop(1, palette.accentStops[1]);
                         drawRoundedRect(ctx, x + 5.5, y + 9, useTwoCols ? 3.5 : 4.5, cardH - 18, 2.5);
                         ctx.fillStyle = accentGrad;
                         ctx.fill();
@@ -1685,7 +3029,6 @@
                         const roundLabel = `第 ${idx + 1} 場`;
 
                         if (useTwoCols) {
-                            // Two-column compact poster card (2x2 clean player slots)
                             const ix = x + 13;
                             const iw = cardW - 22;
                             const topH = 20;
@@ -1698,17 +3041,15 @@
                             const blockH = topH + gap1 + tileH * 2 + tileGapY + gap2 + restH;
                             let curY = y + Math.round((cardH - blockH) / 2);
 
-                            // Solid emerald round badge (no redundant label)
                             ctx.font = `700 12.5px ${fontFamily}`;
                             const rlW = ctx.measureText(roundLabel).width + 16;
                             drawRoundedRect(ctx, ix, curY, rlW, topH, 6);
-                            ctx.fillStyle = '#059669';
+                            ctx.fillStyle = palette.roundBadgeFill;
                             ctx.fill();
                             ctx.fillStyle = '#ffffff';
                             ctx.textBaseline = 'middle';
                             ctx.fillText(roundLabel, ix + 8, curY + topH / 2 + 0.5);
 
-                            // 2x2 refined equal-width player slots
                             curY += topH + gap1;
                             const tileW = (iw - tileGapX) / 2;
                             round.playing.forEach((name, pi) => {
@@ -1717,10 +3058,10 @@
                                 const tx = ix + tc * (tileW + tileGapX);
                                 const ty = curY + tr * (tileH + tileGapY);
                                 drawRoundedRect(ctx, tx, ty, tileW, tileH, 8);
-                                ctx.fillStyle = '#f5f9f7';
+                                ctx.fillStyle = palette.tileFill;
                                 ctx.fill();
                                 ctx.lineWidth = 1;
-                                ctx.strokeStyle = '#dceae3';
+                                ctx.strokeStyle = palette.tileBorder;
                                 ctx.stroke();
 
                                 ctx.fillStyle = '#0f172a';
@@ -1731,19 +3072,17 @@
                             });
                             ctx.textAlign = 'left';
 
-                            // Subtle resting line
                             if (hasRest) {
                                 curY += tileH * 2 + tileGapY + gap2;
                                 ctx.fillStyle = '#64748b';
-                                ctx.font = `500 12px ${fontFamily}`;
+                                ctx.font = `500 ${round.resting.length >= 4 ? 11 : 12}px ${fontFamily}`;
                                 ctx.textAlign = 'center';
                                 ctx.textBaseline = 'middle';
-                                ctx.fillText(`☕ ${round.resting.join(' · ')}`, ix + iw / 2, curY + restH / 2 + 0.5, iw - 6);
+                                ctx.fillText(`☕ ${round.resting.join(' · ')}`, ix + iw / 2, curY + restH / 2 + 0.5, iw - 4);
                                 ctx.textAlign = 'left';
                             }
                             ctx.textBaseline = 'alphabetic';
                         } else {
-                            // Single-column refined 2-row poster card
                             const ix = x + 18;
                             const iw = cardW - 30;
                             const topH = 24;
@@ -1752,27 +3091,26 @@
                             const blockH = topH + gap1 + playH;
                             let curY = y + Math.round((cardH - blockH) / 2);
 
-                            // Top row: Solid emerald Round pill (left) + clean resting list (right)
                             ctx.font = `700 13.5px ${fontFamily}`;
                             const rlW = ctx.measureText(roundLabel).width + 20;
                             drawRoundedRect(ctx, ix, curY, rlW, topH, 8);
-                            ctx.fillStyle = '#059669';
+                            ctx.fillStyle = palette.roundBadgeFill;
                             ctx.fill();
                             ctx.fillStyle = '#ffffff';
                             ctx.textBaseline = 'middle';
                             ctx.fillText(roundLabel, ix + 10, curY + topH / 2 + 0.5);
 
                             if (hasRest) {
-                                const restText = `☕ 休息  ${round.resting.join(' · ')}`;
-                                const restMaxW = iw - rlW - 14;
+                                const prefix = compactRestPrefix && round.resting.length >= 5 ? '☕ 休 ' : '☕ 休息  ';
+                                const restText = `${prefix}${round.resting.join(' · ')}`;
+                                const restMaxW = iw - rlW - 12;
                                 ctx.fillStyle = '#64748b';
-                                ctx.font = `500 13.5px ${fontFamily}`;
+                                ctx.font = `500 ${round.resting.length >= 5 ? 12.5 : 13.5}px ${fontFamily}`;
                                 ctx.textAlign = 'right';
                                 ctx.fillText(restText, ix + iw, curY + topH / 2 + 0.5, restMaxW);
                                 ctx.textAlign = 'left';
                             }
 
-                            // Hero Playing Row: 4 spacious, clean minimalist player slots
                             curY += topH + gap1;
                             const count = Math.max(1, round.playing.length);
                             const tileGap = 8;
@@ -1780,10 +3118,10 @@
                             round.playing.forEach((name, pi) => {
                                 const tx = ix + pi * (tileW + tileGap);
                                 drawRoundedRect(ctx, tx, curY, tileW, playH, 10);
-                                ctx.fillStyle = '#f5f9f7';
+                                ctx.fillStyle = palette.tileFill;
                                 ctx.fill();
                                 ctx.lineWidth = 1;
-                                ctx.strokeStyle = '#dceae3';
+                                ctx.strokeStyle = palette.tileBorder;
                                 ctx.stroke();
 
                                 ctx.fillStyle = '#0f172a';
@@ -1797,77 +3135,168 @@
                         }
                     });
 
-                    scheduleImageUrl.value = canvas.toDataURL('image/png');
-                    showImageModal.value = true;
-                    canShareImage.value = false;
-                    scheduleImageBlob = null;
+                    return canvas;
+                };
 
-                    if (canvas.toBlob) {
-                        canvas.toBlob((blob) => {
-                            if (!blob) return;
-                            scheduleImageBlob = blob;
-                            if (isLineBrowser) {
-                                canShareImage.value = false;
-                                return;
+                const generateScheduleImage = () => {
+                    if (!gameSchedule.value.length) {
+                        showToast('請先產生排程');
+                        return;
+                    }
+
+                    const token = ++imageRenderToken;
+                    canShareAllImages.value = false;
+
+                    const c1Safe = court1Label.value.replace(/\s+/g, '');
+                    const c2Safe = court2Label.value.replace(/\s+/g, '');
+
+                    const posterSpecs = courtCount.value === 1
+                        ? [{
+                            courtNum: 1,
+                            label: '排程圖',
+                            headerTitle: '🏸 羽球排點表',
+                            subtitle: `${displayDateLabel.value}${customSingleCourtSub.value} · 共 ${activePlayerNames.value.length} 位球友`,
+                            roundsData: gameSchedule.value.map(r => ({ playing: r.courts[0], resting: r.resting })),
+                            themeKey: 'emerald',
+                            compactRestPrefix: false,
+                            fileName: `羽球排點_${totalRounds.value}場.png`,
+                            shareFileName: `badminton-schedule-${totalRounds.value}.png`
+                        }]
+                        : [
+                            {
+                                courtNum: 1,
+                                label: court1Label.value,
+                                headerTitle: `🏸 羽球排點表 · ${court1Label.value}`,
+                                subtitle: twoCourtMode.value === 'split'
+                                    ? `${displayDateLabel.value} · 本場 ${activeCourt1Players.value.length} 位球友`
+                                    : `${displayDateLabel.value} · 跨場混排（全體 ${activePlayerNames.value.length} 人）`,
+                                roundsData: gameSchedule.value.map(r => ({ playing: r.courts[0], resting: r.courtRestings[0] })),
+                                themeKey: 'emerald',
+                                compactRestPrefix: twoCourtMode.value === 'mixed',
+                                fileName: `羽球排點_${c1Safe}_${totalRounds.value}場.png`,
+                                shareFileName: `badminton-court1-${totalRounds.value}.png`
+                            },
+                            {
+                                courtNum: 2,
+                                label: court2Label.value,
+                                headerTitle: `🏸 羽球排點表 · ${court2Label.value}`,
+                                subtitle: twoCourtMode.value === 'split'
+                                    ? `${displayDateLabel.value} · 本場 ${activeCourt2Players.value.length} 位球友`
+                                    : `${displayDateLabel.value} · 跨場混排（全體 ${activePlayerNames.value.length} 人）`,
+                                roundsData: gameSchedule.value.map(r => ({ playing: r.courts[1], resting: r.courtRestings[1] })),
+                                themeKey: 'ocean',
+                                compactRestPrefix: twoCourtMode.value === 'mixed',
+                                fileName: `羽球排點_${c2Safe}_${totalRounds.value}場.png`,
+                                shareFileName: `badminton-court2-${totalRounds.value}.png`
                             }
-                            try {
-                                const file = new File(
-                                    [blob],
-                                    `badminton-schedule-${totalRounds.value}.png`,
-                                    { type: 'image/png' }
-                                );
-                                canShareImage.value = !!(
-                                    typeof navigator.share === 'function' &&
-                                    typeof navigator.canShare === 'function' &&
-                                    navigator.canShare({ files: [file] })
-                                );
-                            } catch (e) {
-                                canShareImage.value = false;
+                        ];
+
+                    const renderedCanvases = posterSpecs.map(spec => renderCourtPosterCanvas(spec));
+                    scheduleImages.value = posterSpecs.map((spec, idx) => ({
+                        courtNum: spec.courtNum,
+                        label: spec.label,
+                        dataUrl: renderedCanvases[idx].toDataURL('image/png'),
+                        blob: null,
+                        canShare: false,
+                        fileName: spec.fileName,
+                        shareFileName: spec.shareFileName
+                    }));
+
+                    activeImageIndex.value = (courtCount.value === 2 && activeCourtTab.value === '2') ? 1 : 0;
+                    showImageModal.value = true;
+
+                    let readyCount = 0;
+                    renderedCanvases.forEach((canvas, idx) => {
+                        if (!canvas.toBlob) return;
+                        canvas.toBlob((blob) => {
+                            if (token !== imageRenderToken || !blob || !scheduleImages.value[idx]) return;
+                            scheduleImages.value[idx].blob = blob;
+                            if (!isLineBrowser) {
+                                try {
+                                    const file = new File([blob], scheduleImages.value[idx].shareFileName, { type: 'image/png' });
+                                    scheduleImages.value[idx].canShare = !!(
+                                        typeof navigator.share === 'function' &&
+                                        typeof navigator.canShare === 'function' &&
+                                        navigator.canShare({ files: [file] })
+                                    );
+                                } catch (e) {
+                                    scheduleImages.value[idx].canShare = false;
+                                }
+                            }
+                            readyCount++;
+                            if (readyCount === renderedCanvases.length && scheduleImages.value.length > 1 && !isLineBrowser) {
+                                try {
+                                    const files = scheduleImages.value.map(item => new File([item.blob], item.shareFileName, { type: 'image/png' }));
+                                    canShareAllImages.value = !!(
+                                        typeof navigator.share === 'function' &&
+                                        typeof navigator.canShare === 'function' &&
+                                        navigator.canShare({ files })
+                                    );
+                                } catch (e) {
+                                    canShareAllImages.value = false;
+                                }
                             }
                         }, 'image/png');
-                    }
+                    });
                 };
 
                 const closeImageModal = () => {
                     showImageModal.value = false;
                 };
 
-                const downloadScheduleImage = () => {
-                    if (!scheduleImageUrl.value) return;
-                    if (isLineBrowser) {
-                        showToast('LINE 內建瀏覽器不支援直接下載，請長按圖片儲存或改用外部瀏覽器', 3500);
-                        return;
-                    }
+                const triggerImageDownload = (imgItem) => {
+                    if (!imgItem || !imgItem.dataUrl) return;
                     const a = document.createElement('a');
                     let objectUrl = '';
-                    if (scheduleImageBlob && window.URL && URL.createObjectURL) {
-                        objectUrl = URL.createObjectURL(scheduleImageBlob);
+                    if (imgItem.blob && window.URL && URL.createObjectURL) {
+                        objectUrl = URL.createObjectURL(imgItem.blob);
                         a.href = objectUrl;
                     } else {
-                        a.href = scheduleImageUrl.value;
+                        a.href = imgItem.dataUrl;
                     }
-                    a.download = `羽球排點_${totalRounds.value}場.png`;
+                    a.download = imgItem.fileName;
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
                     if (objectUrl) {
                         setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
                     }
-                    showToast('✅ 已觸發圖片下載');
                 };
 
-                const shareScheduleImage = async () => {
+                const downloadScheduleImage = (idx = activeImageIndex.value) => {
+                    const imgItem = scheduleImages.value[idx];
+                    if (!imgItem) return;
+                    if (isLineBrowser) {
+                        showToast('LINE 內建瀏覽器不支援直接下載，請長按圖片儲存或改用外部瀏覽器', 3500);
+                        return;
+                    }
+                    triggerImageDownload(imgItem);
+                    showToast(`✅ 已觸發下載 ${scheduleImages.value.length > 1 ? imgItem.label + ' ' : ''}圖片`);
+                };
+
+                const downloadAllScheduleImages = () => {
+                    if (!scheduleImages.value.length) return;
+                    if (isLineBrowser) {
+                        showToast('LINE 內建瀏覽器不支援直接下載，請切換頁籤長按圖片儲存', 3500);
+                        return;
+                    }
+                    scheduleImages.value.forEach((imgItem, idx) => {
+                        setTimeout(() => {
+                            triggerImageDownload(imgItem);
+                        }, idx * 350);
+                    });
+                    showToast(`✅ 已觸發下載 ${court1Label.value}與${court2Label.value}兩張圖片`);
+                };
+
+                const shareCurrentScheduleImage = async () => {
                     if (isLineBrowser) {
                         showToast('LINE 內建瀏覽器不支援直接分享圖片，請長按圖片或改用外部瀏覽器', 3500);
                         return;
                     }
-                    if (!scheduleImageBlob) return;
+                    const imgItem = currentScheduleImage.value;
+                    if (!imgItem || !imgItem.blob) return;
                     try {
-                        const file = new File(
-                            [scheduleImageBlob],
-                            `badminton-schedule-${totalRounds.value}.png`,
-                            { type: 'image/png' }
-                        );
+                        const file = new File([imgItem.blob], imgItem.shareFileName, { type: 'image/png' });
                         if (navigator.canShare && navigator.canShare({ files: [file] })) {
                             await navigator.share({ files: [file] });
                         } else {
@@ -1880,12 +3309,63 @@
                     }
                 };
 
+                const shareAllScheduleImages = async () => {
+                    if (isLineBrowser) {
+                        showToast('LINE 內建瀏覽器不支援直接分享圖片，請切換頁籤長按圖片儲存', 3500);
+                        return;
+                    }
+                    if (scheduleImages.value.length < 2 || scheduleImages.value.some(item => !item.blob)) return;
+                    try {
+                        const files = scheduleImages.value.map(item => new File([item.blob], item.shareFileName, { type: 'image/png' }));
+                        if (navigator.canShare && navigator.canShare({ files })) {
+                            await navigator.share({ files });
+                        } else {
+                            showToast('此瀏覽器不支援一次分享多圖，請切換頁籤單張分享或下載', 3200);
+                        }
+                    } catch (err) {
+                        if (err && err.name !== 'AbortError') {
+                            showToast('無法開啟分享，請改用單張下載或長按圖片儲存', 3000);
+                        }
+                    }
+                };
+
                 const buildScheduleText = () => {
                     if (gameSchedule.value.length === 0) return '';
-                    let txt = `🏸 羽球排點表（${todayLabel.value}｜共 ${gameSchedule.value.length} 場）\n`;
+                    const c1Text = court1Label.value.replace(/\s+/g, '');
+                    const c2Text = court2Label.value.replace(/\s+/g, '');
+                    if (courtCount.value === 1) {
+                        const courtPart = court1Label.value !== '1 號場' ? `｜${c1Text}` : '';
+                        let txt = `🏸 羽球排點表（${displayDateLabel.value}${courtPart}｜共 ${gameSchedule.value.length} 場）\n`;
+                        gameSchedule.value.forEach((round, idx) => {
+                            const restPart = round.resting.length ? `（☕ ${round.resting.join('、')}）` : '';
+                            txt += `第${idx + 1}場｜${round.courts[0].join('、')}${restPart}\n`;
+                        });
+                        return txt.trim();
+                    }
+                    if (twoCourtMode.value === 'split') {
+                        let txt = `🏸 羽球排點表（${displayDateLabel.value}｜2 場地分組｜共 ${gameSchedule.value.length} 場）\n\n`;
+                        txt += `【${court1Label.value}】（${activeCourt1Players.value.length} 人）\n`;
+                        gameSchedule.value.forEach((round, idx) => {
+                            const rest = round.courtRestings[0];
+                            const restPart = rest.length ? `（☕ ${rest.join('、')}）` : '';
+                            txt += `第${idx + 1}場｜${round.courts[0].join('、')}${restPart}\n`;
+                        });
+                        txt += `\n【${court2Label.value}】（${activeCourt2Players.value.length} 人）\n`;
+                        gameSchedule.value.forEach((round, idx) => {
+                            const rest = round.courtRestings[1];
+                            const restPart = rest.length ? `（☕ ${rest.join('、')}）` : '';
+                            txt += `第${idx + 1}場｜${round.courts[1].join('、')}${restPart}\n`;
+                        });
+                        return txt.trim();
+                    }
+                    let txt = `🏸 羽球排點表（${displayDateLabel.value}｜2 場地混排｜共 ${gameSchedule.value.length} 場）\n`;
                     gameSchedule.value.forEach((round, idx) => {
-                        const restPart = round.resting.length ? `（☕ ${round.resting.join('、')}）` : '';
-                        txt += `第${idx + 1}場｜${round.playing.join('、')}${restPart}\n`;
+                        txt += `第${idx + 1}場\n`;
+                        txt += `  ${c1Text}｜${round.courts[0].join('、')}\n`;
+                        txt += `  ${c2Text}｜${round.courts[1].join('、')}\n`;
+                        if (round.resting.length) {
+                            txt += `  ☕ 休息｜${round.resting.join('、')}\n`;
+                        }
                     });
                     return txt.trim();
                 };
@@ -1907,14 +3387,46 @@
                     try {
                         const url = new URL(window.location.href);
                         url.searchParams.set('openExternalBrowser', '1');
-                        const currentNames = gameStarted.value
-                            ? activePlayerNames.value
-                            : toUniqueList(players.value.map(n => (n || '').trim()).filter(Boolean));
-                        if (currentNames.length > 0) {
-                            url.searchParams.set('p', JSON.stringify(currentNames));
+                        url.searchParams.set('c', String(courtCount.value));
+                        if (courtCount.value === 2) {
+                            url.searchParams.set('m', twoCourtMode.value);
                         } else {
-                            url.searchParams.delete('p');
+                            url.searchParams.delete('m');
                         }
+                        if (court1Label.value !== '1 號場' || court2Label.value !== '2 號場') {
+                            url.searchParams.set('cn', JSON.stringify([court1Label.value, court2Label.value]));
+                        } else {
+                            url.searchParams.delete('cn');
+                        }
+                        if (parsedDateLabel.value) {
+                            url.searchParams.set('d', parsedDateLabel.value);
+                        } else {
+                            url.searchParams.delete('d');
+                        }
+
+                        if (courtCount.value === 2 && twoCourtMode.value === 'split') {
+                            const c1 = gameStarted.value
+                                ? activeCourt1Players.value
+                                : toUniqueList(players.value.slice(0, 7).map(n => (n || '').trim()).filter(Boolean));
+                            const c2 = gameStarted.value
+                                ? activeCourt2Players.value
+                                : toUniqueList(players.value.slice(7, 14).map(n => (n || '').trim()).filter(Boolean));
+                            if (c1.length > 0) url.searchParams.set('p', JSON.stringify(c1));
+                            else url.searchParams.delete('p');
+                            if (c2.length > 0) url.searchParams.set('p2', JSON.stringify(c2));
+                            else url.searchParams.delete('p2');
+                        } else {
+                            url.searchParams.delete('p2');
+                            const currentNames = gameStarted.value
+                                ? activePlayerNames.value
+                                : toUniqueList(players.value.slice(0, maxPlayers.value).map(n => (n || '').trim()).filter(Boolean));
+                            if (currentNames.length > 0) {
+                                url.searchParams.set('p', JSON.stringify(currentNames));
+                            } else {
+                                url.searchParams.delete('p');
+                            }
+                        }
+
                         url.searchParams.set('r', String(totalRounds.value));
                         if (gameStarted.value) {
                             url.searchParams.set('start', '1');
@@ -1946,18 +3458,62 @@
                         const params = url.searchParams;
                         let restoredPlayers = false;
 
+                        const cParam = parseInt(params.get('c'), 10);
+                        if (cParam === 1 || cParam === 2) {
+                            courtCount.value = cParam;
+                        }
+
+                        const mParam = params.get('m');
+                        if (mParam === 'mixed' || mParam === 'split') {
+                            twoCourtMode.value = mParam;
+                        }
+
+                        const cnParam = params.get('cn');
+                        if (cnParam) {
+                            const parsedCn = JSON.parse(cnParam);
+                            if (Array.isArray(parsedCn) && parsedCn.length >= 2) {
+                                courtNames.value = [
+                                    String(parsedCn[0] || '1 號場').trim() || '1 號場',
+                                    String(parsedCn[1] || '2 號場').trim() || '2 號場'
+                                ];
+                            }
+                        }
+
+                        const dParam = params.get('d');
+                        if (dParam) {
+                            parsedDateLabel.value = String(dParam).trim().slice(0, 20);
+                        }
+
                         const rParam = parseInt(params.get('r'), 10);
                         if (Number.isFinite(rParam) && rParam >= 1 && rParam <= 50) {
                             customRounds.value = rParam;
                         }
 
                         const pParam = params.get('p');
-                        if (pParam) {
+                        const p2Param = params.get('p2');
+                        if (courtCount.value === 2 && twoCourtMode.value === 'split' && (pParam || p2Param)) {
+                            const c1 = pParam ? JSON.parse(pParam) : [];
+                            const c2 = p2Param ? JSON.parse(p2Param) : [];
+                            if (Array.isArray(c1) || Array.isArray(c2)) {
+                                const next = Array(MAX_SLOTS).fill('');
+                                const clean1 = toUniqueList((Array.isArray(c1) ? c1 : []).map(sanitizeLineToName).filter(Boolean)).slice(0, 7);
+                                const clean2 = toUniqueList((Array.isArray(c2) ? c2 : []).map(sanitizeLineToName).filter(Boolean)).slice(0, 7);
+                                clean1.forEach((n, idx) => { next[idx] = n; });
+                                clean2.forEach((n, idx) => { next[7 + idx] = n; });
+                                players.value = next;
+                                const allNames = [...clean1, ...clean2];
+                                if (allNames.length > 0) {
+                                    playerTextInput.value = allNames.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
+                                    showPasteBox.value = false;
+                                    restoredPlayers = true;
+                                }
+                            }
+                        } else if (pParam) {
                             const parsed = JSON.parse(pParam);
                             if (Array.isArray(parsed)) {
-                                const names = applyPlayerNamesFromArray(parsed);
-                                if (names.length > 0) {
-                                    playerTextInput.value = names.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
+                                const res = applyPlayerNamesFromArray(parsed);
+                                if (res.loaded.length > 0) {
+                                    playerTextInput.value = res.loaded.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
                                     showPasteBox.value = false;
                                     restoredPlayers = true;
                                 }
@@ -1971,7 +3527,7 @@
                             }
                         }
 
-                        const stateKeys = ['openExternalBrowser', 'p', 'r', 'start', 'img'];
+                        const stateKeys = ['openExternalBrowser', 'c', 'm', 'cn', 'd', 'p', 'p2', 'r', 'start', 'img'];
                         if (!isLineBrowser && isHttpPage && stateKeys.some(k => params.has(k))) {
                             stateKeys.forEach(k => url.searchParams.delete(k));
                             window.history.replaceState({}, '', url.toString());
@@ -1984,7 +3540,9 @@
                 };
 
                 const resetPlayers = () => {
-                    players.value = Array(7).fill('');
+                    players.value = Array(MAX_SLOTS).fill('');
+                    courtNames.value = ['1 號場', '2 號場'];
+                    parsedDateLabel.value = '';
                     playerTextInput.value = '';
                     showPasteBox.value = true;
                     showToast('已清空球員名單');
@@ -1995,8 +3553,8 @@
                         .then(res => (res && res.ok ? res.text() : null))
                         .then(txt => {
                             if (txt) {
-                                const names = applyPlayerNamesFromText(txt, { syncTextarea: true });
-                                if (names.length) {
+                                const res = applyPlayerNamesFromText(txt, { syncTextarea: true });
+                                if (res.loaded.length) {
                                     showPasteBox.value = false;
                                 } else {
                                     playerTextInput.value = txt;
@@ -2025,9 +3583,9 @@
                         .then(res => (res && res.ok ? res.json() : null))
                         .then(json => {
                             if (json && Array.isArray(json.players)) {
-                                const names = applyPlayerNamesFromArray(json.players);
-                                if (names.length) {
-                                    playerTextInput.value = names.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
+                                const res = applyPlayerNamesFromArray(json.players);
+                                if (res.loaded.length) {
+                                    playerTextInput.value = res.loaded.map((name, idx) => `${idx + 1}. ${name}`).join('\n');
                                     showPasteBox.value = false;
                                 } else {
                                     loadPlayersFromTxt();
@@ -2083,20 +3641,33 @@
                     }
                 };
 
+                const showParseFeedback = (result, isAuto = false) => {
+                    const prefix = isAuto ? '✅ 已自動解析' : '✅ 已解析';
+                    const courtSuffix = result.detectedCourts && result.detectedCourts.length >= 2
+                        ? `（${result.detectedCourts[0]}、${result.detectedCourts[1]}）`
+                        : '';
+                    if (result.autoSwitchedToTwo) {
+                        const extra = result.totalFound > 14 ? `，取前 14 位` : '';
+                        showToast(`✅ 偵測到 ${result.totalFound} 位球員，已切為 2 場地${courtSuffix}${extra}`, 3200);
+                    } else if (result.totalFound > maxPlayers.value) {
+                        showToast(`${prefix}前 ${result.loaded.length} 位球員（共偵測 ${result.totalFound} 位）`, 2800);
+                    } else {
+                        showToast(`${prefix} ${result.loaded.length} 位球員${courtSuffix}`);
+                    }
+                };
+
                 const parsePlayerText = () => {
                     if (!playerTextInput.value || !playerTextInput.value.trim()) {
                         showToast('請先貼上球員名單內容');
                         return;
                     }
-                    const names = extractNamesFromText(playerTextInput.value);
-                    if (!names.length) {
+                    const result = applyPlayerNamesFromText(playerTextInput.value);
+                    if (!result.loaded.length) {
                         showToast('找不到球員名單，請確認格式');
                         return;
                     }
-                    players.value = names.slice(0, 7);
-                    while (players.value.length < 7) players.value.push('');
                     showPasteBox.value = false;
-                    showToast(`✅ 已解析 ${Math.min(names.length, 7)} 位球員`);
+                    showParseFeedback(result, false);
                 };
 
                 const handleTextPaste = (event) => {
@@ -2105,32 +3676,59 @@
                     const names = extractNamesFromText(pasted);
                     if (names.length >= 4) {
                         playerTextInput.value = pasted;
-                        players.value = names.slice(0, 7);
-                        while (players.value.length < 7) players.value.push('');
+                        const meta = extractMetadataFromText(pasted);
+                        const result = applyPlayerNames(names, { autoDetectCourts: true, meta });
                         showPasteBox.value = false;
-                        showToast(`✅ 已自動解析 ${Math.min(names.length, 7)} 位球員`);
+                        showParseFeedback(result, true);
                         event.preventDefault();
                     }
                 };
 
                 return {
+                    courtCount,
+                    twoCourtMode,
+                    courtNames,
+                    court1Label,
+                    court2Label,
+                    court1ShortLabel,
+                    court2ShortLabel,
+                    customSingleCourtSub,
+                    displayDateLabel,
+                    roundPresets,
+                    roundsFairnessHint,
+                    isExactFairRound,
                     players,
+                    maxPlayers,
                     gameStarted,
                     gameSchedule,
                     activePlayerNames,
+                    activeCourt1Players,
+                    activeCourt2Players,
+                    activeCourtTab,
                     selectedPlayer,
                     todayLabel,
                     playerPlayCounts,
+                    court1PlayCounts,
+                    court2PlayCounts,
                     showImageModal,
-                    scheduleImageUrl,
-                    canShareImage,
+                    scheduleImages,
+                    activeImageIndex,
+                    currentScheduleImage,
+                    canShareAllImages,
+                    canShareCurrentImage,
                     isLineBrowser,
                     isHttpPage,
                     showPasteBox,
                     toastMessage,
                     filledPlayersCount,
+                    court1FilledCount,
+                    court2FilledCount,
                     canStartGame,
                     totalRounds,
+                    setCourtCount,
+                    setTwoCourtMode,
+                    shuffleSplitGroups,
+                    movePlayerCourt,
                     adjustRounds,
                     togglePlayerHighlight,
                     autoFillPlayers,
@@ -2139,7 +3737,9 @@
                     generateScheduleImage,
                     closeImageModal,
                     downloadScheduleImage,
-                    shareScheduleImage,
+                    downloadAllScheduleImages,
+                    shareCurrentScheduleImage,
+                    shareAllScheduleImages,
                     shareScheduleToLine,
                     openInExternalBrowser,
                     resetPlayers,
